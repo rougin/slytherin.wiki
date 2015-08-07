@@ -89,7 +89,7 @@ class Auryn implements DependencyInjectorInterface
 }
 ```
 
-Then include it in **app/config/components.php**.
+Then include it in the list of components.
 
 **app/config/components.php**
 
@@ -103,3 +103,26 @@ return [
     ...
 ];
 ```
+
+After installing the components, let's prepared the *Twig_Environment*.
+
+**app/config/dependencies.php**
+
+```php
+$components = require 'components.php';
+
+$injector = $components['dependency_injector'];
+
+....
+
+$injector->delegate('Twig_Environment', function () use ($injector) {
+    $loader = new Twig_Loader_Filesystem(APP . '/resources/views');
+    $twig = new Twig_Environment($loader);
+
+    return $twig;
+});
+
+return $injector;
+```
+
+With that, you can now use Twig as a dependency to any class that you want include to it. More on information about dependency injector can be found [here](https://github.com/rougin/slytherin/wiki/Dependency-Injector).
