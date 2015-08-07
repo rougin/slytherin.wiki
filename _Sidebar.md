@@ -1,4 +1,3 @@
-## Getting Started
-* [[Introduction|introduction]]
-
+## [[Introduction|introduction]]
+## Tutorial
 ## Libraries
