@@ -1,11 +1,16 @@
 To make Slytherin working, we need to find the certain libraries or components that can be applied to the following types below:
 
 * Dependency Injector
+   * Resolves the dependencies of your class and makes sure that the correct objects are injected when the class is instantiated
 * Error Handler
-* Renderer (Optional)
-* Request
-* Response
+   * Allows you to customize what happens if your code results in an error
+* HTTP Components
+   * Even though PHP has built-in variables in accessing HTTP, it is more easier if it has a nice object-oriented interface
+   * It consists of the following components:
+        * Request
+        * Response
 * Router
+   * A router dispatches to different handlers depending on rules that you have set up
 
 Including a library/component requires us to use an *interface*. It is used as a bridge for a library/component to actually interact with Slytherin. For example, we have a library named *FooError* and it is a error handler library. For us to include it with Slytherin, we must create a class and implement it to a *ErrorHandlerInterface* as provided by Slytherin.
 
