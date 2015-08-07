@@ -1,4 +1,4 @@
 ## Getting Started
-* [[Welcome|welcome]]
+* [[Introduction|introduction]]
 
 ## Libraries
