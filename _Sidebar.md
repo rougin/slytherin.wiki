@@ -1,6 +1,6 @@
 ## Getting Started
 
-* [[Setting Up|setting_up]]
-* [[Using Interfaces|using_interfaces]]
+* [[Directory Structure|Directory-Structure]]
+* [[Using Interfaces|Using-Interfaces]]
 
 ## Libraries
