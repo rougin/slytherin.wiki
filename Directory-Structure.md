@@ -15,4 +15,4 @@ After running ```composer install```, Slytherin has included an installation scr
     * Controllers
     * Models
 
-If you don't like the directory structure above, you can always change it according to your needs. It does not limit you to stick with it.
+If you don't like the directory structure above, you can always change it according to your needs. Slytherin does not limit you to stick with it.
