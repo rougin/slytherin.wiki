@@ -12,26 +12,27 @@ To make Slytherin working, we need to find the certain libraries or components t
 * [Router](https://github.com/rougin/slytherin/wiki/Router)
    * Dispatches to different handlers depending on rules that you have set up
 
-Including a library/component requires us to use an *interface*. It is used as a bridge for a library/component to actually interact with Slytherin. For example, we have a library named *FooError* and it is a error handler library. For us to include it with Slytherin, we must create a class and implement it to a [Error Handler Interface](https://github.com/rougin/slytherin/blob/master/src/Interfaces/ErrorHandlerInterface.php) as provided by Slytherin.
+Including a library/component requires us to use an *interface*. It is used as a bridge for a library/component to actually interact with Slytherin. For example, we have a library named [Whoops](http://filp.github.io/whoops/) and it is a error handler library. To include it in the list of components, we must create a class and implement it to a [Error Handler Interface](https://github.com/rougin/slytherin/blob/master/src/Interfaces/ErrorHandlerInterface.php) as provided by Slytherin.
 
-**src/Components/FooError.php**
+**src/Components/Whoops.php**
 
 ```php
-<?php
 
 namespace App\Components;
 
 use Rougin\Slytherin\Interfaces\ErrorHandlerInterface;
-use Foo\Error;
+use Whoops\Run;
+use Whoops\Handler\PrettyPageHandler;
+use Whoops\Handler\JsonResponseHandler;
 
-class FooError implements ErrorHandlerInterface
+class Whoops implements ErrorHandlerInterface
 {
     protected $environment;
-    protected $error;
+    protected $whoops;
 
-    public function __construct(Error $error)
+    public function __construct(Run $whoops)
     {
-        $this->error = $error;
+        $this->whoops = $whoops;
     }
 
     /**
@@ -53,14 +54,15 @@ class FooError implements ErrorHandlerInterface
     public function display()
     {
         if ($this->environment !== 'production') {
-            $this->error->loadHandler();
+            $this->whoops->pushHandler(new PrettyPageHandler);
+            $this->whoops->pushHandler(new JsonResponseHandler);
         } else {
-            $this->whoops->addHandler(function ($e) {
+            $this->whoops->pushHandler(function ($e) {
                 echo 'Friendly error page and send an email to the developer';
             });
         }
 
-        return $this->error->run();
+        return $this->whoops->register();
     }
 }
 ```
@@ -70,12 +72,12 @@ Then include it in the list of components.
 **app/config/components.php**
 
 ```php
-use App\Components\FooError;
-use Foo\Error;
+use App\Components\Whoops;
+use Whoops\Run;
 
 return [
     ...
-    'error_handler' => new FooError(new Error),
+    'error_handler' => new Whoops(new Rune),
     ...
 ];
 ```
