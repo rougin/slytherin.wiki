@@ -104,7 +104,7 @@ return [
 ];
 ```
 
-After installing the components, let's prepared the *Twig_Environment*.
+After installing the components, let's make *Twig_Environment* be prepared as a dependency.
 
 **app/config/dependencies.php**
 
