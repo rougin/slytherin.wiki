@@ -1,0 +1,38 @@
+A dependency injector performs a [dependency injection](https://en.wikipedia.org/wiki/Dependency_injection) to a class with dependencies.
+
+In this example, let's create two classes like this:
+
+```php
+class Foo
+{
+    // ... Code
+}
+
+class Bar
+{
+    protected $foo;
+
+    public function __construct(Foo $foo)
+    {
+        $this->foo = $foo;
+    }
+}
+```
+
+In order for ```Bar``` to have an instance of ```Foo```, we need to do this:
+
+```php
+$foo = new Foo;
+$bar = new Bar($foo);
+```
+
+But if you want to declare a class with a dependency that needs also a dependency to it? You need to that thing above again and again, which is tiring for a developer. In order to fix that problem, we need to use a dependency injector to resolve dependencies to classes easily.
+
+```php
+
+// ... Given that Foo and Bar classes were included
+
+$injector = new DependencyInjector;
+
+$bar = $injector->make('Bar');
+```
