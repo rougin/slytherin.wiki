@@ -1,4 +1,4 @@
-A dependency injector performs a [dependency injection](https://en.wikipedia.org/wiki/Dependency_injection) to a class with dependencies.
+A dependency injector performs a [dependency injection](https://en.wikipedia.org/wiki/Dependency_injection) principle. It resolves the dependencies of your class and makes sure that the correct objects are injected when the class is instantiated.
 
 In this example, let's create two classes like this:
 
