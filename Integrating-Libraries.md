@@ -9,7 +9,7 @@ In this example, we will use [Twig](http://twig.sensiolabs.org/) as the template
 ```php
 namespace App\Components;
 
-use Rougin\Slytherin\Interfaces\RendererInterface;
+use Rougin\Slytherin\Interfaces\Template\RendererInterface;
 use Twig_Environment;
 
 class Twig implements RendererInterface
@@ -39,7 +39,7 @@ For this example, we will use [Auryn](https://github.com/rdlowrey/Auryn) and imp
 namespace App\Components;
 
 use Auryn\Injector;
-use Rougin\Slytherin\Interfaces\DependencyInjectorInterface;
+use Rougin\Slytherin\Interfaces\IoC\DependencyInjectorInterface;
 
 class Auryn implements DependencyInjectorInterface
 {
