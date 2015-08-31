@@ -48,7 +48,7 @@ To integrate a dependency injector to Slytherin, you will need to implement the 
 namespace App\Components;
 
 use Auryn\Injector;
-use Rougin\Slytherin\Interfaces\DependencyInjectorInterface;
+use Rougin\Slytherin\Interfaces\IoC\DependencyInjectorInterface;
 
 class Auryn implements DependencyInjectorInterface
 {
@@ -57,11 +57,6 @@ class Auryn implements DependencyInjectorInterface
     public function __construct(Injector $injector)
     {
         $this->injector = $injector;
-    }
-
-    public function delegate($name, $callableOrMethodStr)
-    {
-        return $this->injector->delegate($name, $callableOrMethodStr);
     }
 
     public function make($name, array $args = array())
