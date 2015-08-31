@@ -2,8 +2,6 @@ Integrating libraries in Slytherin is cool and simple, as long as you understand
 
 Before we proceed on how to integrate libraries/components, it is important that you must have a dependency injector in order to resolve the dependencies of the library of your choice. It is also okay not to have it but you will having a hard time implementing a library to Slytherin without it.
 
-Also, always use interfaces, as described as **I** in [SOLID](https://en.wikipedia.org/wiki/SOLID_(object-oriented_design)). If the interface that you want does not exists, just create one and make a pull request here if that interface can be applied to list of libraries.
-
 In this example, we will use [Twig](http://twig.sensiolabs.org/) as the template library and Slytherin's [Renderer Interface](https://github.com/rougin/slytherin/blob/master/src/Interfaces/RendererInterface.php) for its interface:
 
 **app/Components/Twig.php**
