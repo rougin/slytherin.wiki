@@ -19,7 +19,7 @@ In this example, we have a library named [Whoops](http://filp.github.io/whoops/)
 
 namespace App\Components;
 
-use Rougin\Slytherin\Interfaces\ErrorHandlerInterface;
+use Rougin\Slytherin\Interfaces\ErrorHandling\ErrorHandlerInterface;
 use Whoops\Run;
 use Whoops\Handler\PrettyPageHandler;
 
