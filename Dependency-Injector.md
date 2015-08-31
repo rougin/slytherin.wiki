@@ -26,13 +26,14 @@ $foo = new Foo;
 $bar = new Bar($foo);
 ```
 
-But if you want to declare a class with a dependency that needs also a dependency to it? You need to that thing above again and again, which is tiring for a developer. In order to fix that problem, we need to use a dependency injector to resolve dependencies to classes easily.
+But what if you want to declare a class with a dependency that needs also a dependency to it? You need to that thing above again and again, which is tiring for a developer. In order to fix that problem, we need to use a dependency injector to resolve dependencies to classes easily.
 
 ```php
-
 // ... Given that Foo and Bar classes were included
 
 $injector = new DependencyInjector;
 
 $bar = $injector->make('Bar');
 ```
+
+That's a basic functionality of a dependency injector. Some libraries also provides more functionalities other than that. You can find a list of libraries that implement the dependency injection design pattern at [awesome-php](https://github.com/ziadoz/awesome-php#dependency-injection).
