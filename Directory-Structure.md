@@ -1,7 +1,7 @@
 ```json
     "scripts": {
         "post-install-cmd": [
-            "Rougin\\Slytherin\\Installer::deploy"
+            "Rougin\\Slytherin\\Installation\\Installer::deploy"
         ]
     }
 ```
