@@ -13,7 +13,7 @@ Including a component requires us to use an *interface*. Interfaces are used as 
 
 ## Example
 
-[Whoops](http://filp.github.io/whoops/) is an error handler library. To include it in the list of components, we must create a class and implement it to a [Error Handler Interface](https://github.com/rougin/slytherin/blob/master/src/Interfaces/ErrorHandlerInterface.php) as provided by Slytherin.
+[Whoops](http://filp.github.io/whoops/) is an error handler library. To include it in the list of components, we must create a class and implement it to a [Error Handler Interface](https://github.com/rougin/slytherin/blob/master/src/Interfaces/ErrorHandling/ErrorHandlerInterface.php) as provided by Slytherin.
 
 ```php
 use Rougin\Slytherin\Interfaces\ErrorHandling\ErrorHandlerInterface;
