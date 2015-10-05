@@ -40,7 +40,7 @@ That's a basic functionality of a dependency injector. Some libraries also provi
 
 ## Example
 
-To integrate a dependency injector to Slytherin, you will need to implement the component in a [DependencyInjectorInterface](https://github.com/rougin/slytherin/blob/master/src/Interfaces/DependencyInjectorInterface.php). Let's use [Auryn](https://github.com/rdlowrey/Auryn) in this example but it's up to you on what component you will choose.
+To integrate a dependency injector to Slytherin, you will need to implement the component in a [Dependency Injector Interface](https://github.com/rougin/slytherin/blob/master/src/Interfaces/DependencyInjectorInterface.php). Let's use [Auryn](https://github.com/rdlowrey/Auryn) in this example but it's up to you on what component you will choose.
 
 ```php
 use Auryn\Injector;
