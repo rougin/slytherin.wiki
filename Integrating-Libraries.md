@@ -4,7 +4,7 @@ Before we proceed on how to integrate libraries/components, it is important that
 
 ## Example
 
-Let's use [Twig](http://twig.sensiolabs.org/) as the template library and Slytherin's [Renderer Interface](https://github.com/rougin/slytherin/blob/master/src/Interfaces/RendererInterface.php) for its interface:
+Let's use [Twig](http://twig.sensiolabs.org/) as the template library and Slytherin's [Renderer Interface](https://github.com/rougin/slytherin/blob/master/src/Interfaces/Template/RendererInterface.php) for its interface:
 
 ```php
 use Rougin\Slytherin\Interfaces\Template\RendererInterface;
@@ -28,7 +28,7 @@ class Twig implements RendererInterface
 
 You will now notice that the *Twig_Environment* is used as a dependency but according to their [documentation](http://twig.sensiolabs.org/doc/intro.html#installation), it is needed to be prepared first before it will be called as a dependency. In order to fix that, this is the time that we will use a dependency injector.
 
-Let us now use [Auryn](https://github.com/rdlowrey/Auryn) and implement this library using the [Dependency Injector Interface](https://github.com/rougin/slytherin/blob/master/src/Interfaces/DependencyInjectorInterface.php).
+Let us now use [Auryn](https://github.com/rdlowrey/Auryn) and implement this library using the [Dependency Injector Interface](https://github.com/rougin/slytherin/blob/master/src/Interfaces/IoC/DependencyInjectorInterface.php).
 
 ```php
 use Auryn\Injector;
