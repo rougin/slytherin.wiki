@@ -2,16 +2,11 @@ An error handler allows you to customize what happens if your code results in an
 
 Errors are a good way to display what is wrong in your application, from a developer's perspective. But it can be very dangerous to show a very detailed error message into production because it might get used as a information by hackers on how to gain access to your precious application. To fix that, you either disable error handling in PHP or use a library that will display a nice message when an error occurs.
 
-## Integration in Slytherin
+## Example
 
 To integrate an error handler to Slytherin, you will need to implement the component in a [Error Handler Interface](https://github.com/rougin/slytherin/blob/master/src/Interfaces/ErrorHandlerInterface.php). Let's use [Whoops](http://filp.github.io/whoops/) in this example but it's up to you on what component you will choose.
 
-**src/Components/Whoops.php**
-
 ```php
-
-namespace App\Components;
-
 use Rougin\Slytherin\Interfaces\ErrorHandling\ErrorHandlerInterface;
 use Whoops\Run;
 use Whoops\Handler\PrettyPageHandler;
@@ -47,8 +42,6 @@ class Whoops implements ErrorHandlerInterface
 ```
 
 Then include it in the list of components.
-
-**app/components.php**
 
 ```php
 use App\Components\Whoops;
