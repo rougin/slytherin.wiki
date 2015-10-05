@@ -16,9 +16,6 @@ Including a component requires us to use an *interface*. Interfaces are used as 
 [Whoops](http://filp.github.io/whoops/) is an error handler library. To include it in the list of components, we must create a class and implement it to a [Error Handler Interface](https://github.com/rougin/slytherin/blob/master/src/Interfaces/ErrorHandlerInterface.php) as provided by Slytherin.
 
 ```php
-
-namespace App\Components;
-
 use Rougin\Slytherin\Interfaces\ErrorHandling\ErrorHandlerInterface;
 use Whoops\Run;
 use Whoops\Handler\PrettyPageHandler;
