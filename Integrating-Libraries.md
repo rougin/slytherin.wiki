@@ -2,13 +2,11 @@ Integrating libraries in Slytherin is cool and simple, as long as you understand
 
 Before we proceed on how to integrate libraries/components, it is important that you must have a dependency injector in order to resolve the dependencies of the library of your choice. It is also okay not to have it but you will having a hard time implementing a library to Slytherin without it.
 
-In this example, we will use [Twig](http://twig.sensiolabs.org/) as the template library and Slytherin's [Renderer Interface](https://github.com/rougin/slytherin/blob/master/src/Interfaces/RendererInterface.php) for its interface:
+## Example
 
-**app/Components/Twig.php**
+Let's use [Twig](http://twig.sensiolabs.org/) as the template library and Slytherin's [Renderer Interface](https://github.com/rougin/slytherin/blob/master/src/Interfaces/RendererInterface.php) for its interface:
 
 ```php
-namespace App\Components;
-
 use Rougin\Slytherin\Interfaces\Template\RendererInterface;
 use Twig_Environment;
 
@@ -26,18 +24,13 @@ class Twig implements RendererInterface
         return $this->renderer->render("$template.html", $data);
     }
 }
-
 ```
 
 You will now notice that the *Twig_Environment* is used as a dependency but according to their [documentation](http://twig.sensiolabs.org/doc/intro.html#installation), it is needed to be prepared first before it will be called as a dependency. In order to fix that, this is the time that we will use a dependency injector.
 
-For this example, we will use [Auryn](https://github.com/rdlowrey/Auryn) and implement this library using the [Dependency Injector Interface](https://github.com/rougin/slytherin/blob/master/src/Interfaces/DependencyInjectorInterface.php).
-
-**app/Components/Auryn.php**
+Let us now use [Auryn](https://github.com/rdlowrey/Auryn) and implement this library using the [Dependency Injector Interface](https://github.com/rougin/slytherin/blob/master/src/Interfaces/DependencyInjectorInterface.php).
 
 ```php
-namespace App\Components;
-
 use Auryn\Injector;
 use Rougin\Slytherin\Interfaces\IoC\DependencyInjectorInterface;
 
@@ -62,9 +55,7 @@ class Auryn implements DependencyInjectorInterface
 }
 ```
 
-Then include it in the list of components.
-
-**app/components.php**
+Include it in the list of components after.
 
 ```php
 use App\Components\Auryn;
@@ -75,9 +66,7 @@ return [
 ];
 ```
 
-After installing the components, let's create a file called **dependencies.php** where we will prepare the *Twig_Environment* as a dependency. 
-
-**app/dependencies.php**
+After installing the components, let's create a ```.php``` file where we will prepare the *Twig_Environment* as a dependency. 
 
 ```php
 $components = require 'components.php';
