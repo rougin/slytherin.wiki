@@ -38,15 +38,11 @@ $bar = $injector->make('Bar');
 
 That's a basic functionality of a dependency injector. Some libraries also provides more functionalities other than that. You can find a list of libraries that implement the dependency injection design pattern at [awesome-php](https://github.com/ziadoz/awesome-php#dependency-injection).
 
-## Integration in Slytherin
+## Example
 
 To integrate a dependency injector to Slytherin, you will need to implement the component in a [DependencyInjectorInterface](https://github.com/rougin/slytherin/blob/master/src/Interfaces/DependencyInjectorInterface.php). Let's use [Auryn](https://github.com/rdlowrey/Auryn) in this example but it's up to you on what component you will choose.
 
-**app/Components/Auryn.php**
-
 ```php
-namespace App\Components;
-
 use Auryn\Injector;
 use Rougin\Slytherin\Interfaces\IoC\DependencyInjectorInterface;
 
@@ -67,8 +63,6 @@ class Auryn implements DependencyInjectorInterface
 ```
 
 Then include it in the list of components.
-
-**app/components.php**
 
 ```php
 use App\Components\Auryn;
