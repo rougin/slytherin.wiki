@@ -61,4 +61,4 @@ return [
 ];
 ```
 
-The steps is also the same on other required components to be included. With the use of interfaces, this makes Slytherin extensible to other libraries or components that you want. More on about interfaces can be found [here](http://php.net/manual/en/language.oop5.interfaces.php).
+The steps is also the same on other required components to be included. With the use of interfaces, this makes Slytherin extensible to other libraries or components that you want. More on about interfaces can be found [here](http://php.net/manual/en/language.oop5.interfaces.php). Also, more information about error handlers can be found [here](https://github.com/rougin/slytherin/wiki/Error-Handler).
