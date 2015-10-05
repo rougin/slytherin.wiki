@@ -1,4 +1,4 @@
-In PHP, there are built in functions that can work in HTTP. However, if you need to implement it in a nice and clean way, you will need a library with a nice object-oriented interface that can be integrated easily to your application.
+In PHP, there are built in functions that can work in HTTP. There is also a list of functions that are related to it and it can be found [here](http://php.net/manual/en/ref.http.php). However, if you need to implement it in a nice and clean way, you will need a library with a nice object-oriented interface that can be integrated easily to your application.
 
 ## Example
 
