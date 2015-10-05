@@ -17,8 +17,8 @@ Including a component requires us to use an *interface*. Interfaces are used as 
 
 ```php
 use Rougin\Slytherin\Interfaces\ErrorHandling\ErrorHandlerInterface;
-use Whoops\Run;
 use Whoops\Handler\PrettyPageHandler;
+use Whoops\Run;
 
 class Whoops implements ErrorHandlerInterface
 {
