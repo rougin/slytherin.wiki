@@ -72,3 +72,5 @@ return [
     'dependency_injector' => new Auryn(new Injector)
 ];
 ```
+
+Depending on the library that you chose, you will need a file to contain the list of classes that needs to be injected.
