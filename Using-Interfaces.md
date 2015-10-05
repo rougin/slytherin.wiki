@@ -11,9 +11,9 @@ To make Slytherin working, we need to find the certain libraries or components t
 
 Including a component requires us to use an *interface*. Interfaces are used as a bridge for a component to actually interact with Slytherin.
 
-In this example, we have a library named [Whoops](http://filp.github.io/whoops/) and it is a error handler library. To include it in the list of components, we must create a class and implement it to a [Error Handler Interface](https://github.com/rougin/slytherin/blob/master/src/Interfaces/ErrorHandlerInterface.php) as provided by Slytherin.
+## Example
 
-**src/Components/Whoops.php**
+[Whoops](http://filp.github.io/whoops/) is an error handler library. To include it in the list of components, we must create a class and implement it to a [Error Handler Interface](https://github.com/rougin/slytherin/blob/master/src/Interfaces/ErrorHandlerInterface.php) as provided by Slytherin.
 
 ```php
 
@@ -53,9 +53,7 @@ class Whoops implements ErrorHandlerInterface
 }
 ```
 
-Then include it in the list of components.
-
-**app/components.php**
+After that, include it in the list of components.
 
 ```php
 use App\Components\Whoops;
