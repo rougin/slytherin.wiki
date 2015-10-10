@@ -12,6 +12,6 @@
 * [[Dependency Injector|Dependency-Injector]]
 * [[Error Handler|Error-Handler]]
 * [[HTTP Components|HTTP-Components]]
-* [[Router|Router]]
+* [[Dispatcher|Dispatcher]]
 
 ## Libraries
