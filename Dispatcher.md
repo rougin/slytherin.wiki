@@ -2,7 +2,7 @@ A Dispatcher uses the information from the ```Router``` to actually generate the
 
 ## Example
 
-To integrate a dispatcher to Slytherin, you will need to implement the component both in [Dispatcher Interface](https://github.com/rougin/slytherin/blob/master/src/Dispatching/DispatcherInterface.php) and [Router Interface](https://github.com/rougin/slytherin/blob/master/src/Dispatching/RouterInterface.php). Let's use [FastRoute](https://github.com/nikic/FastRoute) in this example but it's up to you on what component you will choose and how you will implement the component.
+To integrate a dispatcher to Slytherin, you will need to implement the component both in [Dispatcher Interface](https://github.com/rougin/slytherin/blob/master/src/Dispatching/DispatcherInterface.php) and [Router Interface](https://github.com/rougin/slytherin/blob/master/src/Dispatching/RouterInterface.php). Let's use [FastRoute](https://github.com/nikic/FastRoute) in this example but it's up to you on what component you will choose and how you will implement it.
 
 ```php
 use FastRoute\RouteCollector;
@@ -132,4 +132,4 @@ $components->setDispatcher(
 );
 ```
 
-**NOTE**: If you included a dispatcher as a component, you can also do like the example above. It can saves your time from setting up the parameters for the component.
+**NOTE**: If you included a dependency injector as a component, you can also do like the example above. It can saves your time from setting up the parameters for the component.
