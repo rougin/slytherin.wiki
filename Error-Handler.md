@@ -1,52 +1,98 @@
-An error handler allows you to customize what happens if your code results in an error.
-
-Errors are a good way to display what is wrong in your application, from a developer's perspective. But it can be very dangerous to show a very detailed error message into production because it might get used as a information by hackers on how to gain access to your precious application. To fix that, you either disable error handling in PHP or use a library that will display a nice message when an error occurs.
+In PHP, there are built in functions that can work in HTTP. There is also a list of functions that are related to it and it can be found [here](http://php.net/manual/en/ref.http.php). However, if you need to implement it in a nice and clean way, you will need a library with a nice object-oriented interface that can be integrated easily to your application.
 
 ## Example
 
-To integrate an error handler to Slytherin, you will need to implement the component in a [Error Handler Interface](https://github.com/rougin/slytherin/blob/master/src/ErrorHandler/ErrorHandlerInterface.php). Let us use [Whoops](http://filp.github.io/whoops/) in this example but it is up to you on what component you will choose.
+To integrate a HTTP component to Slytherin, you need to implement them in both [Request](https://github.com/rougin/slytherin/blob/master/src/Http/RequestInterface.php) and [Response](https://github.com/rougin/slytherin/blob/master/src/Http/ResponseInterface.php) interfaces.
+
+Why do we need to implement two classes for a HTTP component if we can have it in a one cool class? They are needed to be seperated because of the [Single Responsibility Principle](https://en.wikipedia.org/wiki/Single_responsibility_principle). In object-oriented programming, the said principle states that every class should have responsibility over a single part of the functionality provided by the software, and that responsibility should be entirely encapsulated by the class. All its services should be narrowly aligned with that responsibility.
+
+With that principle, it's easier for you to debug a certain problem in a class because you can easily determine the responsibility that is included to it.
 
 ```php
-use Whoops\Run;
-use Whoops\Handler\PrettyPageHandler;
-use Rougin\Slytherin\ErrorHandler\ErrorHandlerInterface;
+use Http\HttpRequest;
+use Rougin\Slytherin\Http\RequestInterface;
 
-class Whoops implements ErrorHandlerInterface
+/**
+ * Request
+ *
+ * A simple implementation of a HTTP request library built on top of
+ * Patrick Louys' HTTP Component.
+ *
+ * https://github.com/PatrickLouys/http
+ * 
+ * @package Slytherin
+ * @author  Rougin Royce Gutib <rougingutib@gmail.com>
+ */
+class Request implements RequestInterface
 {
-    protected $environment;
-    protected $whoops;
+    protected $request;
 
-    public function __construct(Run $whoops)
+    public function __construct(HttpRequest $request)
     {
-        $this->whoops = $whoops;
+        $this->request = $request;
     }
 
-    public function setEnvironment($environment)
+    public function getMethod()
     {
-        $this->environment = $environment;
+        return $this->request->getMethod();
     }
 
-    public function display()
+    public function getPath()
     {
-        if ($this->environment !== 'production') {
-            $this->whoops->pushHandler(new PrettyPageHandler);
-        } else {
-            $this->whoops->pushHandler(function ($e) {
-                echo 'Friendly error page and send an email to the developer';
-            });
-        }
-
-        return $this->whoops->register();
+        return $this->request->getPath();
     }
 }
 ```
 
-Set it as an error handler component via ```ComponentCollection``` after.
+```php
+use Http\HttpResponse;
+use Rougin\Slytherin\Http\ResponseInterface;
+
+/**
+ * Response
+ *
+ * A simple implementation of a HTTP response library built on top of
+ * Patrick Louys' HTTP Component.
+ *
+ * https://github.com/PatrickLouys/http
+ */
+class Response implements ResponseInterface
+{
+    protected $response;
+
+    public function __construct(HttpResponse $response)
+    {
+        $this->response = $response;
+    }
+
+    public function setContent($content)
+    {
+        return $this->response->setContent($content);
+    }
+
+    public function setStatusCode($code, $text = null)
+    {
+        return $this->response->setStatusCode($code, $text);
+    }
+
+    public function getContent()
+    {
+        return $this->response->getContent();
+    }
+}
+```
+
+Set it as a HTTP component via ```ComponentCollection``` after.
 
 ```php
 $components = new Rougin\Slytherin\ComponentCollection;
 
-$components->setErrorHandler(
-    new Rougin\Slytherin\ErrorHandler\Whoops(new Whoops\Run)
+// ...
+
+$components->setHttp(
+    $injector->make('Rougin\Slytherin\Http\Request'),
+    $injector->make('Rougin\Slytherin\Http\Response')
 );
 ```
+
+*NOTE*: If you included a dependency injector as a component, you can also do like the example above. It can saves your time from setting parameters for the component
