@@ -4,12 +4,12 @@ Errors are a good way to display what is wrong in your application, from a devel
 
 ## Example
 
-To integrate an error handler to Slytherin, you will need to implement the component in a [Error Handler Interface](https://github.com/rougin/slytherin/blob/master/src/Interfaces/ErrorHandlerInterface.php). Let us use [Whoops](http://filp.github.io/whoops/) in this example but it is up to you on what component you will choose.
+To integrate an error handler to Slytherin, you will need to implement the component in a [Error Handler Interface](https://github.com/rougin/slytherin/blob/master/src/ErrorHandler/ErrorHandlerInterface.php). Let us use [Whoops](http://filp.github.io/whoops/) in this example but it is up to you on what component you will choose.
 
 ```php
-use Rougin\Slytherin\Interfaces\ErrorHandling\ErrorHandlerInterface;
-use Whoops\Handler\PrettyPageHandler;
 use Whoops\Run;
+use Whoops\Handler\PrettyPageHandler;
+use Rougin\Slytherin\ErrorHandler\ErrorHandlerInterface;
 
 class Whoops implements ErrorHandlerInterface
 {
@@ -41,13 +41,12 @@ class Whoops implements ErrorHandlerInterface
 }
 ```
 
-Then include it in the list of components.
+Set it as an error handler component via ```ComponentCollection``` after.
 
 ```php
-use App\Components\Whoops;
-use Whoops\Run;
+$components = new Rougin\Slytherin\ComponentCollection;
 
-return [
-    'error_handler' => new Whoops(new Run)
-];
+$components->setErrorHandler(
+    new Rougin\Slytherin\ErrorHandler\Whoops(new Whoops\Run)
+);
 ```
