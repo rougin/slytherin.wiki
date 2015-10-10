@@ -2,6 +2,6 @@ Heavily inspired by this awesome [tutorial](https://github.com/PatrickLouys/no-f
 
 # References
 
-* [Awesome PHP!](https://github.com/ziadoz/awesome-php)
-* [Dominik Liebler](https://github.com/domnikl)'s [PHP Design Patterns](http://designpatternsphp.readthedocs.org/en/latest/)
-* [Patrick Louys](https://github.com/PatrickLouys/no-framework-tutorial)' [No Framework Tutorial](https://github.com/PatrickLouys/no-framework-tutorial)
+* [Jamie York's](https://github.com/ziadoz) [Awesome PHP!](https://github.com/ziadoz/awesome-php)
+* [Dominik Liebler's](https://github.com/domnikl) [PHP Design Patterns](http://designpatternsphp.readthedocs.org/en/latest/)
+* [Patrick Louys'](https://github.com/PatrickLouys/no-framework-tutorial) [No Framework Tutorial](https://github.com/PatrickLouys/no-framework-tutorial)
