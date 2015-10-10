@@ -20,7 +20,7 @@ After that, set it as an error handler component via ```ComponentCollection```.
 ```php
 $components = new Rougin\Slytherin\ComponentCollection;
 
-$components->setErrorHandler(new App\YourErrorHandler);
+$components->setErrorHandler(new Rougin\Slytherin\ErrorHandler\Whoops(new Whoops\Run));
 ```
 
 The steps is also the same on other required components to be included. With the use of interfaces, this makes Slytherin extensible to other libraries or components that you want. More on about interfaces can be found [here](http://php.net/manual/en/language.oop5.interfaces.php). Also, more information about error handlers can be found [here](https://github.com/rougin/slytherin/wiki/Error-Handler).
