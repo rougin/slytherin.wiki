@@ -95,4 +95,4 @@ $components->setHttp(
 );
 ```
 
-*NOTE*: If you included a dependency injector as a component, you can also do like the example above. It can saves your time from setting parameters for the component
+**NOTE**: If you included a dependency injector as a component, you can also do like the example above. It can saves your time from setting parameters for the component
