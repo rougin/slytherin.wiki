@@ -62,7 +62,7 @@ class Auryn implements DependencyInjectorInterface
 }
 ```
 
-Depending on the library that you chose, you will need to instantiate first your dependencies before adding it as the dependency injector in ```ComponentCollection```.
+Depending on the library that you chose, you will need to instantiate first your dependencies before adding it as the dependency injector component in ```ComponentCollection```.
 
 ```php
 $components = new Rougin\Slytherin\ComponentCollection;
