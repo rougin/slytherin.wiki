@@ -3,4 +3,5 @@ Heavily inspired by this awesome [tutorial](https://github.com/PatrickLouys/no-f
 # References
 
 * [Awesome PHP!](https://github.com/ziadoz/awesome-php)
-* [Patrick Louys's No Framework Tutorial](https://github.com/PatrickLouys/no-framework-tutorial)
+* [Dominik Liebler](https://github.com/domnikl)'s [PHP Design Patterns](http://designpatternsphp.readthedocs.org/en/latest/)
+* [Patrick Louys](https://github.com/PatrickLouys/no-framework-tutorial)' [No Framework Tutorial](https://github.com/PatrickLouys/no-framework-tutorial)
