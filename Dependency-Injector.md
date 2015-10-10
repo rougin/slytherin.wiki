@@ -44,7 +44,7 @@ To integrate a dependency injector to Slytherin, you will need to implement the 
 
 ```php
 use Auryn\Injector;
-use Rougin\Slytherin\Interfaces\IoC\DependencyInjectorInterface;
+use Rougin\Slytherin\IoC\DependencyInjectorInterface;
 
 class Auryn implements DependencyInjectorInterface
 {
@@ -62,15 +62,14 @@ class Auryn implements DependencyInjectorInterface
 }
 ```
 
-Then include it in the list of components.
+Depending on the library that you chose, you will to instantiate first your dependencies before adding it as the dependency injector in ```ComponentCollection```.
 
 ```php
-use App\Components\Auryn;
-use Auryn\Injector;
+$components = new Rougin\Slytherin\ComponentCollection;
 
-return [
-    'dependency_injector' => new Auryn(new Injector)
-];
+$injector = new Rougin\Slytherin\IoC\Auryn(new Auryn\Injector);
+
+// Instantiate your dependencies here...
+
+$components->setDependencyInjector($injector);
 ```
-
-Depending on the library that you chose, you will need a file to contain the list of classes that needs to be injected.
