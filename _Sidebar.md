@@ -4,6 +4,7 @@
 
 ## Getting Started
 
+* [[Installation|Installation]]
 * [[Using Interfaces|Using-Interfaces]]
 * [[Integrating Libraries|Integrating-Libraries]]
 
