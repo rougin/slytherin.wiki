@@ -10,8 +10,8 @@
 ## Components
 
 * [[Dependency Injector|Dependency-Injector]]
-* [[Error Handler|Error-Handler]]
-* [[HTTP Components|HTTP-Components]]
 * [[Dispatcher|Dispatcher]]
+* [[HTTP Components|HTTP-Components]]
+* [[Error Handler|Error-Handler]]
 
 ## Libraries
