@@ -1,4 +1,4 @@
-A container resolves the dependencies of your class and inserts it to the container (list of instances).
+A [container](https://en.wikipedia.org/wiki/Container_(abstract_data_type)) resolves the dependencies of the specified class and inserts it to its container (list of instances) that can be used later.
 
 In this example, let's create two classes like this:
 
