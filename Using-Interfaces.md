@@ -1,7 +1,7 @@
 To make Slytherin working, we need to find the certain libraries or components that can be applied to the following categories below:
 
 * [Container](https://github.com/rougin/slytherin/wiki/Container)
-   * Resolves the dependencies of your class and makes sure that the correct objects are injected when the class is instantiated
+   * Resolves the dependencies of your class and stores it in a container for later use.
 * [Debugger](https://github.com/rougin/slytherin/wiki/Debugger)
    * Assists the user in the detection and correction of errors in the web application.
 * [HTTP Components](https://github.com/rougin/slytherin/wiki/HTTP-Components)
