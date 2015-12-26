@@ -1,4 +1,4 @@
-An debugger (or an error handler) assists you in the detection and correction of errors in your applications.
+A debugger (or an error handler) assists you in the detection and correction of errors in your applications.
 
 Errors are a good way to display what is wrong in your application, from a developer's perspective. But it can be very dangerous to show a very detailed error message into production because it might get used as a information by hackers on how to gain access to your precious application. To fix that, you either disable error handling in PHP or use a library that will display a nice message when an error occurs.
 
