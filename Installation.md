@@ -4,7 +4,7 @@ You can install ```Slytherin``` via [Composer](https://getcomposer.org):
 $ composer require rougin/slytherin --no-dev
 ```
 
-**Warning**: If you install Slytherin with dev dependencies, you will get A LOT of packages from various packages (e.g., Auryn, Diactoros, etc.). These packages are required for testing only. They are not included when you run Composer with `--no-dev`.
+**Warning**: If you install Slytherin with dev dependencies, you will get packages that you may not use for your next web application (e.g., [Auryn](https://github.com/rdlowrey/auryn), [Diactoros](https://github.com/zendframework/zend-diactoros), etc.). These packages are required for testing only. They are not included when you run Composer with `--no-dev`.
 
 ## Usage
 
