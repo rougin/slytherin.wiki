@@ -13,9 +13,12 @@ $components = new Rougin\Slytherin\Components;
 
 // ...
 
+$container->add('Acme\Http\Request');
+$container->add('Acme\Http\Response');
+
 $components->setHttp(
-    $container->add('Rougin\Slytherin\Http\Request'),
-    $container->add('Rougin\Slytherin\Http\Response')
+    $container->get('Acme\Http\Request'),
+    $container->get('Acme\Http\Response')
 );
 ```
 
