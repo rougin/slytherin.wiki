@@ -4,7 +4,7 @@ To make Slytherin working, we need to find the certain packages that can be appl
    * Resolves the dependencies of your class and stores it in a container for later use.
 * [Debugger](https://github.com/rougin/slytherin/wiki/Debugger) *(optional)*
    * Assists the user in the detection and correction of errors in the web application.
-* [HTTP Components](https://github.com/rougin/slytherin/wiki/HTTP-Components)
+* [HTTP](https://github.com/rougin/slytherin/wiki/HTTP)
    * Even though PHP has built-in variables in accessing HTTP, it is more easier if it has a nice object-oriented interface
 * [Dispatcher](https://github.com/rougin/slytherin/wiki/Dispatcher)
    * Dispatches defined routes to different handlers depending on rules that you have set up
