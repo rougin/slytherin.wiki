@@ -1,10 +1,10 @@
 ## Introduction
 
 * [[Home|home]]
+* [[Installation|Installation]]
 
 ## Getting Started
 
-* [[Installation|Installation]]
 * [[Using Interfaces|Using-Interfaces]]
 * [[Integrating Libraries|Integrating-Libraries]]
 
@@ -12,7 +12,7 @@
 
 * [[Container|Container]]
 * [[Dispatcher|Dispatcher]]
-* [[HTTP Components|HTTP-Components]]
+* [[HTTP|HTTP]]
 * [[Debugger|Debugger]]
 
 ## Libraries
