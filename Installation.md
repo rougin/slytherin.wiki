@@ -9,16 +9,13 @@ $ composer require rougin/slytherin --no-dev
 ## Usage
 
 ``` php
-$components = new Rougin\Slytherin\ComponentCollection;
+$components = new Rougin\Slytherin\Components;
 
 $components
-    ->setDependencyInjector(/* Your favorite dependency injector */)
-    ->setDispatcher(/* Your favorite dispatcher/router */)
-    ->setErrorHandler(/* Your favorite error handler */)
-    ->setHttp(
-    	/* Your favorite request handler */,
-    	/* Your favorite response handler */
-    );
+    ->setContainer(new Acme\IoC\Container)
+    ->setDispatcher(new Acme\Dispatching\Dispatcher)
+    ->setDebugger(new Acme\Debug\Debugger)
+    ->setHttp(new Acme\Http\Request, new Acme\Http\Response);
 
 $application = new Rougin\Slytherin\Application($components);
 
