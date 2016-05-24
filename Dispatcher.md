@@ -2,7 +2,7 @@ A ```Dispatcher``` uses the information from the ```Router``` to actually genera
 
 ## Example
 
-To integrate a dispatcher to Slytherin, you will need to implement the component both in [Dispatcher Interface](https://github.com/rougin/slytherin/blob/master/src/Dispatching/DispatcherInterface.php) and [Router Interface](https://github.com/rougin/slytherin/blob/master/src/Dispatching/RouterInterface.php). I have also provided a sample implementation of a Dispatcher and Router [here](https://github.com/rougin/slytherin/tree/master/src/Dispatching).
+To integrate a dispatcher to Slytherin, you will need to implement the component both in [Dispatcher Interface](https://github.com/rougin/slytherin/blob/master/src/Dispatching/DispatcherInterface.php) and [Router Interface](https://github.com/rougin/slytherin/blob/master/src/Dispatching/RouterInterface.php). I have also provided a sample implementation of a Dispatcher and Router [here](https://github.com/rougin/slytherin/tree/master/src/Dispatching/Vanilla).
 
 Before adding it as a dispatcher component via ```ComponentCollection```, you may need to get first the routes for the dispatcher to utilize.
 
