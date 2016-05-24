@@ -9,7 +9,7 @@ $ composer require rougin/slytherin --no-dev
 ## Usage
 
 ``` php
-$components = new Rougin\Slytherin\Components;
+$components = new Rougin\Slytherin\ComponentCollection;
 
 $components
     ->setContainer(new Acme\IoC\Container)
