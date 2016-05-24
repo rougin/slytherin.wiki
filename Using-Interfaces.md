@@ -8,10 +8,10 @@ To make Slytherin working, we need to find the certain packages that can be appl
    * Dispatches defined routes to different handlers depending on rules that you have set up
 * [HTTP](https://github.com/rougin/slytherin/wiki/HTTP)
    * Even though PHP has built-in variables in accessing HTTP, it is more easier if it has a nice object-oriented interface
-* [Middleware](https://github.com/rougin/slytherin/wiki/Middleware)
+* [Middleware](https://github.com/rougin/slytherin/wiki/Middleware) *(optional)*
    * Enables you to manipulate HTTP Request and HTTP Response objects
 
-Including a package requires us to use an *interface*. Interfaces are used as a bridge for a package to actually interact with Slytherin.
+Including a package requires us to use an *interface*. Interfaces are used as a bridge to interact with Slytherin.
 
 ## Example
 
