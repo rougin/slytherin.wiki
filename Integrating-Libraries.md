@@ -13,7 +13,7 @@ You can now select a container library of your choice and it must be implemented
 Before adding it to the list of components for Slytherin to utilize, let us prepare the ```Twig_Environment``` as a dependency. 
 
 ```php
-$container = new Rougin\Slytherin\IoC\Container;
+$container = new Rougin\Slytherin\IoC\Vanilla\Container;
 
 $container->add('Twig_Environment', function () {
     $loader = new Twig_Loader_Filesystem('/your/folder/for/templates');
@@ -23,10 +23,10 @@ $container->add('Twig_Environment', function () {
 });
 ```
 
-After that, set it as a container component via ```Components```.
+After that, set it as a container component via ```ComponentCollection```.
 
 ```php
-$components = new Rougin\Slytherin\Components;
+$components = new Rougin\Slytherin\ComponentCollection;
 
 $components->setContainer($container);
 ```
