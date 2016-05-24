@@ -40,7 +40,7 @@ That's the basic functionality of a container. Some libraries also provides more
 
 ## Example
 
-To integrate a container to Slytherin, you will need to implement the component in a [Container Interface](https://github.com/rougin/slytherin/blob/master/src/IoC/ContainerInterface.php). Take note that the said class is also implemented in [Interop\ContainerInterface](https://github.com/container-interop/container-interop) for interoperability but I added a new method in order for Slytherin can interact on the specified package. I have also provided a sample implementation of a container [here](https://github.com/rougin/slytherin/blob/master/src/IoC/Container.php).
+To integrate a container to Slytherin, you will need to implement the component in a [Container Interface](https://github.com/rougin/slytherin/blob/master/src/IoC/ContainerInterface.php). Take note that the said class is also implemented in [Interop\ContainerInterface](https://github.com/container-interop/container-interop) for interoperability but I added a new method in order for Slytherin can interact on the specified package. I have also provided a sample implementation of a container [here](https://github.com/rougin/slytherin/blob/master/src/IoC/Vanilla/Container.php).
 
 Depending on the package that you want to use, you will need to instantiate first your dependencies before adding it as the container component in ```ComponentCollection```.
 
