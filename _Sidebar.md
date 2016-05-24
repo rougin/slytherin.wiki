@@ -14,5 +14,3 @@
 * [[Dispatcher|Dispatcher]]
 * [[HTTP|HTTP]]
 * [[Debugger|Debugger]]
-
-## Libraries
