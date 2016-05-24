@@ -45,8 +45,8 @@ To integrate a container to Slytherin, you will need to implement the component 
 Depending on the package that you want to use, you will need to instantiate first your dependencies before adding it as the container component in ```Components```.
 
 ```php
-$components = new Rougin\Slytherin\Components;
-$container = new Rougin\Slytherin\IoC\Container;
+$components = new Rougin\Slytherin\ComponentCollection;
+$container = new Rougin\Slytherin\IoC\Vanilla\Container;
 
 // Instantiate your dependencies here...
 
