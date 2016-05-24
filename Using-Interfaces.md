@@ -4,10 +4,12 @@ To make Slytherin working, we need to find the certain packages that can be appl
    * Resolves the dependencies of your class and stores it in a container for later use.
 * [Debugger](https://github.com/rougin/slytherin/wiki/Debugger) *(optional)*
    * Assists the user in the detection and correction of errors in the web application.
-* [HTTP](https://github.com/rougin/slytherin/wiki/HTTP)
-   * Even though PHP has built-in variables in accessing HTTP, it is more easier if it has a nice object-oriented interface
 * [Dispatcher](https://github.com/rougin/slytherin/wiki/Dispatcher)
    * Dispatches defined routes to different handlers depending on rules that you have set up
+* [HTTP](https://github.com/rougin/slytherin/wiki/HTTP)
+   * Even though PHP has built-in variables in accessing HTTP, it is more easier if it has a nice object-oriented interface
+* [Middleware](https://github.com/rougin/slytherin/wiki/Middleware)
+   * Enables you to manipulate HTTP Request and HTTP Response objects
 
 Including a package requires us to use an *interface*. Interfaces are used as a bridge for a package to actually interact with Slytherin.
 
@@ -18,10 +20,10 @@ Including a package requires us to use an *interface*. Interfaces are used as a 
 After that, set it as a debugger component via ```Components```.
 
 ```php
-$components = new Rougin\Slytherin\Components;
+$components = new Rougin\Slytherin\ComponentCollection;
 
 $components->setDebugger(
-	new Rougin\Slytherin\Debug\WhoopsDebugger(new Whoops\Run)
+	new Rougin\Slytherin\Debug\Whoops\Debugger(new Whoops\Run)
 );
 ```
 
