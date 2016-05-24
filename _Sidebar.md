@@ -11,6 +11,6 @@
 ## Components
 
 * [[Container|Container]]
+* [[Debugger|Debugger]]
 * [[Dispatcher|Dispatcher]]
 * [[HTTP|HTTP]]
-* [[Debugger|Debugger]]
