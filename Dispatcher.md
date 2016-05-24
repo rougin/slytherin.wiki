@@ -4,17 +4,17 @@ A ```Dispatcher``` uses the information from the ```Router``` to actually genera
 
 To integrate a dispatcher to Slytherin, you will need to implement the component both in [Dispatcher Interface](https://github.com/rougin/slytherin/blob/master/src/Dispatching/DispatcherInterface.php) and [Router Interface](https://github.com/rougin/slytherin/blob/master/src/Dispatching/RouterInterface.php). I have also provided a sample implementation of a Dispatcher and Router [here](https://github.com/rougin/slytherin/tree/master/src/Dispatching).
 
-Before adding it as a dispatcher component via ```Components```, you may need to get first the routes for the dispatcher to utilize.
+Before adding it as a dispatcher component via ```ComponentCollection```, you may need to get first the routes for the dispatcher to utilize.
 
 ```php
-$components = new Rougin\Slytherin\Components;
+$components = new Rougin\Slytherin\ComponentCollection;
 
-$router = $container->add('Rougin\Slytherin\Dispatching\Router');
+$router = $container->add('Rougin\Slytherin\Dispatching\Vanilla\Router');
 
 $router->addRouter('GET', '/greet', ['App\GreetController', 'show']);
 
 $components->setDispatcher(
-    $container->add('Rougin\Slytherin\Dispatching\Dispatcher')
+    $container->add('Rougin\Slytherin\Dispatching\Vanilla\Dispatcher')
 );
 ```
 
