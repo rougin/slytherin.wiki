@@ -6,10 +6,10 @@ Errors are a good way to display what is wrong in your application, from a devel
 
 To integrate an debugger to Slytherin, you will need to implement the component in an [Debugger Interface](https://github.com/rougin/slytherin/blob/master/src/Debug/DebuggerInterface.php). Let us use [Whoops](http://filp.github.io/whoops/) in this example but it is up to you on what component you will choose. The example of this implementation can be found [here](https://github.com/rougin/slytherin/blob/master/src/Debug/Whoops/WhoopsDebugger.php).
 
-Set it as an debugger component via ```ComponentCollection``` afterwards.
+Set it as an debugger component via ```Component\Collection``` afterwards.
 
 ```php
-$components = new Rougin\Slytherin\ComponentCollection;
+$components = new Rougin\Slytherin\Component\Collection;
 
 $components->setDebugger(
     new Rougin\Slytherin\Debug\Whoops\Debugger(new Whoops\Run)
