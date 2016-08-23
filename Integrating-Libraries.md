@@ -23,10 +23,10 @@ $container->add('Twig_Environment', function () {
 });
 ```
 
-After that, set it as a container component via ```ComponentCollection```.
+After that, set it as a container component via ```Component\Collection```.
 
 ```php
-$components = new Rougin\Slytherin\ComponentCollection;
+$components = new Rougin\Slytherin\Component\Collection;
 
 $components->setContainer($container);
 ```
