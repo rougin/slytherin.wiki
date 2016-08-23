@@ -9,13 +9,11 @@ Before adding it as a dispatcher component via ```Component\Collection```, you m
 ```php
 $components = new Rougin\Slytherin\Component\Collection;
 
-$router = $container->add('Rougin\Slytherin\Dispatching\Vanilla\Router');
+$router = new Rougin\Slytherin\Dispatching\Vanilla\Router;
 
-$router->addRouter('GET', '/greet', [ 'App\GreetController', 'show' ]);
+$router->addRoute('GET', '/greet', [ 'App\GreetController', 'show' ]);
 
 $components->setDispatcher(
-    $container->add('Rougin\Slytherin\Dispatching\Vanilla\Dispatcher')
+    new Rougin\Slytherin\Dispatching\Vanilla\Dispatcher($router)
 );
 ```
-
-**NOTE**: If you implemented a container before this, you can also do like the example above. It can saves your time from setting up the parameters for the component.
