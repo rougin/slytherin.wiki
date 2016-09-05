@@ -17,13 +17,13 @@ Including a package requires us to use an *interface*. Interfaces are used as a 
 
 [Whoops](http://filp.github.io/whoops/) is an error handler component. To include it in the list of components, we must create a class and implement it to a [Debugger Interface](https://github.com/rougin/slytherin/blob/master/src/Debug/DebuggerInterface.php) as provided by Slytherin. Or you can see an example of its implementation [here](https://github.com/rougin/slytherin/blob/master/src/Debug/WhoopsDebugger.php).
 
-After that, set it as a debugger component via ```Components```.
+After that, set it as a debugger component via ```Component\Collection```.
 
 ```php
-$components = new Rougin\Slytherin\ComponentCollection;
+$components = new Rougin\Slytherin\Component\Collection;
 
 $components->setDebugger(
-	new Rougin\Slytherin\Debug\Whoops\Debugger(new Whoops\Run)
+    new Rougin\Slytherin\Debug\Whoops\Debugger(new Whoops\Run)
 );
 ```
 
