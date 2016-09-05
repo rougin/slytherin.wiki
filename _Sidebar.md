@@ -17,4 +17,4 @@
 
 ## Development
 
-* [[Create a component|]]
+* [[Create A Component|Create A Component]]
