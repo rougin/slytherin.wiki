@@ -14,4 +14,7 @@
 * [[Debugger|Debugger]]
 * [[Dispatcher|Dispatcher]]
 * [[HTTP|HTTP]]
-* [[Custom|Custom]]
+
+## Development
+
+* [[Create a component|]]
