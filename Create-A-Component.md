@@ -1,0 +1,1 @@
+To create a new component, the class must be extended in an `AbstractComponent`. The said class is also implemented in `ComponentInterface` in order to interact in the Slytherin application.
