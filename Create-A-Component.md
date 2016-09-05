@@ -1,4 +1,4 @@
-To create a new component, it must be extended in an `AbstractComponent` class. The said class is also implemented in `ComponentInterface` in order to interact in the Slytherin application. As told in [Using Interfaces](https://github.com/rougin/slytherin/wiki/Using-Interfaces), the custom component can be classified as the following types below:
+To create a new component, it must be extended in an `AbstractComponent` class. The said class is also implemented in `ComponentInterface` in order to interact in the Slytherin application. As told in the [Using Interfaces](https://github.com/rougin/slytherin/wiki/Using-Interfaces) page, the custom component can be classified as the following types below:
 
 * `dispatcher`
 * `debugger`
