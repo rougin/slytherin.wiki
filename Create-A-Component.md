@@ -68,7 +68,7 @@ class HttpComponent extends AbstractComponent
 
 If you want the component to be added in the container, kindly include a code in `set` method. For the `get` method, it is used in getting instances from the said components types.
 
-To add as a component in the Slytherin application, it must be passed through `ComponentCollector` class.
+To add as a component in the Slytherin application, it must be passed through `Component\Collector` class.
 
 ``` php
 $components  = [ 'Acme\Components\HttpComponent', 'Acme\Components\MyNewComponent' ];
