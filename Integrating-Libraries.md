@@ -6,7 +6,7 @@ Before we proceed on how to integrate libraries/components, it is important that
 
 Let's use [Twig](http://twig.sensiolabs.org/) as the template library and Slytherin's [Renderer Interface](https://github.com/rougin/slytherin/blob/master/src/Template/RendererInterface.php) for its interface. You can see my implementation of this library [here](https://github.com/rougin/slytherin/blob/master/src/Template/Twig.php).
 
-You will now notice that the ```Twig_Environment``` is used as a dependency but according to their [documentation](http://twig.sensiolabs.org/doc/intro.html#installation), it is needed to be prepared first before it will be called as a dependency. In order to fix that, this is the time that we will use a container. You can select a container library of your choice [here](https://github.com/ziadoz/awesome-php#dependency-injection) and it must be implemented in a [Container Interface](https://github.com/container-interop/container-interop/blob/master/src/Interop/Container/ContainerInterface.php).
+You will now notice that the ```Twig_Environment``` is used as a dependency but according to their [documentation](http://twig.sensiolabs.org/doc/intro.html#installation), it is needed to be prepared first before it will be called as a dependency. In order to fix that, this is the time that we will use a container. You can select a container library of your choice [here](https://github.com/ziadoz/awesome-php#dependency-injection) and it must be implemented in a [Interop\ContainerInterface](https://github.com/container-interop/container-interop).
 
 Before adding it to the list of components for Slytherin to utilize, let us prepare the ```Twig_Environment``` as a dependency. 
 
