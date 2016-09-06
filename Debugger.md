@@ -11,7 +11,5 @@ Set it as an debugger component via ```Component\Collection``` afterwards.
 ```php
 $components = new Rougin\Slytherin\Component\Collection;
 
-$components->setDebugger(
-    new Rougin\Slytherin\Debug\Whoops\Debugger(new Whoops\Run)
-);
+$components->setDebugger(new Rougin\Slytherin\Debug\Whoops\Debugger(new Whoops\Run));
 ```
