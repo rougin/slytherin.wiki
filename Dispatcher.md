@@ -8,12 +8,8 @@ Before adding it as a dispatcher component via ```Component\Collection```, you m
 
 ```php
 $components = new Rougin\Slytherin\Component\Collection;
-
-$router = new Rougin\Slytherin\Dispatching\Vanilla\Router;
+$router     = new Rougin\Slytherin\Dispatching\Vanilla\Router;
 
 $router->addRoute('GET', '/greet', [ 'App\GreetController', 'show' ]);
-
-$components->setDispatcher(
-    new Rougin\Slytherin\Dispatching\Vanilla\Dispatcher($router)
-);
+$components->setDispatcher(new Rougin\Slytherin\Dispatching\Vanilla\Dispatcher($router));
 ```
