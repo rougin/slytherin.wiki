@@ -24,4 +24,4 @@ Regarding the example implementation above, you need to select a package of your
 
 ## Libraries
 
-Slytherin also provide implementations on each component (container, dispatcher, etc.) that are built on top of other existing libraries. You will need to install their respective dependencies first before you can use it directly. You can look at those libraries at the [```src```](https://github.com/rougin/slytherin/tree/master/src) directory. Also, there is no available sample implementation for the HTTP component as of the moment. You just need to find a package that is a [PSR-7](http://www.php-fig.org/psr/psr-7/) compliant and you're good to go.
+Slytherin also provide implementations on each component (container, dispatcher, etc.) that are built on top of other existing packages. You will need to install their respective dependencies first before you can use it directly. You can look at these packages at the [```src```](https://github.com/rougin/slytherin/tree/master/src) directory.
