@@ -4,7 +4,7 @@ Errors are a good way to display what is wrong in your application, from a devel
 
 ## Example
 
-To integrate an debugger to Slytherin, you will need to implement the component in an [Debugger Interface](https://github.com/rougin/slytherin/blob/master/src/Debug/DebuggerInterface.php). Let us use [Whoops](http://filp.github.io/whoops/) in this example but it is up to you on what component you will choose. The example of this implementation can be found [here](https://github.com/rougin/slytherin/blob/master/src/Debug/Whoops/WhoopsDebugger.php).
+To integrate an debugger to Slytherin, you will need to implement the component in an [Debugger Interface](https://github.com/rougin/slytherin/blob/master/src/Debug/DebuggerInterface.php). Let us use [Whoops](http://filp.github.io/whoops/) in this example but it is up to you on what component you will choose. The example of this implementation can be found [here](https://github.com/rougin/slytherin/blob/master/src/Debug/Whoops/Debugger.php).
 
 Set it as an debugger component via ```Component\Collection``` afterwards.
 
