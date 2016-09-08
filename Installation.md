@@ -22,6 +22,6 @@ $application->run();
 
 Regarding the example implementation above, you need to select a package of your choice and implement it with a provided interface in order for it to be integrated in Slytherin. More information about this can be found in the [Using Interfaces](https://github.com/rougin/slytherin/wiki/Using-Interfaces) section.
 
-## Package
+## Packages
 
 Slytherin also provide implementations on each component (container, dispatcher, etc.) that are built on top of other existing packages. You will need to install their respective dependencies first before you can use it directly. You can look at these packages at the [```src```](https://github.com/rougin/slytherin/tree/master/src) directory.
