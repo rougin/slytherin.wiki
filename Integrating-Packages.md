@@ -13,11 +13,15 @@ Before adding it to the list of components for Slytherin to utilize, let us prep
 ```php
 $container = new Rougin\Slytherin\Container\Container;
 
-$container->set('Twig_Environment', function () {
-    $loader = new Twig_Loader_Filesystem('/your/folder/for/templates');
+$loader = new Twig_Loader_Filesystem('/your/folder/for/templates');
 
-    return new Twig_Environment($loader);
-});
+// Twig_Environment is now prepared as a dependency.
+$twig = new Twig_Environment($loader);
+
+// Set it as the dependency for the renderer.
+$renderer = new Rougin\Slytherin\Template\TwigRenderer($twig);
+
+$container->set('Rougin\Slytherin\Template\RendererInterface', $renderer);
 ```
 
 After that, set it as the container in ```Application```.
