@@ -6,15 +6,7 @@ $ composer require rougin/slytherin --no-dev
 
 ## Usage
 
-### Install specified interfaces
-
-``` bash
-$ composer require psr/container psr/http-message
-```
-
-### "Hello world" example
-
-#### Using `\Rougin\Slytherin\Container\ContainerInterface`
+### Using `\Rougin\Slytherin\Container\ContainerInterface`
 
 ``` php
 // Define HTTP objects that is compliant to PSR-7 standards
@@ -40,7 +32,7 @@ $container->set('Rougin\Slytherin\Routing\DispatcherInterface', $dispatcher);
 (new Rougin\Slytherin\Application($container))->run();
 ```
 
-#### Using `Rougin\Integration\IntegrationInterface`
+### Using `Rougin\Integration\IntegrationInterface`
 
 ``` php
 // Specify the integrations to be included and defined
@@ -69,7 +61,7 @@ $config = (new Rougin\Slytherin\Integration\Configuration)
 $ php -S localhost:8000
 ```
 
-Open your web browser and go to [http://localhost:8000](http://localhost:8000).
+Now open your web browser and go to [http://localhost:8000](http://localhost:8000).
 
 Regarding the example implementation above, you need to select a package of your choice and implement it with a provided interface in order for it to be integrated in Slytherin. More information about this can be found in the [Using Interfaces](https://github.com/rougin/slytherin/wiki/Using-Interfaces) section.
 
