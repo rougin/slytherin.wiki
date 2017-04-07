@@ -4,7 +4,7 @@ Errors are a good way to display what is wrong in your application, from a devel
 
 ## Example
 
-To integrate an error handler to Slytherin, you will need to implement the component in an [Error Handler Interface](https://github.com/rougin/slytherin/blob/master/src/Debug/ErrorHandlerInterface.php). Let us use [Whoops](http://filp.github.io/whoops) in this example but it is up to you on what package you will use. The example of this implementation can be found [here](https://github.com/rougin/slytherin/blob/master/src/Debug/WhoopsErrorHandler.php).
+To integrate an error handler to Slytherin, you will need to implement the component in [ErrorHandlerInterface](https://github.com/rougin/slytherin/blob/master/src/Debug/ErrorHandlerInterface.php). Let us use [Whoops](http://filp.github.io/whoops) in this example but it is up to you on what package you will use. The example of this implementation can be found [here](https://github.com/rougin/slytherin/blob/master/src/Debug/WhoopsErrorHandler.php).
 
 ```php
 $container = new Rougin\Slytherin\Container\Container;
