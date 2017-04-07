@@ -12,8 +12,8 @@
 
 * [[Container|Container]]
 * [[Error Handler|Error Handler]]
-* [[Dispatcher|Dispatcher]]
-* [[HTTP|HTTP]]
+* [[Routing|Routing]]
+* [[Http|Http]]
 
 ## Development
 
