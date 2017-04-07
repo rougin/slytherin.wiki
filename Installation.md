@@ -6,7 +6,7 @@ $ composer require rougin/slytherin --no-dev
 
 ## Usage
 
-### Using `\Rougin\Slytherin\Container\ContainerInterface`
+### Using `Rougin\Slytherin\Container\ContainerInterface`
 
 ``` php
 // Define HTTP objects that is compliant to PSR-7 standards
