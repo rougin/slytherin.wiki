@@ -5,7 +5,10 @@ In this example, let's create two classes like this:
 ```php
 class Foo
 {
-    // ... Code
+    public function baz()
+    {
+        // ...
+    }
 }
 
 class Bar
@@ -16,6 +19,11 @@ class Bar
     {
         $this->foo = $foo;
     }
+
+    public function booz()
+    {
+        return $this->foo->baz();
+    }
 }
 ```
 
@@ -23,6 +31,7 @@ In order for ```Bar``` to have an instance of ```Foo```, we need to do this:
 
 ```php
 $foo = new Foo;
+
 $bar = new Bar($foo);
 ```
 
@@ -31,24 +40,23 @@ But what if you want to declare a class with a dependency that needs also a depe
 ```php
 // ... Given that Foo and Bar classes were included
 
-$container = new Container;
+$container = new Rougin\Slytherin\Container\Container;
 
-$bar = $container->add('Bar');
+$bar = $container->set('Bar');
 ```
 
 That's the basic functionality of a container. Some libraries also provides more functionalities other than that. You can find a list of libraries that implement the dependency injection design pattern at [awesome-php](https://github.com/ziadoz/awesome-php#dependency-injection).
 
 ## Example
 
-To integrate a container to Slytherin, you will need to implement the component in [Interop\ContainerInterface](https://github.com/container-interop/container-interop). I have also provided a sample implementation of a container [here](https://github.com/rougin/slytherin/blob/master/src/IoC/Vanilla/Container.php).
+To integrate a container to Slytherin, you will need to implement the component in [PSR-11](https://github.com/php-fig/container) standard. I have also provided a sample implementation of a container [here](https://github.com/rougin/slytherin/blob/master/src/Container/Container.php).
 
-Depending on the package that you want to use, you will need to instantiate first your dependencies before adding it as the container component in ```Component\Collection```.
+Depending on the package that you want to use, you will need to instantiate first your dependencies before adding it as the container in ```Application```.
 
 ```php
-$components = new Rougin\Slytherin\Component\Collection;
-$container = new Rougin\Slytherin\IoC\Vanilla\Container;
+$container = new Rougin\Slytherin\Container\Container;
 
-// Instantiate your dependencies here...
+// Define your classes and dependencies here...
 
-$components->setContainer($container);
+(new Rougin\Slytherin\Application($container))->run();
 ```
