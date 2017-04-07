@@ -6,7 +6,7 @@
 ## Getting Started
 
 * [[Using Interfaces|Using-Interfaces]]
-* [[Integrating Libraries|Integrating-Libraries]]
+* [[Integrating Packages|Integrating-Packages]]
 
 ## Components
 
