@@ -12,18 +12,18 @@ In order for Slytherin to work, it's mandatory to implement a package to the fol
 The following components below are not required to be implemented but might be useful to your application:
 
 * [Error Handler](https://github.com/rougin/slytherin/wiki/Error-Handler)
-    * Assists the user in the detection and correction of errors in a web application.
+    * Detects and displays the error messages in a nice way.
 * [Middleware](https://github.com/rougin/slytherin/wiki/Middleware)
-    * Enables you to manipulate HTTP Request and HTTP Response objects easily
+    * Enables you to manipulate HTTP Request and HTTP Response objects with ease.
     * The package must be implemented in [PSR-7](https://github.com/php-fig/http-message) and [PSR-15](https://github.com/http-interop/http-middleware) standards.
 * [Template](https://github.com/rougin/slytherin/wiki/Template)
-    * PHP has already a built-in template engine, but it is much easier to seperate the concerns between the data and the template
+    * Even PHP has already a built-in template engine, it is much easier to separate the concerns between the data and the template.
 
 Including a package requires us to use an *interface*. Interfaces are used as a bridge to interact with Slytherin.
 
 ## Example
 
-[Whoops](http://filp.github.io/whoops/) is an error handler package. To include it in the list of components, we must create a class and implement it to a [Error Handler Interface](https://github.com/rougin/slytherin/blob/master/src/Debug/ErrorHandlerInterface.php) as provided by Slytherin. Or you can see an example of its implementation [here](https://github.com/rougin/slytherin/blob/master/src/Debug/WhoopsErrorHandler.php).
+[Whoops](http://filp.github.io/whoops) is an error handler package. To include it in the list of components, we must create a class and implement it to a [Error Handler Interface](https://github.com/rougin/slytherin/blob/master/src/Debug/ErrorHandlerInterface.php) as provided by Slytherin. Or you can see an example of its implementation [here](https://github.com/rougin/slytherin/blob/master/src/Debug/WhoopsErrorHandler.php).
 
 After that, set it in the `ErrorHandlerInterface` through ```Container```.
 
