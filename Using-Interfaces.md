@@ -6,10 +6,10 @@ In order for Slytherin to work, it's mandatory to implement a package to the fol
 * [Routing](https://github.com/rougin/slytherin/wiki/Routing)
     * Dispatches defined routes to different handlers depending on rules that you have set up.
 * [Http](https://github.com/rougin/slytherin/wiki/HTTP)
-    * Even though PHP has built-in variables in accessing HTTP, it is easier if it has a nice object-oriented interface.
+    * Provides a nice object-oriented interface for handling HTTP variables.
     * The package must be implemented in [PSR-7](https://github.com/php-fig/http-message) standard.
 
-The following components below are not required to be implemented but might be useful to your application:
+The following components below are not required to be implemented but might be useful:
 
 * [Error Handler](https://github.com/rougin/slytherin/wiki/Error-Handler)
     * Detects and displays the error messages in a nice way.
@@ -19,7 +19,7 @@ The following components below are not required to be implemented but might be u
 * [Template](https://github.com/rougin/slytherin/wiki/Template)
     * Even PHP has already a built-in template engine, it is much easier to separate the concerns between the data and the template.
 
-Including a package requires us to use an *interface*. Interfaces are used as a bridge to interact with Slytherin.
+Including a package requires us to use an [interface](http://php.net/manual/en/language.oop5.interfaces.php). Interfaces are used as a bridge to interact with Slytherin.
 
 ## Example
 
@@ -34,5 +34,3 @@ $handler = new Rougin\Slytherin\Debug\WhoopsErrorHandler(new Whoops\Run);
 
 $container->set('Rougin\Slytherin\Debug\ErrorHandlerInterface', $handler);
 ```
-
-The steps is also the same on other required packages to be included. With the use of interfaces, this makes Slytherin extensible to other packages that you want. More on about interfaces can be found [here](http://php.net/manual/en/language.oop5.interfaces.php) and for more information about error handlers, it can be found [here](https://github.com/rougin/slytherin/wiki/Error-Handler).
