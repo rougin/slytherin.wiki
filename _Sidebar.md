@@ -11,7 +11,7 @@
 ## Components
 
 * [[Container|Container]]
-* [[Debugger|Debugger]]
+* [[Error Handler|Error Handler]]
 * [[Dispatcher|Dispatcher]]
 * [[HTTP|HTTP]]
 
