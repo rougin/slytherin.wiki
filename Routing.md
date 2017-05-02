@@ -6,7 +6,7 @@ The [Routing](https://github.com/rougin/slytherin/tree/master/src/Routing) compo
 
 ## Example
 
-To integrate a dispatcher to Slytherin, you will need to implement the component both in [DispatcherInterface](https://github.com/rougin/slytherin/blob/master/src/Dispatching/DispatcherInterface.php) and [RouterInterface](https://github.com/rougin/slytherin/blob/master/src/Dispatching/RouterInterface.php). I have also provided a sample implementation of both [Dispatcher](https://github.com/rougin/slytherin/tree/master/src/Routing/Dispatcher.php) and [Router](https://github.com/rougin/slytherin/tree/master/src/Routing/Router.php).
+To integrate a route dispatcher to Slytherin, you will need to implement the component both in [DispatcherInterface](https://github.com/rougin/slytherin/blob/master/src/Dispatching/DispatcherInterface.php) and [RouterInterface](https://github.com/rougin/slytherin/blob/master/src/Dispatching/RouterInterface.php) of the Routing component. I have also provided a sample implementation of both [Dispatcher](https://github.com/rougin/slytherin/tree/master/src/Routing/Dispatcher.php) and [Router](https://github.com/rougin/slytherin/tree/master/src/Routing/Router.php).
 
 ```php
 $container = new Rougin\Slytherin\Container\Container;
