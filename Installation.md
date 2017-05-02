@@ -1,7 +1,7 @@
 You can install ```Slytherin``` via [Composer](https://getcomposer.org):
 
 ``` bash
-$ composer require rougin/slytherin --no-dev
+$ composer require rougin/slytherin
 ```
 
 ## Usage
