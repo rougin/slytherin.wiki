@@ -14,7 +14,3 @@
 * [[Error Handler|Error Handler]]
 * [[Routing|Routing]]
 * [[Http|Http]]
-
-## Development
-
-* [[Create A Component|Create A Component]]
