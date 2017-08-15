@@ -49,7 +49,7 @@ That's the basic functionality of a container. Some libraries also provides more
 
 ## Example
 
-To integrate a container to Slytherin, you will need to implement the component in [PSR-11](https://github.com/php-fig/container) standard. I have also provided a sample implementation of a container [here](https://github.com/rougin/slytherin/blob/master/src/Container/Container.php).
+To integrate a container to Slytherin, you will need to implement the component in [PSR-11](https://github.com/php-fig/container) standard. Slytherin also have a sample implementation of a container [here](https://github.com/rougin/slytherin/blob/master/src/Container/Container.php).
 
 Depending on the package that you want to use, you will need to instantiate first your dependencies before adding it as the container in ```Application```.
 
