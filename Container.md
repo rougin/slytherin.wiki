@@ -44,7 +44,7 @@ $container = new Rougin\Slytherin\Container\Container;
 
 $container->set('Bar', $bar);
 
-$new = $container->get('Bar');
+$new = $container->get('Bar'); // Returns an instance of Bar
 ```
 
 That's the basic functionality of a container. Some libraries also provides more functionalities other than that. You can find a list of libraries that implement the dependency injection design pattern at [awesome-php](https://github.com/ziadoz/awesome-php#dependency-injection).
