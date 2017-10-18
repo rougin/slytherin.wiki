@@ -42,7 +42,9 @@ But what if you want to declare a class with a dependency that needs also a depe
 
 $container = new Rougin\Slytherin\Container\Container;
 
-$bar = $container->set('Bar');
+$container->set('Bar', $bar);
+
+$new = $container->get('Bar');
 ```
 
 That's the basic functionality of a container. Some libraries also provides more functionalities other than that. You can find a list of libraries that implement the dependency injection design pattern at [awesome-php](https://github.com/ziadoz/awesome-php#dependency-injection).
