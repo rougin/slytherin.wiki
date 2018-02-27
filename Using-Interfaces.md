@@ -26,7 +26,7 @@ Including a package requires to use an [interface](http://php.net/manual/en/lang
 
 ## Example
 
-[Whoops](http://filp.github.io/whoops) is an error handler package. To integrate it to Slytherin, create a class and implement it to an [Error Handler Interface](https://github.com/rougin/slytherin/blob/master/src/Debug/ErrorHandlerInterface.php) as provided by the framework. An implementation example of the said package can be found [here](https://github.com/rougin/slytherin/blob/master/src/Debug/WhoopsErrorHandler.php).
+[Whoops](http://filp.github.io/whoops) is an error handler package. To integrate it to Slytherin, create a class and implement it to an [Error Handler Interface](https://github.com/rougin/slytherin/blob/master/src/Debug/ErrorHandlerInterface.php). An example of this implementation can be found [here](https://github.com/rougin/slytherin/blob/master/src/Debug/WhoopsErrorHandler.php).
 
 ```php
 use Rougin\Slytherin\Debug\ErrorHandlerInterface;
