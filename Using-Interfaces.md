@@ -14,7 +14,7 @@ The following components below are not required to be implemented but might be u
 
 * [Error Handler](https://github.com/rougin/slytherin/wiki/Error-Handler)
     * Detects and displays the error messages in a nice way.
-    * The package must be implemented in a [ErrorHandlerInterface](https://github.com/rougin/slytherin/blob/master/src/Debug/ErrorHandlerInterface.php).
+    * The package must be implemented in an [ErrorHandlerInterface](https://github.com/rougin/slytherin/blob/master/src/Debug/ErrorHandlerInterface.php).
 * [Middleware](https://github.com/rougin/slytherin/wiki/Middleware)
     * Enables you to manipulate HTTP Request and HTTP Response objects with ease.
     * The package must be implemented in [PSR-7](https://github.com/php-fig/http-message) and [PSR-15](https://github.com/http-interop/http-middleware) standards.
