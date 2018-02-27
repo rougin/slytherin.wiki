@@ -6,6 +6,8 @@ $ composer require rougin/slytherin
 
 ## Usage
 
+To use Slytherin, you can use either through the `ContainerInterface` or `IntegrationInterface` or both:
+
 ### Using `Rougin\Slytherin\Container\ContainerInterface`
 
 ``` php
@@ -49,7 +51,7 @@ $container->set(DispatcherInterface::class, $dispatcher);
 (new Application($container))->run();
 ```
 
-### Using `Rougin\Integration\IntegrationInterface`
+### Using `Rougin\Slytherin\Integration\IntegrationInterface`
 
 ``` php
 use App\Http\Controllers\WelcomeController;
