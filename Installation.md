@@ -1,4 +1,4 @@
-You can install ```Slytherin``` via [Composer](https://getcomposer.org):
+Install ```Slytherin``` via [Composer](https://getcomposer.org):
 
 ``` bash
 $ composer require rougin/slytherin
@@ -6,7 +6,7 @@ $ composer require rougin/slytherin
 
 ## Usage
 
-To use Slytherin, you can use either through the `ContainerInterface` or `IntegrationInterface` or both:
+Slytherin can be implemented in either the `ContainerInterface`, `IntegrationInterface` or both:
 
 ### Using `Rougin\Slytherin\Container\ContainerInterface`
 
@@ -88,10 +88,10 @@ $app->integrate((array) $integrations)->run();
 $ php -S localhost:8000
 ```
 
-Now open your web browser and go to [http://localhost:8000](http://localhost:8000).
+Now open a web browser and access to [http://localhost:8000](http://localhost:8000).
 
-Regarding the example implementation above, you may need to select a package of your choice and implement it with a provided interface in order for it to be integrated in Slytherin. More information about this can be found in the [Using Interfaces](https://github.com/rougin/slytherin/wiki/Using-Interfaces) section.
+Regarding the example implementation above, a chosen package must be implement with a provided interface in order for it to be integrated in Slytherin. More information about this can be found in the [Using Interfaces](https://github.com/rougin/slytherin/wiki/Using-Interfaces) section.
 
 ## Packages
 
-Slytherin also provide implementations on each component (container, dispatcher, etc.) that are built on top of other existing packages. You will need to install their respective dependencies first before you can use it directly. You can look at these packages at the [```src```](https://github.com/rougin/slytherin/tree/master/src) directory.
+Slytherin also provide implementations on each component (container, dispatcher, etc.) that are built on top of other existing packages. You will need to install their respective dependencies first before using it directly. These packages can be located at the [```src```](https://github.com/rougin/slytherin/tree/master/src) directory.
