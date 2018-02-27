@@ -94,4 +94,4 @@ Regarding the example implementation above, a chosen package must be implement w
 
 ## Packages
 
-Slytherin also provide implementations on each component (container, dispatcher, etc.) that are built on top of other existing packages. You will need to install their respective dependencies first before using it directly. These packages can be located at the [```src```](https://github.com/rougin/slytherin/tree/master/src) directory.
+Slytherin also provide implementations on each component (container, dispatcher, etc.) that are built on top of other existing third-party packages. Kindly install their own respective dependencies first before using it directly. These packages can be located at the [```src```](https://github.com/rougin/slytherin/tree/master/src) directory.
