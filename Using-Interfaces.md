@@ -1,7 +1,7 @@
 In order for Slytherin to work, it's mandatory to implement a package to the following components below:
 
 * [Container](https://github.com/rougin/slytherin/wiki/Container)
-    * Stores the instances and dependences of the application in a container for later use.
+    * Stores the instances and dependences of the application for later use.
     * The package must be implemented in a [PSR-11](https://github.com/php-fig/container) standard.
 * [Routing](https://github.com/rougin/slytherin/wiki/Routing)
     * Dispatches defined routes to different handlers depending on rules that you have set up.
