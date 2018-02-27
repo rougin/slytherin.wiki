@@ -22,7 +22,7 @@ The following items below are not required but might be useful in the applicatio
     * Even PHP has already a built-in template engine, it is much easier to separate the concerns between the data and the template
     * Package must be implemented in a [RendererInterface](https://github.com/rougin/slytherin/blob/master/src/Template/RendererInterface.php)
 
-Including a package requires to use an [interface](http://php.net/manual/en/language.oop5.interfaces.php). Interfaces are used as a bridge to interact with Slytherin.
+Including a package requires to use an [interface](http://php.net/manual/en/language.oop5.interfaces.php) to interact to the framework.
 
 ## Example
 
