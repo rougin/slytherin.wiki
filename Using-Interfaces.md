@@ -23,7 +23,7 @@ Including a package requires us to use an [interface](http://php.net/manual/en/l
 
 ## Example
 
-[Whoops](http://filp.github.io/whoops) is an error handler package. To include it in the list of components, we must create a class and implement it to a [Error Handler Interface](https://github.com/rougin/slytherin/blob/master/src/Debug/ErrorHandlerInterface.php) as provided by Slytherin. Or you can see an example of its implementation [here](https://github.com/rougin/slytherin/blob/master/src/Debug/WhoopsErrorHandler.php).
+[Whoops](http://filp.github.io/whoops) is an error handler package. To include it in the list of components, create a class and implement it to an [Error Handler Interface](https://github.com/rougin/slytherin/blob/master/src/Debug/ErrorHandlerInterface.php) as provided by Slytherin. Or you can see an example of its implementation [here](https://github.com/rougin/slytherin/blob/master/src/Debug/WhoopsErrorHandler.php).
 
 After that, set it in the `ErrorHandlerInterface` through ```Container```.
 
