@@ -28,9 +28,12 @@ Including a package requires us to use an [interface](http://php.net/manual/en/l
 After that, set it in the `ErrorHandlerInterface` through ```Container```.
 
 ```php
+use Rougin\Slytherin\Debug\ErrorHandlerInterface;
+use Rougin\Slytherin\Debug\WhoopsErrorHandler;
+
 $container = new Rougin\Slytherin\Container\Container;
 
-$handler = new Rougin\Slytherin\Debug\WhoopsErrorHandler(new Whoops\Run);
+$handler = new WhoopsErrorHandler(new Whoops\Run);
 
-$container->set('Rougin\Slytherin\Debug\ErrorHandlerInterface', $handler);
+$container->set(ErrorHandlerInterface::class, $handler);
 ```
