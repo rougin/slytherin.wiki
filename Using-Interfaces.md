@@ -1,26 +1,26 @@
-In order for Slytherin to work, it's mandatory to implement a package to the following components below:
+The following items below are needed to run a Slytherin application:
 
 * [Container](https://github.com/rougin/slytherin/wiki/Container)
-    * Stores the instances and dependences of the application for later use.
-    * The package must be implemented in a [PSR-11](https://github.com/php-fig/container) standard.
+    * Stores the instances and dependences of the application for later use
+    * Package must be implemented in a [PSR-11](https://github.com/php-fig/container) standard
 * [Routing](https://github.com/rougin/slytherin/wiki/Routing)
-    * Dispatches defined routes to different handlers depending on rules that you have set up.
-    * The package must be implemented in a [DispatcherInterface](https://github.com/rougin/slytherin/blob/master/src/Routing/DispatcherInterface.php).
+    * Dispatches defined routes to different handlers depending on rules that you have set up
+    * Package must be implemented in a [DispatcherInterface](https://github.com/rougin/slytherin/blob/master/src/Routing/DispatcherInterface.php)
 * [Http](https://github.com/rougin/slytherin/wiki/HTTP)
-    * Provides a nice object-oriented interface for handling HTTP variables.
-    * The package must be implemented in a [PSR-7](https://github.com/php-fig/http-message) standard.
+    * Provides a nice object-oriented interface for handling HTTP variables
+    * Package must be implemented in a [PSR-7](https://github.com/php-fig/http-message) standard
 
-The following components below are not required to be implemented but might be useful in the application development:
+The following items below are not required to be implemented but might be useful in the application development:
 
 * [Error Handler](https://github.com/rougin/slytherin/wiki/Error-Handler)
-    * Detects and displays the error messages in a nice way.
-    * The package must be implemented in an [ErrorHandlerInterface](https://github.com/rougin/slytherin/blob/master/src/Debug/ErrorHandlerInterface.php).
+    * Detects and displays the error messages in a nice way
+    * Package must be implemented in an [ErrorHandlerInterface](https://github.com/rougin/slytherin/blob/master/src/Debug/ErrorHandlerInterface.php)
 * [Middleware](https://github.com/rougin/slytherin/wiki/Middleware)
-    * Enables you to manipulate HTTP Request and HTTP Response objects with ease.
-    * The package must be implemented in [PSR-7](https://github.com/php-fig/http-message) and [PSR-15](https://github.com/http-interop/http-middleware) standards.
+    * Enables you to manipulate HTTP Request and HTTP Response objects with ease
+    * Package must be implemented in [PSR-7](https://github.com/php-fig/http-message) and [PSR-15](https://github.com/http-interop/http-middleware) standards
 * [Template](https://github.com/rougin/slytherin/wiki/Template)
-    * Even PHP has already a built-in template engine, it is much easier to separate the concerns between the data and the template.
-    * The package must be implemented in a [RendererInterface](https://github.com/rougin/slytherin/blob/master/src/Template/RendererInterface.php).
+    * Even PHP has already a built-in template engine, it is much easier to separate the concerns between the data and the template
+    * Package must be implemented in a [RendererInterface](https://github.com/rougin/slytherin/blob/master/src/Template/RendererInterface.php)
 
 Including a package requires to use an [interface](http://php.net/manual/en/language.oop5.interfaces.php). Interfaces are used as a bridge to interact with Slytherin.
 
