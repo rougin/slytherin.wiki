@@ -10,7 +10,7 @@ The following items below are needed to run a Slytherin application:
     * Provides a nice object-oriented interface for handling HTTP variables
     * Package must be implemented in a [PSR-7](https://github.com/php-fig/http-message) standard
 
-The following items below are not required to be implemented but might be useful in the application development:
+The following items below are not required but might be useful in the application development:
 
 * [Error Handler](https://github.com/rougin/slytherin/wiki/Error-Handler)
     * Detects and displays the error messages in a nice way
