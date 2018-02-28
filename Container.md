@@ -1,6 +1,4 @@
-A [container](https://en.wikipedia.org/wiki/Container_(abstract_data_type)) resolves the dependencies of the specified class and inserts it to its container (list of instances) that can be used later.
-
-In this example, let's create two classes like this:
+A [container](https://en.wikipedia.org/wiki/Container_(abstract_data_type)) stores defined class objects that can be used later.
 
 ```php
 class Foo
@@ -27,7 +25,7 @@ class Bar
 }
 ```
 
-In order for ```Bar``` to have an instance of ```Foo```, we need to do this:
+This is the implementation for ```Bar``` to have an instance of ```Foo```:
 
 ```php
 $foo = new Foo;
@@ -35,7 +33,7 @@ $foo = new Foo;
 $bar = new Bar($foo);
 ```
 
-But what if you want to declare a class with a dependency that needs also a dependency to it? You need to that thing above again and again, which is cumbersome for a developer. In order to fix that problem, we need to use a container to resolve dependencies to classes with ease.
+To access the said class, it needs to be implemented again which is cumbersome to a developer. The solution for this is to store it into a container so it can accessed anywhere.
 
 ```php
 // ... Given that Foo and Bar classes were included
@@ -47,13 +45,11 @@ $container->set('Bar', $bar);
 $new = $container->get('Bar'); // Returns an instance of Bar
 ```
 
-That's the basic functionality of a container. Some libraries also provides more functionalities other than that. You can find a list of libraries that implement the dependency injection design pattern at [awesome-php](https://github.com/ziadoz/awesome-php#dependency-injection).
+The implementation above covers the basic functionality of a container. Some packages also provides additional functionalities like resolving dependencies and more. A list of packages that implement the dependency injection design pattern at can be seen at the [awesome-php](https://github.com/ziadoz/awesome-php#dependency-injection) repository.
 
 ## Example
 
-To integrate a container to Slytherin, you will need to implement the component in [PSR-11](https://github.com/php-fig/container) standard. Slytherin also have a sample implementation of it [here](https://github.com/rougin/slytherin/blob/master/src/Container/Container.php).
-
-Depending on the package that you want to use, you will need to instantiate first your dependencies before adding it as the container in ```Application```.
+To integrate a container to Slytherin, it must be implemented in the [PSR-11](https://github.com/php-fig/container) standard. An example of this implementation can be found [here](https://github.com/rougin/slytherin/blob/master/src/Container/Container.php).
 
 ```php
 $container = new Rougin\Slytherin\Container\Container;
