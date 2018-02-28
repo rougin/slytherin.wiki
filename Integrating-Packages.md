@@ -11,7 +11,7 @@ use Rougin\Slytherin\Container\Container;
 use Rougin\Slytherin\Template\RendererInterface;
 use Rougin\Slytherin\Template\TwigRenderer;
 
-$path = (string) '/your/folder/for/templates';
+$path = __DIR__ . '/templates/directory';
 
 $loader = new Twig_Loader_Filesystem($path);
 
