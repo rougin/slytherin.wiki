@@ -6,18 +6,24 @@ The [Routing](https://github.com/rougin/slytherin/tree/master/src/Routing) compo
 
 ## Example
 
-To integrate a route dispatcher to Slytherin, you will need to implement the component both in [DispatcherInterface](https://github.com/rougin/slytherin/blob/master/src/Dispatching/DispatcherInterface.php) and [RouterInterface](https://github.com/rougin/slytherin/blob/master/src/Dispatching/RouterInterface.php) of the Routing component. I have also provided a sample implementation of both [Dispatcher](https://github.com/rougin/slytherin/tree/master/src/Routing/Dispatcher.php) and [Router](https://github.com/rougin/slytherin/tree/master/src/Routing/Router.php).
+To integrate a route dispatcher to Slytherin, a package must be implemented both in [DispatcherInterface](https://github.com/rougin/slytherin/blob/master/src/Dispatching/DispatcherInterface.php) and [RouterInterface](https://github.com/rougin/slytherin/blob/master/src/Dispatching/RouterInterface.php) of the Routing component. An example implementation of both [Dispatcher](https://github.com/rougin/slytherin/tree/master/src/Routing/Dispatcher.php) and [Router](https://github.com/rougin/slytherin/tree/master/src/Routing/Router.php) are also provided by the framework.
 
 ```php
-$container = new Rougin\Slytherin\Container\Container;
+use App\Http\Controllers\WelcomeController;
+use Rougin\Slytherin\Container\Container;
+use Rougin\Slytherin\Routing\Dispatcher;
+use Rougin\Slytherin\Routing\DispatcherInterface;
+use Rougin\Slytherin\Routing\Router;
 
-// Create routes from Rougin\Slytherin\Routing\RouterInterface...
-$router = new Rougin\Slytherin\Routing\Router;
+$router = new Router;
 
-$router->get('/', 'App\Http\Controllers\WelcomeController@index');
+// Create a new route from WelcomeController class...
+$router->get('/', WelcomeController::class . '@index');
 
-// ...then define it to Rougin\Slytherin\Routing\DispatcherInterface
-$dispatcher = new Rougin\Slytherin\Routing\Dispatcher($router);
+// ...then define it to a dispatcher
+$dispatcher = new Dispatcher($router);
 
-$container->set('Rougin\Slytherin\Routing\DispatcherInterface', $dispatcher);
+$container = new Container;
+
+$container->set(DispatcherInterface::class, $dispatcher);
 ```
