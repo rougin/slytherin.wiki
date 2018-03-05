@@ -33,7 +33,7 @@ $foo = new Foo;
 $bar = new Bar($foo);
 ```
 
-To access the said class, it needs to be implemented again which is cumbersome to a developer. The solution for this is to store it into a container so it can accessed anywhere.
+To access the said class, it needs to be implemented again which is cumbersome to a developer. The solution for this is to store it into a container so it can be accessed anywhere.
 
 ```php
 // ... Given that Foo and Bar classes were included
