@@ -1,4 +1,4 @@
-Slytherin is a simple and extensible PHP micro-framework that tries to achieve a SOLID-based design for creating your next web application. It uses [Composer](https://getcomposer.org/) as the dependency package manager to add, update or even remove external packages.
+Slytherin is a simple and extensible PHP micro-framework that tries to achieve a SOLID-based design for creating your next web application. It uses [Composer](https://getcomposer.org/) as the dependency package manager to add, update or even remove external packages:
 
 ``` php
 // app/web/index.php
@@ -53,7 +53,12 @@ $container->set(DispatcherInterface::class, $dispatcher);
 $ php -S localhost:8000 -t app/web
 ```
 
+> [!NOTE]
+> The above example might be overwhelmed at first, but this can be improved in the succeeding guides.
+
 ## Credits
+
+Slytherin is inspired by the following packages below and their respective implementations. Without them, there would be no Slytherin:
 
 * [Awesome PHP!](https://github.com/ziadoz/awesome-php) by [Jamie York](https://github.com/ziadoz)
 * [Codeigniter](https://codeigniter.com) by [EllisLab](https://ellislab.com)/[British Columbia Institute of Technology](http://www.bcit.ca)
