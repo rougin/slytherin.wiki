@@ -85,7 +85,14 @@ interface ContainerInterface
 }
 ```
 
-The `ContainerInterface` is regarded as the bedrock of the Slytherin package. Since a container must be identified with its dependencies to resolve Slytherin's required core components (e.g., `HTTP`, `Middleware`, `Routing`, etc.).
+> [!TIP]
+> Kindly read the [PSR-11 specification](https://www.php-fig.org/psr/psr-11/) to understand more of its concept.
+
+The `ContainerInterface` is regarded as the bedrock of the Slytherin package since a container must be identified with its dependencies to resolve Slytherin's required core components (e.g., `HTTP`, `Middleware`, `Routing`, etc.).
+
+### Third-party implementations
+
+Slytherin also provides third-party implementations to the `ContainerInterface`. The said implementations can be found in the [[Container|Container]] page.
 
 ## Using the `Components` implementation
 
