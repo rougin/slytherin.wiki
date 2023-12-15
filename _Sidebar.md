@@ -1,7 +1,7 @@
 ## Introduction
 
-* [[What is Slytherin?|What-is-Slytherin]]
-* [[Basic Example|home#basic-example]]
+* [[What is Slytherin?|What-is-Slytherin?]]
+* [[Basic Example|Basic-Example]]
 
 ## Getting Started
 
