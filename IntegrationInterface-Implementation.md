@@ -47,3 +47,6 @@ class RoutingIntegration implements IntegrationInterface
     // ...
 }
 ```
+
+## Sample Implementation
+
