@@ -18,7 +18,7 @@ $ composer require rougin/slytherin
 
 ## Basic Example
 
-Kindly check the [[Basic Example|Basic-Example]] page for the sample code.
+Kindly check the [[Basic Example|Basic-Example]] page in this wiki for the sample code.
 
 ## Credits
 
