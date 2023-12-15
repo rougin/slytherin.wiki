@@ -96,3 +96,5 @@ Slytherin also provides third-party implementations to the `ContainerInterface`.
 
 ## Using the `Components` implementation
 
+Prior to the concept of PSR-11, the `Components` class is used for handling Slytherin's core components. In the current version of Slytherin, the said class is also implemented to the `ContainerInterface`:
+
