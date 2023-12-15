@@ -2,6 +2,7 @@
 
 * [[What is Slytherin?|Home]]
 * [[Basic Example|Basic-Example]]
+* [[Implementations|Implementations]]
 
 ## Getting Started
 
