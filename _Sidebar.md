@@ -1,6 +1,7 @@
 ## Introduction
 
 * [[Home|home]]
+* [[Basic Example|home#basic-example]]
 
 ## Getting Started
 
