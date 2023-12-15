@@ -1,6 +1,6 @@
 ## Introduction
 
-* [[Home|home]]
+* [[What is Slytherin?|What-is-Slytherin]]
 * [[Basic Example|home#basic-example]]
 
 ## Getting Started
