@@ -1,8 +1,26 @@
-As Slytherin tries to be extensible as much as possible, there are two ways on how to setup the `Application` instance:
+As Slytherin tries to be extensible as much as possible, there are many ways on how to setup the `Application` instance:
 
 ## Using the `ContainerInterface` Implementation
 
-The sample code found in the [[Basic Example|Basic-Example]] page is an example of a `ContainerInterface` implementation. In this implementation, a class must be implemented in `Rougin\Slytherin\Container\ContainerInterface`:
+The sample code found in the [[Basic Example|Basic-Example]] page is an example of a `ContainerInterface` implementation:
+
+``` php
+// ...
+
+// Add the above objects through a container ------------
+$container = new Container;
+
+$container->set(ServerRequestInterface::class, $request);
+
+$container->set(ResponseInterface::class, $response);
+
+$container->set(DispatcherInterface::class, $dispatcher);
+// ------------------------------------------------------
+
+// ...
+```
+
+In this implementation, the `$container` variable must be implemented in `Rougin\Slytherin\Container\ContainerInterface`:
 
 ``` php
 namespace Rougin\Slytherin\Container;
@@ -66,3 +84,8 @@ interface ContainerInterface
     public function has(string $id);
 }
 ```
+
+The `ContainerInterface` is regarded as the bedrock of the Slytherin package. Since a container must be identified with its dependencies to resolve Slytherin's required core components (e.g., `HTTP`, `Middleware`, `Routing`, etc.).
+
+## Using the `Components` implementation
+
