@@ -49,9 +49,6 @@ $container->set(DispatcherInterface::class, $dispatcher);
 // ----------------------------------
 ```
 
-> [!NOTE]
-> The above example might be overwhelming at first, but this will be explained and can be improved in the succeeding guides.
-
 Then run the application using the PHP's built-in web server:
 
 ``` bash
@@ -59,3 +56,7 @@ $ php -S localhost:8000 -t app/web
 ```
 
 After running the server, open a web browser and access to [http://localhost:8000](http://localhost:8000).
+
+## Various Implementations
+
+The above-mentioned example might be overwhelming at first, or it might not be in its best structure. However, one of the goals of Slytherin is not to be confined in a current structure be improve its code maintainability and reusability. These concepts will be explained and can be improved in the [[Implementations|ContainerInterface-Implementation]] page.
