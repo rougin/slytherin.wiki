@@ -51,5 +51,6 @@ Prior to the concept of PSR-11, the `Components` class is used for handling Slyt
  // ----------------------------------
 ```
 
-> [!NOTE]
-> The `Components` class is only another name for the `Collection` class. More information for this class can be found in its own [[Collection|Collection]] page.
+## More Information
+
+The `Components` class is only another name for the `Collection` class. More information for this class can be found in its own [[Collection|Collection]] page.
