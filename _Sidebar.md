@@ -1,7 +1,6 @@
 ## Introduction
 
 * [[Home|home]]
-* [[Installation|Installation]]
 
 ## Getting Started
 
