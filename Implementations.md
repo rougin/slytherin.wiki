@@ -118,10 +118,9 @@ Prior to the concept of PSR-11, the `Components` class is used for handling Slyt
 +
  // Define HTTP objects that is compliant to PSR-07 standards ---
  $request = new ServerRequest((array) $_SERVER);
++$components->setHttpRequest($request);
 
  $response = new Response(http_response_code());
-+
-+$components->setHttpRequest($request);
 +$components->setHttpResponse($response);
  // -------------------------------------------------------------
 
@@ -134,7 +133,7 @@ Prior to the concept of PSR-11, the `Components` class is used for handling Slyt
 +$components->setDispatcher($dispatcher);
  // -------------------------------------
 
- // Add the above objects through a container ------------
+-// Add the above objects through a container ------------
 -$container = new Container;
 -
 -$container->set(ServerRequestInterface::class, $request);
@@ -142,10 +141,13 @@ Prior to the concept of PSR-11, the `Components` class is used for handling Slyt
 -$container->set(ResponseInterface::class, $response);
 -
 -$container->set(DispatcherInterface::class, $dispatcher);
- // ------------------------------------------------------
+-// ------------------------------------------------------
 
  // Lastly, run the application ------
 -(new Application($container))->run();
 +(new Application($components))->run();
  // ----------------------------------
 ```
+
+> [!NOTE]
+> The `Components` class is only an another name for the `Collection` class. More information for this class can be found in its own [[Collection|Collection]] page.
