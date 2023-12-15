@@ -1,8 +1,4 @@
-As Slytherin tries to be extensible as much as possible, there are many ways on how to setup the `Application` instance:
-
-## Using the `ContainerInterface` Implementation
-
-The sample code found in the [[Basic Example|Basic-Example]] page is an example of a `ContainerInterface` implementation:
+As Slytherin tries to be extensible as much as possible, there are many ways on how to setup the `Application` instance. One of them, which is the most important of the Slytherin package, is the `ContainerInterface` implementation:
 
 ``` php
 // ...
@@ -20,7 +16,7 @@ $container->set(DispatcherInterface::class, $dispatcher);
 // ...
 ```
 
-In this implementation, the `$container` variable must be implemented in `Rougin\Slytherin\Container\ContainerInterface`:
+The sample code highlighted above that can be found in the [[Basic Example|Basic-Example]] page is an example of a `ContainerInterface` implementation. In this implementation, the `$container` variable must be implemented in `Rougin\Slytherin\Container\ContainerInterface`:
 
 ``` php
 namespace Rougin\Slytherin\Container;
