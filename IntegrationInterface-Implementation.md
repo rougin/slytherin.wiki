@@ -50,3 +50,46 @@ class RoutingIntegration implements IntegrationInterface
 
 ## Sample Implementation
 
+To add an integration, use the `integrate` method from the `Application` class prior to the `run` method:
+
+``` diff
+ use Rougin\Slytherin\Application;
+ use Rougin\Slytherin\Components;
++use Rougin\Slytherin\Configuration;
+ use Rougin\Slytherin\Http\Response;
+ use Rougin\Slytherin\Http\ServerRequest;
+-use Rougin\Slytherin\Routing\Dispatcher;
+ use Rougin\Slytherin\Routing\Router;
++use Rougin\Slytherin\Routing\RoutingIntegration;
+
+ require 'vendor/autoload.php';
+
+ $components = new Components;
+
++$config = new Configuration;
++
+ // Define HTTP objects that is compliant to PSR-07 standards ---
+ $request = new ServerRequest((array) $_SERVER);
+ $components->setHttpRequest($request);
+@@ -28,14 +31,16 @@ $router->get('/', function ()
+ {
+     return 'Hello world!';
+ });
++
++$config->set('app.router', $router);
+ // -----------------------------------------------
+
+ // ...then define it to a dispatcher ---
+-$dispatcher = new Dispatcher($router);
+-
+-$components->setDispatcher($dispatcher);
++$items = array(new RoutingIntegration);
+ // -------------------------------------
+
+ // Lastly, run the application ------
+-(new Application($components))->run();
++$app = new Application($components);
++
++$app->integrate($items, $config)->run();
+ // ----------------------------------
+```
