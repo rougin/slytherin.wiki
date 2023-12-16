@@ -93,3 +93,5 @@ To add an integration, use the `integrate` method from the `Application` class p
 +$app->integrate($items, $config)->run();
  // ----------------------------------
 ```
+
+Based on the sample code above, the `IntegrationInterface` implementation can coexist with the previously mentioned implementations. It only depends on the proposed folder structure or implementation of an application.
