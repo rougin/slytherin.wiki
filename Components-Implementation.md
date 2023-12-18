@@ -54,3 +54,7 @@ Prior to the concept of PSR-11, the `Components` class is used for handling Slyt
 ## Usage of `Collection` class
 
 The `Components` class is only another name for the `Collection` class. More information for this class can be found in its own [[Collection|Collection]] page.
+
+## Modern Implementation
+
+As the previously discussed implementation is created prior to the `ContainerInterface`, there is another way for abstracting application code which is the `IntegrationInterface` implementation. A guide for the said implementation can be found in its [["IntegrationInterface" Implementation|IntegrationInterface-Implementation]] page.
