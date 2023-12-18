@@ -1,4 +1,4 @@
-Below is an example code for creating a simple Slytherin-based application:
+Below is an example code for creating a simple Slytherin-based application. Kindly take note that the implementation below is not official as it can be changed depending on the use cases of a project:
 
 ``` php
 // app/web/index.php
