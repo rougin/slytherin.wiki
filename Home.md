@@ -16,13 +16,9 @@ Install `Slytherin` through [Composer](https://getcomposer.org/):
 $ composer require rougin/slytherin
 ```
 
-## Basic Example
-
-Kindly check the [[Basic Example|Basic-Example]] page in this wiki for the sample code.
-
 ## Credits
 
-Slytherin is inspired by the following packages below and their respective implementations. Without them, there would be no Slytherin:
+Slytherin is inspired by the following packages below and their respective implementations. Their contributions improved my understanding of writing frameworks and application logic from scratch:
 
 * [Awesome PHP!](https://github.com/ziadoz/awesome-php) by [Jamie York](https://github.com/ziadoz)
 * [Codeigniter](https://codeigniter.com) by [EllisLab](https://ellislab.com)/[British Columbia Institute of Technology](http://www.bcit.ca)
@@ -32,3 +28,7 @@ Slytherin is inspired by the following packages below and their respective imple
 * [PHP Design Patterns](http://designpatternsphp.readthedocs.org/en/latest) by [Dominik Liebler](https://github.com/domnikl)
 * [PHP Standard Recommendations](http://www.php-fig.org/psr) by [PHP-FIG](http://www.php-fig.org)
 * [Symfony](http://symfony.com) by [SensioLabs](https://sensiolabs.com)
+
+## Basic Example
+
+Kindly check the [[Basic Example|Basic-Example]] page in this wiki for the sample code.
