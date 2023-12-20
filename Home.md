@@ -8,14 +8,6 @@ In the current state of PHP ecosystem, the mostly used PHP frameworks are [Symfo
 
 With this, Slytherin tries an alternative approach to only require the basic tools (e.g., HTTP and Routing) and let the application evolve from a simple API tool to a full-featured web application. With no defined directory structure, every PHP software engineer can use Slytherin to mix and match any structure they like and to tap more of the open-source packages in the PHP ecosystem.
 
-## Installation
-
-Install `Slytherin` through [Composer](https://getcomposer.org/):
-
-``` bash
-$ composer require rougin/slytherin
-```
-
 ## Upgrade Guide
 
 As Slytherin is evolving as a micro-framework, there might be some breaking changes in its internal code. The said changes can be found in the [[Upgrade Guide|Upgrade-Guide]] page.
