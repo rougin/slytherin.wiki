@@ -2,9 +2,11 @@ In Slytherin, [object interfaces](https://www.php.net/manual/en/language.oop5.in
 
 ## Container
 
-* [Container](https://github.com/rougin/slytherin/wiki/Container)
-- Stores the instances and dependences of the application for later use
-- The package must be implemented in a [PSR-11](https://github.com/php-fig/container) standard
+- The most important component in the Slytherin core as it is responsible for preparing its dependencies.
+- Containers store the instances and dependencies of an application for later use.
+- The package must be implemented in `Rougin\Slytherin\Container\ContainerInterface`, which is an extended implementation of the [PSR-11 (https://github.com/php-fig/container) standard
+- More information can be found in its [Container](https://github.com/rougin/slytherin/wiki/Container) page.
+
 * [Routing](https://github.com/rougin/slytherin/wiki/Routing)
     * Dispatches defined routes to different handlers depending on rules that you have set up
     * Package must be implemented in a [DispatcherInterface](https://github.com/rougin/slytherin/blob/master/src/Routing/DispatcherInterface.php)
