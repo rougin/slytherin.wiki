@@ -59,13 +59,13 @@ $container->set(DispatcherInterface::class, $dispatcher);
 // ----------------------------------
 ```
 
-To run the above code, use the PHP's built-in web server:
+To run the above-written code, use the PHP's built-in web server:
 
 ``` bash
 $ php -S localhost:8000 -t app/web
 ```
 
-After running the server, open a web browser and access to [http://localhost:8000](http://localhost:8000).
+After running the server, open a web browser and access to [http://localhost:8000](http://localhost:8000). It should show a `Hello world!` text in the said web browser.
 
 ## Various Implementations
 
