@@ -9,7 +9,7 @@
 * [["Components" Implementation|Components-Implementation]]
 * [["IntegrationInterface" Implementation|IntegrationInterface-Implementation]]
 
-## Getting Started
+## Integrations
 
 * [[Using Interfaces|Using-Interfaces]]
 * [[Integrating Packages|Integrating-Packages]]
