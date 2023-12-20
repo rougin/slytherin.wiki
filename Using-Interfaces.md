@@ -1,8 +1,10 @@
-The following items below are needed to run a Slytherin application:
+In Slytherin, [object interfaces](https://www.php.net/manual/en/language.oop5.interfaces.php) are used to integrate its defined components. Below are the available components of Slytherin with their respective interface names:
+
+## Container
 
 * [Container](https://github.com/rougin/slytherin/wiki/Container)
-    * Stores the instances and dependences of the application for later use
-    * Package must be implemented in a [PSR-11](https://github.com/php-fig/container) standard
+- Stores the instances and dependences of the application for later use
+- The package must be implemented in a [PSR-11](https://github.com/php-fig/container) standard
 * [Routing](https://github.com/rougin/slytherin/wiki/Routing)
     * Dispatches defined routes to different handlers depending on rules that you have set up
     * Package must be implemented in a [DispatcherInterface](https://github.com/rougin/slytherin/blob/master/src/Routing/DispatcherInterface.php)
