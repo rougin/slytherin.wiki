@@ -8,7 +8,7 @@ $ composer require rougin/slytherin
 
 ## Example Code
 
-Below is an example code for creating a simple Slytherin-based application. Kindly take note that the implementation below is not official as it can be changed depending on the use cases of a project:
+Below is an example code for creating a simple Slytherin-based application. Note that the implementation below is not official as it can be changed depending on the use cases of a project:
 
 ``` php
 // app/web/index.php
@@ -59,7 +59,7 @@ $container->set(DispatcherInterface::class, $dispatcher);
 // ----------------------------------
 ```
 
-Then run the application using the PHP's built-in web server:
+To run the above code, use the PHP's built-in web server:
 
 ``` bash
 $ php -S localhost:8000 -t app/web
