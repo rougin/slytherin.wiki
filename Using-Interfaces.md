@@ -4,12 +4,83 @@ In Slytherin, [object interfaces](https://www.php.net/manual/en/language.oop5.in
 
 - The most important component in the Slytherin core as it is responsible for preparing its dependencies.
 - Containers store the instances and dependencies of an application for later use.
-- The package must be implemented in `Rougin\Slytherin\Container\ContainerInterface`, which is an extended implementation of the [PSR-11 (https://github.com/php-fig/container) standard
+- The package must be implemented in `Rougin\Slytherin\Container\ContainerInterface`
+
+``` php
+namespace Rougin\Slytherin\Container;
+
+use Psr\Container\ContainerInterface as PsrContainerInterface;
+
+/**
+ * Container Interface
+ *
+ * An interface for handling PSR-11 containers.
+ *
+ * @package Slytherin
+ * @author  Rougin Gutib <rougingutib@gmail.com>
+ */
+interface ContainerInterface extends PsrContainerInterface
+{
+    /**
+     * Sets a new instance to the container.
+     *
+     * @param  string $id
+     * @param  mixed  $concrete
+     * @return self
+     */
+    public function set($id, $concrete);
+}
+```
+
+> [!NOTE]
+> The said `ContainerInterface` is an extended implementation of the [PSR-11 (https://github.com/php-fig/container) standard.
+
 - More information can be found in its [Container](https://github.com/rougin/slytherin/wiki/Container) page.
 
-* [Routing](https://github.com/rougin/slytherin/wiki/Routing)
-    * Dispatches defined routes to different handlers depending on rules that you have set up
-    * Package must be implemented in a [DispatcherInterface](https://github.com/rougin/slytherin/blob/master/src/Routing/DispatcherInterface.php)
+## Routing
+
+- One of the required components of Slytherin that dispatches defined routes to different handlers depending on rules that you have set up.
+- To implement a custom `Routing` component, it must be implemented in `Rougin\Slytherin\Routing\DispatcherInterface`:
+
+``` php
+namespace Rougin\Slytherin\Routing;
+
+/**
+ * Dispatcher Interface
+ *
+ * An interface for handling third-party route dispatchers.
+ *
+ * @package Slytherin
+ * @author  Rougin Gutib <rougingutib@gmail.com>
+ */
+interface DispatcherInterface
+{
+    /**
+     * Dispatches against the provided HTTP method verb and URI.
+     *
+     * @param  string $method
+     * @param  string $uri
+     * @return \Rougin\Slytherin\Routing\RouteInterface
+     *
+     * @throws \BadMethodCallException
+     */
+    public function dispatch($method, $uri);
+
+    /**
+     * Sets the router and parse its available routes if needed.
+     *
+     * @param  \Rougin\Slytherin\Routing\RouterInterface $router
+     * @return self
+     *
+     * @throws \UnexpectedValueException
+     */
+    public function setRouter(RouterInterface $router);
+}
+```
+
+- More information can be found in its [Routing](https://github.com/rougin/slytherin/wiki/Routing) page.
+## HTTP
+
 * [Http](https://github.com/rougin/slytherin/wiki/HTTP)
     * Provides a nice object-oriented interface for handling HTTP variables
     * Package must be implemented in a [PSR-7](https://github.com/php-fig/http-message) standard
