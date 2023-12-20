@@ -1,4 +1,4 @@
-As Slytherin tries to be extensible as much as possible, there are many ways on how to setup the `Application` instance. One of them, which is the most important of the Slytherin package, is the `ContainerInterface` implementation:
+As Slytherin tries to be extensible as much as possible, there are many ways on how to setup the `Application` instance. One of them is the `ContainerInterface` implementation which is the most important of the Slytherin package:
 
 ``` php
 // ...
