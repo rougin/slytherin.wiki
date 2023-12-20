@@ -67,7 +67,7 @@ namespace Rougin\Slytherin\Debug;
 
 ### Transition to the official PSR-15 implementation
 
-The `Middleware` has been reworked due to the transition to the official PSR-15 implementation (`psr/http-server-middleware`). The `MiddlewareInterface` has been changed and it should be compatible with the various implementations of PSR-15:
+The `Middleware` has been reworked due to the transition to the official PSR-15 implementation (`psr/http-server-middleware`). The `MiddlewareInterface` has also been changed and it should be compatible with the various implementations of PSR-15:
 
 ``` diff
  namespace Rougin\Slytherin\Middleware;
