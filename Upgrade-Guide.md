@@ -93,7 +93,7 @@ The `Middleware` has been reworked due to the transition to the official PSR-15 
 ```
 
 > [!NOTE]
-> Although the `MiddlewareInterface` does not extend to the official `MiddlewareInterface`, Slytherin automatically converts the currently installed PSR-15 middleware (`http-interop/http-middleware` or `psr/http-server-middleware`) to its Slytherin counterpart.
+> Although the `MiddlewareInterface` does not extend to the official `MiddlewareInterface`, Slytherin automatically converts the currently installed PSR-15 middleware (`http-interop/http-middleware` or `psr/http-server-middleware`) to its Slytherin counterpart. With this, existing middlewares based from the mentioned implementations should not be affected.
 
 ### Additional method for `DispatcherInterface` in `Routing`
 
