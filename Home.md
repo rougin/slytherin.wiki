@@ -16,6 +16,10 @@ Install `Slytherin` through [Composer](https://getcomposer.org/):
 $ composer require rougin/slytherin
 ```
 
+## Upgrade Guide
+
+As Slytherin is evolving as a micro-framework, there might be some breaking changes in its internal code. The said changes can be found in the [[Upgrade Guide|Upgrade-Guide]] page.
+
 ## Credits
 
 Slytherin is inspired by the following packages below and their respective implementations. Their contributions improved my understanding of writing frameworks and application logic from scratch:
