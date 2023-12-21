@@ -87,14 +87,32 @@ interface ResponseInterface extends MessageInterface
 
 - More information for this component can be found in its [[HTTP|HTTP]] page.
 
-The following items below are not required but might be useful in the application development:
+## Error Handler
 
-* [Error Handler](https://github.com/rougin/slytherin/wiki/Error-Handler)
-    * Detects and displays the error messages in a nice way
-    * Package must be implemented in an [ErrorHandlerInterface](https://github.com/rougin/slytherin/blob/master/src/Debug/ErrorHandlerInterface.php)
-* [Middleware](https://github.com/rougin/slytherin/wiki/Middleware)
-    * Enables you to manipulate HTTP Request and HTTP Response objects with ease
-    * Package must be implemented in [PSR-7](https://github.com/php-fig/http-message) and [PSR-15](https://github.com/http-interop/http-middleware) standards
+- An optional component for Slytherin that detects and displays error messages in a beautiful web page.
+- Writing custom error handlers in Slytherin must be implemented in `Rougin\Slytherin\Debug\ErrorHandlerInterface`:
+
+``` php
+namespace Rougin\Slytherin\Debug;
+
+interface ErrorHandlerInterface
+{
+    /**
+     * Registers the instance as an error handler.
+     *
+     * @return void
+     */
+    public function display();
+}
+```
+
+- More information for the said optional component can be found in its [[Error Handler|Error-Handler]] page.
+
+## Middleware
+
+- It is an optional component to Slytherin that [acts as a middle layer](https://medium.com/legacybeta/the-role-of-middleware-in-php-frameworks-c80b988d4273) to manipulate an HTTP request and HTTP response.
+- Writing custom middleware components to Slytherin must be implemented in [PSR-07](https://www.php-fig.org/psr/psr-7/) and [PSR-15](https://www.php-fig.org/psr/psr-15/) standards (`psr/http-message` and `psr/http-server-middleware` or `http-interop/http-middleware`):
+
 * [Template](https://github.com/rougin/slytherin/wiki/Template)
     * Even PHP has already a built-in template engine, it is much easier to separate the concerns between the data and the template
     * Package must be implemented in a [RendererInterface](https://github.com/rougin/slytherin/blob/master/src/Template/RendererInterface.php)
