@@ -1,4 +1,4 @@
-The `IntegrationInterface` implementation is another way of organizing the application code and make it reusable. Its concept is similar to the `Components` class but their difference is that the `IntegrationInterface` is not being used exclusively for Slytherin's core components. With this, it is possible for defining the instances needed to an application first prior receiving the HTTP request.
+The `IntegrationInterface` implementation is another way of organizing the application code and make it reusable. Its concept is similar to the `Components` class but their difference is that the `IntegrationInterface` is not being used exclusively for Slytherin's core components. With this, it is possible for defining the instances needed to an application first prior receiving the HTTP request. The usage of the `IntegrationInterface` is also used to support specified third-party packages for Slytherin.
 
 ### Basic Example
 
