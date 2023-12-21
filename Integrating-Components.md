@@ -38,6 +38,8 @@ use Rougin\Slytherin\Container\Container;
 use Rougin\Slytherin\Template\RendererInterface;
 use Rougin\Slytherin\Template\TwigRenderer;
 
+// ...
+
 $path = __DIR__ . '/templates/directory';
 
 $loader = new Twig_Loader_Filesystem($path);
@@ -52,3 +54,29 @@ $container->set(RendererInterface::class, $renderer);
 ```
 
 In the example code above, ```Twig_Environment``` is used as a dependency but according to Twig's [documentation](http://twig.sensiolabs.org/doc/intro.html#installation), the said class must be defined prior to its integration to the `RendererInterface`.
+
+## Using the `Components` class
+
+If the application structure uses the `Components` class, the custom component can be defined in its available setters:
+
+``` diff
+ // app/web/index.php
+
+-use Rougin\Slytherin\Container\Container;
+-use Rougin\Slytherin\Template\RendererInterface;
++use Rougin\Slytherin\Components;
+ use Rougin\Slytherin\Template\TwigRenderer;
+
+ // ...
+@@ -18,8 +17,8 @@ $twig = new Twig_Environment($loader);
+ $renderer = new TwigRenderer($twig);
+ // -----------------------------------------
+
+-$container = new Container;
++$components = new Components;
+
+ // Sets the instance to the RendererInterface -------
+-$container->set(RendererInterface::class, $renderer);
++$components->setTemplate($renderer);
+ // --------------------------------------------------
+```
