@@ -25,7 +25,7 @@ interface ContainerInterface extends PsrContainerInterface
 ```
 
 > [!NOTE]
-> The said `ContainerInterface` is an extended implementation of the [PSR-11](https://github.com/php-fig/container) standard (`psr/container`).
+> The said `ContainerInterface` is an extended implementation of the [PSR-11](https://www.php-fig.org/psr/psr-11/) standard (`psr/container`).
 
 - More information can be found in its [Container](https://github.com/rougin/slytherin/wiki/Container) page.
 
@@ -67,7 +67,7 @@ interface DispatcherInterface
 ## HTTP
 
 - A required component for Slytherin that should provide a nice object-oriented interface for handling HTTP variables.
-- To integrate a custom HTTP component to Slytherin, must be implemented in a [PSR-07](https://github.com/php-fig/http-message) standard (`psr/http-message`):
+- To integrate a custom HTTP component to Slytherin, must be implemented in a [PSR-07](https://www.php-fig.org/psr/psr-7/) standard (`psr/http-message`):
 
 ``` php
 namespace Psr\Http\Message;
