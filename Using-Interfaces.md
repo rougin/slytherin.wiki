@@ -188,3 +188,7 @@ interface RendererInterface
 ```
 
 - An example on how to use template renderers can be found in the [[Template|Template]] page.
+
+## Implementing a Package
+
+Once the custom packages were implemented in one of the defined interfaces from Slytherin, the said packages must be defined using `ContainerInterface`. A guide for integrating packages to Slytherin can be found in its [[Integrating Packages|Integrating-Packages]] page.
