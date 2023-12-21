@@ -12,7 +12,7 @@
 ## Integrations
 
 * [[Using Interfaces|Using-Interfaces]]
-* [[Integrating Packages|Integrating-Packages]]
+* [[Integrating Components|Integrating-Components]]
 
 ## Components
 
