@@ -2,6 +2,50 @@ The `Collection` class is a utility class that handles the setting up of Slyther
 
 ## Example Implementation
 
+Since the `Components` class implements the `ContainerInterface`, the said class can be used as an argument to the `Application` class:
+
+``` php
+// app/web/index.php
+
+use Rougin\Slytherin\Application;
+use Rougin\Slytherin\Components;
+use Rougin\Slytherin\Http\Response;
+use Rougin\Slytherin\Http\ServerRequest;
+use Rougin\Slytherin\Routing\Dispatcher;
+use Rougin\Slytherin\Routing\Router;
+
+require 'vendor/autoload.php';
+
+$components = new Components;
+
+// Define HTTP objects that is compliant to PSR-07 standards ---
+$request = new ServerRequest((array) $_SERVER);
+$components->setHttpRequest($request);
+
+$response = new Response(http_response_code());
+$components->setHttpResponse($response);
+// -------------------------------------------------------------
+
+// Create a new router to add an HTTP route... ---
+$router = new Router;
+
+$router->get('/', function ()
+{
+    return 'Hello world!';
+});
+// -----------------------------------------------
+
+// ...then define it to a dispatcher ---
+$dispatcher = new Dispatcher($router);
+
+$components->setDispatcher($dispatcher);
+// -------------------------------------
+
+// Lastly, run the application ------
+(new Application($components))->run();
+// ----------------------------------
+```
+
 ## Class Reference
 
 ``` php
