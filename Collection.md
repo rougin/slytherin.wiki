@@ -1,4 +1,4 @@
-The `Collection` class is a utility class that handles the setting up of Slytherin's components. The said class was mainly used prior to the official implementation of the [PSR-11](https://www.php-fig.org/psr/psr-11/) standard.
+The `Collection` class is a utility class that handles the setting up of Slytherin's components. The said class was previously named as `Components` and was mainly used prior to the official implementation of the [PSR-11](https://www.php-fig.org/psr/psr-11/) standard.
 
 ## Example Implementation
 
