@@ -55,9 +55,12 @@ $container->set(RendererInterface::class, $renderer);
 
 In the example code above, ```Twig_Environment``` is used as a dependency but according to Twig's [documentation](http://twig.sensiolabs.org/doc/intro.html#installation). The said class must be defined prior to its integration to the `RendererInterface`.
 
+> [!NOTE]
+> A detailed description about the concept of dependency injection containers can be found in the [[Container|Container]] page.
+
 ## Using the `Components` class
 
-If the application structure uses the `Components` class, the custom component can be defined in its available setters:
+If the application structure uses the `Components` class, the custom component can be defined in its available mutators:
 
 ``` diff
  // app/web/index.php
@@ -79,3 +82,6 @@ If the application structure uses the `Components` class, the custom component c
 +$components->setTemplate($renderer);
  // --------------------------------------------------
 ```
+
+> [!NOTE]
+> More information can be found in the [[Collection|Collection]] page regarding its available accessors and mutators.
