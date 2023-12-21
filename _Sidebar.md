@@ -18,5 +18,7 @@
 
 * [[Container|Container]]
 * [[Error Handler|Error Handler]]
+* [[Middleware|Middleware]]
 * [[Routing|Routing]]
 * [[Http|Http]]
+* [[Template|Template]]
