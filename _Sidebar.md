@@ -1,8 +1,8 @@
 ## Introduction
 
 * [[What is Slytherin?|Home]]
-* [[Basic Example|Basic-Example]]
 * [[Upgrade Guide|Upgrade-Guide]]
+* [[Basic Example|Basic-Example]]
 
 ## Implementations
 * [["ContainerInterface" Implementation|ContainerInterface-Implementation]]
