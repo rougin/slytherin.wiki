@@ -1,12 +1,39 @@
-Integrating packages in Slytherin is simple, as long as the usage of interfaces that is introduced [here](https://github.com/rougin/slytherin/wiki/Using-Interfaces) was understood.
+As discussed from the [[Using Interfaces|Using-Interfaces]] page, custom components require its respective defined interface to be able to integrate a custom component to the Slytherin core. Integrating components requires a [PSR-11](https://www.php-fig.org/psr/psr-11/)-compliant containers.
 
-Before proceeding on how to integrate packages, it is important to have a [PSR-11 compliant container](https://github.com/php-fig/container) in order to resolve and store dependencies of a package.
+## Example Integration
 
-## Example
+[Twig](http://twig.sensiolabs.org) is a flexible and secure template engine. To integrate Twig to Slytherin, the interface `Rougin\Slytherin\Template\RendererInterface` must be implemented to the said package:
 
-[Twig](http://twig.sensiolabs.org) is a flexible and secure template engine. To integrate it to Slytherin, the [Renderer Interface](https://github.com/rougin/slytherin/blob/master/src/Template/RendererInterface.php) must be implemented to the said package. An example of this implementation can be found [here](https://github.com/rougin/slytherin/blob/master/src/Template/TwigRenderer.php).
+``` php
+namespace Rougin\Slytherin\Template;
+
+class TwigRenderer implements RendererInterface
+{
+    /**
+     * @var \Twig\Environment
+     */
+    protected $twig;
+
+    // ...
+
+    /**
+     * Renders a template.
+     *
+     * @param  string               $template
+     * @param  array<string, mixed> $data
+     * @param  string               $extension
+     * @return string
+     */
+    public function render($template, array $data = array(), $extension = 'html')
+    {
+        return $this->twig->render("$template.$extension", $data);
+    }
+}
+```
 
 ```php
+// app/web/index.php
+
 use Rougin\Slytherin\Container\Container;
 use Rougin\Slytherin\Template\RendererInterface;
 use Rougin\Slytherin\Template\TwigRenderer;
@@ -24,6 +51,4 @@ $container = new Container;
 $container->set(RendererInterface::class, $renderer);
 ```
 
-Notice that the ```Twig_Environment``` is used as a dependency but according to their [documentation](http://twig.sensiolabs.org/doc/intro.html#installation), it is needed to be prepared first before it will be called as a dependency. In order to use the package globally in the whole application, a container must be used as mentioned earlier.
-
-More on information about containers can be found [here](https://github.com/rougin/slytherin/wiki/Container).
+In the example code above, ```Twig_Environment``` is used as a dependency but according to Twig's [documentation](http://twig.sensiolabs.org/doc/intro.html#installation), the said class must be defined prior to its integration to the `RendererInterface`.
