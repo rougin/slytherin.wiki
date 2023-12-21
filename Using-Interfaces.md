@@ -11,14 +11,6 @@ namespace Rougin\Slytherin\Container;
 
 use Psr\Container\ContainerInterface as PsrContainerInterface;
 
-/**
- * Container Interface
- *
- * An interface for handling PSR-11 containers.
- *
- * @package Slytherin
- * @author  Rougin Gutib <rougingutib@gmail.com>
- */
 interface ContainerInterface extends PsrContainerInterface
 {
     /**
@@ -45,14 +37,6 @@ interface ContainerInterface extends PsrContainerInterface
 ``` php
 namespace Rougin\Slytherin\Routing;
 
-/**
- * Dispatcher Interface
- *
- * An interface for handling third-party route dispatchers.
- *
- * @package Slytherin
- * @author  Rougin Gutib <rougingutib@gmail.com>
- */
 interface DispatcherInterface
 {
     /**
@@ -83,7 +67,24 @@ interface DispatcherInterface
 ## HTTP
 
 - A required component for Slytherin that should provide a nice object-oriented interface for handling HTTP variables.
-- To integrate a custom HTTP component to Slytherin, must be implemented in a [PSR-07](https://github.com/php-fig/http-message) standard (`psr/http-message`).
+- To integrate a custom HTTP component to Slytherin, must be implemented in a [PSR-07](https://github.com/php-fig/http-message) standard (`psr/http-message`):
+
+``` php
+namespace Psr\Http\Message;
+
+interface ServerRequestInterface extends RequestInterface
+{
+}
+```
+
+``` php
+namespace Psr\Http\Message;
+
+interface ResponseInterface extends MessageInterface
+{
+}
+```
+
 - More information for this component can be found in its [[HTTP|HTTP]] page.
 
 The following items below are not required but might be useful in the application development:
