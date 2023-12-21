@@ -39,7 +39,7 @@ interface ContainerInterface extends PsrContainerInterface
 
 ## Routing
 
-- One of the required components of Slytherin that dispatches defined routes to different handlers depending on rules that you have set up.
+- One of the required components of Slytherin that dispatches defined HTTP routes to different handlers.
 - To implement a custom `Routing` component, it must be implemented in `Rougin\Slytherin\Routing\DispatcherInterface`:
 
 ``` php
