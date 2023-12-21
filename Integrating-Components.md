@@ -1,4 +1,4 @@
-As discussed from the [[Using Interfaces|Using-Interfaces]] page, custom components require its respective defined interface to be able to integrate a custom component to the Slytherin core. Integrating components requires a [PSR-11](https://www.php-fig.org/psr/psr-11/)-compliant containers.
+As discussed from the [[Using Interfaces|Using-Interfaces]] page, custom components require its respective defined interface to be able to integrate a custom component to the Slytherin core. Integrating components require a [PSR-11](https://www.php-fig.org/psr/psr-11/)-compliant container.
 
 ## Example Integration
 
