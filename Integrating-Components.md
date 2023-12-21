@@ -2,7 +2,7 @@ As discussed from the [[Using Interfaces|Using-Interfaces]] page, custom compone
 
 ## Example Integration
 
-[Twig](http://twig.sensiolabs.org) is a flexible and secure template engine. To integrate Twig to Slytherin, the interface `Rougin\Slytherin\Template\RendererInterface` must be implemented to the said package:
+[Twig](http://twig.sensiolabs.org) is one of the third-party template engines that has a built-in support in Slytherin. To integrate the said third-party package to Slytherin, the interface `Rougin\Slytherin\Template\RendererInterface` must be implemented to the said package:
 
 ``` php
 namespace Rougin\Slytherin\Template;
