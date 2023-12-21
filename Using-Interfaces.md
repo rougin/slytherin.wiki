@@ -111,7 +111,58 @@ interface ErrorHandlerInterface
 ## Middleware
 
 - It is an optional component to Slytherin that [acts as a middle layer](https://medium.com/legacybeta/the-role-of-middleware-in-php-frameworks-c80b988d4273) to manipulate an HTTP request and HTTP response.
-- Writing custom middleware components to Slytherin must be implemented in [PSR-07](https://www.php-fig.org/psr/psr-7/) and [PSR-15](https://www.php-fig.org/psr/psr-15/) standards (`psr/http-message` and `psr/http-server-middleware` or `http-interop/http-middleware`):
+- Writing middlewares must be implemented in [PSR-07](https://www.php-fig.org/psr/psr-7/) and [PSR-15](https://www.php-fig.org/psr/psr-15/) standards (`psr/http-message` and `psr/http-server-middleware` or `http-interop/http-middleware`) or through `Rougin\Slytherin\Middleware\MiddlewareInterface`:
+
+``` php
+namespace Rougin\Slytherin\Middleware;
+
+use Psr\Http\Message\ServerRequestInterface;
+
+interface MiddlewareInterface
+{
+    /**
+     * Process an incoming server request and return a response, optionally delegating
+     * to the next middleware component to create the response.
+     *
+     * @param  \Psr\Http\Message\ServerRequestInterface      $request
+     * @param  \Rougin\Slytherin\Middleware\HandlerInterface $handler
+     * @return \Psr\Http\Message\ResponseInterface
+     */
+    public function process(ServerRequestInterface $request, HandlerInterface $handler);
+}
+```
+
+- When writing custom middleware dispatchers for Slytherin, it must be implemented in `Rougin\Slytherin\Middleware\DispatcherInterface`:
+
+``` php
+namespace Rougin\Slytherin\Middleware;
+
+interface DispatcherInterface extends MiddlewareInterface
+{
+    /**
+     * Returns the list of added middlewares.
+     *
+     * @return \Rougin\Slytherin\Middleware\MiddlewareInterface[]
+     */
+    public function getStack();
+
+    /**
+     * Add a new middleware to the end of the stack.
+     *
+     * @param  mixed $middleware
+     * @return self
+     */
+    public function push($middleware);
+
+    /**
+     * Sets a new stack of middlewares.
+     *
+     * @param  mixed[] $stack
+     * @return self
+     */
+    public function setStack($stack);
+}
+```
 
 * [Template](https://github.com/rougin/slytherin/wiki/Template)
     * Even PHP has already a built-in template engine, it is much easier to separate the concerns between the data and the template
