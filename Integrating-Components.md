@@ -85,3 +85,42 @@ If the application structure uses the `Components` class, the custom component c
 
 > [!TIP]
 > More information can be found in the [[Collection|Collection]] page regarding its available accessors and mutators.
+
+## Using pre-defined Integrations
+
+If a specified third-party package is supported by Slytherin, a component integration can be used to improve the maintainability of the application code:
+
+``` diff
+ // app/web/index.php
+
++use Rougin\Slytherin\Application;
+ use Rougin\Slytherin\Components;
+-use Rougin\Slytherin\Template\TwigRenderer;
++use Rougin\Slytherin\Configuration;
++use Rougin\Slytherin\Template\RendererIntegration;
+
+ // ...
+
++$config = new Configuration;
++
++$app = new Application;
++
+ // Defines the Twig_Environment instance ---
+ $path = __DIR__ . '/templates/directory';
+
+-$loader = new Twig_Loader_Filesystem($path);
+-
+-$twig = new Twig_Environment($loader);
++$config->set('app.views', $path);
+
+-$renderer = new TwigRenderer($twig);
++$twig = new RendererIntegration;
+ // -----------------------------------------
+
+ $components = new Components;
+
+ // Sets the instance to the RendererInterface -------
+-$components->setTemplate($renderer);
++$app->integrate($twig)->run();
+ // --------------------------------------------------
+```
