@@ -164,23 +164,25 @@ interface DispatcherInterface extends MiddlewareInterface
 }
 ```
 
-* [Template](https://github.com/rougin/slytherin/wiki/Template)
-    * Even PHP has already a built-in template engine, it is much easier to separate the concerns between the data and the template
-    * Package must be implemented in a [RendererInterface](https://github.com/rougin/slytherin/blob/master/src/Template/RendererInterface.php)
+- More details and information in writing middlewares and its dispatchers in the [[Middleware|Middleware]] page.
 
-Including a package requires to use an [interface](http://php.net/manual/en/language.oop5.interfaces.php) to interact to the framework.
+## Template
 
-## Example
+- It is an optional component for Slytherin for abstracting the PHP's built-in template engine and to separate the concerns between the template and its respective data.
+- Writing custom implementations of the said components requires an implementation of `Rougin\Slytherin\Template\RendererInterface`:
 
-[Whoops](http://filp.github.io/whoops) is an error handler package. To integrate it to Slytherin, create a class and implement it to an [Error Handler Interface](https://github.com/rougin/slytherin/blob/master/src/Debug/ErrorHandlerInterface.php). An example of this implementation can be found [here](https://github.com/rougin/slytherin/blob/master/src/Debug/WhoopsErrorHandler.php).
+``` php
+namespace Rougin\Slytherin\Template;
 
-```php
-use Rougin\Slytherin\Debug\ErrorHandlerInterface;
-use Rougin\Slytherin\Debug\WhoopsErrorHandler;
-
-$container = new Rougin\Slytherin\Container\Container;
-
-$whoops = new WhoopsErrorHandler(new Whoops\Run);
-
-$container->set(ErrorHandlerInterface::class, $whoops);
+interface RendererInterface
+{
+    /**
+     * Renders a template.
+     *
+     * @param  string               $template
+     * @param  array<string, mixed> $data
+     * @return string
+     */
+    public function render($template, array $data = array());
+}
 ```
