@@ -186,3 +186,5 @@ interface RendererInterface
     public function render($template, array $data = array());
 }
 ```
+
+- An example on how to use template renderers can be found in the [[Template|Template]] page.
