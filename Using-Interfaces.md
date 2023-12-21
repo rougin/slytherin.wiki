@@ -4,7 +4,7 @@ In Slytherin, [object interfaces](https://www.php.net/manual/en/language.oop5.in
 
 - The most important component in the Slytherin core as it is responsible for preparing its dependencies.
 - Containers store the instances and dependencies of an application for later use.
-- The package must be implemented in `Rougin\Slytherin\Container\ContainerInterface`
+- The package must be implemented in `Rougin\Slytherin\Container\ContainerInterface`:
 
 ``` php
 namespace Rougin\Slytherin\Container;
