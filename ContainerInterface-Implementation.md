@@ -23,14 +23,6 @@ namespace Rougin\Slytherin\Container;
 
 use Psr\Container\ContainerInterface as PsrContainerInterface;
 
-/**
- * Container Interface
- *
- * An interface for handling PSR-11 containers.
- *
- * @package Slytherin
- * @author  Rougin Gutib <rougingutib@gmail.com>
- */
 interface ContainerInterface extends PsrContainerInterface
 {
     /**
@@ -49,9 +41,6 @@ Kindly notice that the said interface is extended to the `ContainerInterface` of
 ``` php
 namespace Psr\Container;
 
-/**
- * Describes the interface of a container that exposes methods to read its entries.
- */
 interface ContainerInterface
 {
     /**
