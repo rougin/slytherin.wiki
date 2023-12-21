@@ -29,11 +29,11 @@ class Bar
 }
 ```
 
-With the example code above, the `Bar` class must have an instance of `Foo`:
-
 ```php
 $bar = new Bar(new Foo);
 ```
+
+With the example code above, the `Bar` class must have an instance of `Foo`.
 
 ## Example Code
 
