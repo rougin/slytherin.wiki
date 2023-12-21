@@ -69,6 +69,8 @@ If the application structure uses the `Components` class, the custom component c
 
  // ...
 
+ $renderer = new TwigRenderer($twig);
+
 -$container = new Container;
 +$components = new Components;
 
