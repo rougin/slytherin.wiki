@@ -1,18 +1,44 @@
-An error handler assists a developer in the detection and correction of errors in applications.
+Error handlers are used for showing a beautiful page on captured errors during the runtime of an application. An error handler may show a stack trace how the process arrived in the said error and may show possible fixes and suggestions on how to handle it.
 
-Errors are a good way to display what is wrong in an application, from a developer's perspective. But it can be very dangerous to show a very detailed error message into production because it might get used as a information by hackers on how to gain access to the application. With this vulnerability, error handling must be disabled in a production environment.
+> [!CAUTION]
+> Errors are a good way to display what is wrong in an application. However, it can be very dangerous to show a very detailed error message into production as it might get used as an entry point by hackers on how to gain access to the application. With this, showing errors must be disabled in a production environment.
 
-## Example
+## Example Implementation
 
-[Whoops](http://filp.github.io/whoops) is an error handler package. To integrate it to Slytherin, create a class and implement it to an [Error Handler Interface](https://github.com/rougin/slytherin/blob/master/src/Debug/ErrorHandlerInterface.php). An example of this implementation can be found [here](https://github.com/rougin/slytherin/blob/master/src/Debug/WhoopsErrorHandler.php).
+[Whoops](http://filp.github.io/whoops) is one of the third-party error handlers that is supported by Slytherin. To integrate it to the Slytherin core, kindly use the `WhoopsErrorHandler` provided by Slytherin then set the newly created instance into a [[Container|Container]]:
 
 ```php
+use Rougin\Slytherin\Container\Container;
 use Rougin\Slytherin\Debug\ErrorHandlerInterface;
 use Rougin\Slytherin\Debug\WhoopsErrorHandler;
 
-$container = new Rougin\Slytherin\Container\Container;
+$container = new Container;
+
+$class = ErrorHandlerInterface::class;
 
 $whoops = new WhoopsErrorHandler(new Whoops\Run);
 
-$container->set(ErrorHandlerInterface::class, $whoops);
+$container->set($class, $whoops);
+```
+
+## Third-party implementations
+
+Slytherin has built-in support for error handlers. Besides the default PHP implementation of handling errors (the `ErrorHandler` class), the following third-party packages below can be integrated seamlessly to the Slytherin core once their respective packages were installed:
+
+* `WhoopsErrorHandler` - uses the [Whoops package](https://filp.github.io/whoops/) by Filipe Dobreira (`filp/whoops`)
+
+If not using the supported packages above, a list of packages that implements debugging functionalities are also listed at the [awesome-php](https://github.com/ziadoz/awesome-php?tab=readme-ov-file#debugging-and-profiling) repository. Once selected a specified package, it must be implemented in `ErrorHandlerInterface`:
+
+``` php
+namespace Rougin\Slytherin\Debug;
+
+interface ErrorHandlerInterface
+{
+    /**
+     * Registers the instance as an error handler.
+     *
+     * @return void
+     */
+    public function display();
+}
 ```
