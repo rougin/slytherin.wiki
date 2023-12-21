@@ -1,4 +1,6 @@
-A [container](https://en.wikipedia.org/wiki/Container_(abstract_data_type)) stores defined class objects that can be used later.
+A [container](https://en.wikipedia.org/wiki/Container_(abstract_data_type)) is a data structure whose instances are collections of other objects. Containers store objects in an organized way that follows specific access rules.
+
+## Example Concept
 
 ```php
 class Foo
@@ -25,36 +27,53 @@ class Bar
 }
 ```
 
-This is the implementation for ```Bar``` to have an instance of ```Foo```:
+With the example code above, the `Bar` class must have an instance of `Foo`:
 
 ```php
-$foo = new Foo;
-
-$bar = new Bar($foo);
+$bar = new Bar(new Foo);
 ```
 
-To access the said class, it needs to be implemented again which is cumbersome to a developer. The solution for this is to store it into a container so it can be accessed anywhere.
+## Example Code
+
+To use the `Bar` class, it needs to be implemented again like in the example code above which can be cumbersome. One of the solutions for this is to store it into a container once so it can be accessed anywhere in the application code:
 
 ```php
-// ... Given that Foo and Bar classes were included
+use Rougin\Slytherin\Container\Container;
 
-$container = new Rougin\Slytherin\Container\Container;
+$container = new Container;
+
+$bar = new Bar(new Foo);
 
 $container->set('Bar', $bar);
 
-$new = $container->get('Bar'); // Returns an instance of Bar
+// Returns an instance of Bar ---
+$new = $container->get('Bar');
+// ------------------------------
 ```
 
-The implementation above covers the basic functionality of a container. Some packages also provides additional functionalities like resolving dependencies and more. A list of packages that implement the dependency injection design pattern at can be seen at the [awesome-php](https://github.com/ziadoz/awesome-php#dependency-injection) repository.
+## Third-party implementations
 
-## Example
+Some third-party packages for container provide additional functionalities like auto-wiring dependencies and more. With this, Slytherin supported the following third-party packages that can be integrated seamlessly to Slytherin core once their respective packages were installed:
 
-To integrate a container to Slytherin, it must be implemented in the [PSR-11](https://github.com/php-fig/container) standard. An example of this implementation can be found [here](https://github.com/rougin/slytherin/blob/master/src/Container/Container.php).
+* `AurynContainer` - uses the [Auryn package](https://github.com/rdlowrey/auryn) by Daniel Lowrey (`rdlowrey/auryn`)
+* `LeagueContainer` - uses the [Container package](https://container.thephpleague.com) from The PHP League (`league/container`)
 
-```php
-$container = new Rougin\Slytherin\Container\Container;
+If not using the supported packages above, a list of packages that implements the dependency injection design pattern are also listed at the [awesome-php](https://github.com/ziadoz/awesome-php#dependency-injection) repository. Once selected a specified package, it must be implemented in `ContainerInterface`:
 
-// Define your classes and dependencies here...
+``` php
+namespace Rougin\Slytherin\Container;
 
-(new Rougin\Slytherin\Application($container))->run();
+use Psr\Container\ContainerInterface as PsrContainerInterface;
+
+interface ContainerInterface extends PsrContainerInterface
+{
+    /**
+     * Sets a new instance to the container.
+     *
+     * @param  string $id
+     * @param  mixed  $concrete
+     * @return self
+     */
+    public function set($id, $concrete);
+}
 ```
