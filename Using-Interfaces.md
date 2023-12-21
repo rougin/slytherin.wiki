@@ -191,4 +191,4 @@ interface RendererInterface
 
 ## Implementing a Custom Component
 
-Once the custom components were implemented in one of the defined interfaces from Slytherin, the said components must be defined using `ContainerInterface`. A guide for integrating packages to Slytherin can be found in its [[Integrating Components|Integrating-Components]] page.
+Once the custom components were implemented in one of the defined interfaces from Slytherin, the said components must be defined using `ContainerInterface`. A guide for integrating the said components to Slytherin can be found in the [[Integrating Components|Integrating-Components]] page.
