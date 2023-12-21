@@ -2,6 +2,8 @@ A [container](https://en.wikipedia.org/wiki/Container_(abstract_data_type)) is a
 
 ## Example Concept
 
+For this concept on containers, kindly check the code below on how to implement a class with a constructor:
+
 ```php
 class Foo
 {
