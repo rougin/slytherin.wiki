@@ -95,3 +95,7 @@ To add an integration, use the `integrate` method from the `Application` class p
 ```
 
 Based on the sample code above, the `IntegrationInterface` implementation can coexist with the previously mentioned implementations. It only depends on the proposed folder structure or implementation of an application.
+
+## Creating custom Components
+
+As using `IntegrationInterface` is an alternative for setting Slytherin's components, the important part is defining the custom implementations using Slytherin's defined interfaces. A guide for the list of Slytherin's interfaces can be found in the [[Using Interfaces|Using-Interfaces]] page.
