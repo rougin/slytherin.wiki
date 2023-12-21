@@ -83,5 +83,5 @@ If the application structure uses the `Components` class, the custom component c
  // --------------------------------------------------
 ```
 
-> [!NOTE]
+> [!TIP]
 > More information can be found in the [[Collection|Collection]] page regarding its available accessors and mutators.
