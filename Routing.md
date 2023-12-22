@@ -46,6 +46,7 @@ The `RoutingIntegration` can be used to define only the HTTP routes without manu
 
 // ...
 
+use Rougin\Slytherin\Application;
 use Rougin\Slytherin\Configuration;
 use Rougin\Slytherin\Routing\Router;
 use Rougin\Slytherin\Routing\RoutingIntegration;
@@ -71,7 +72,9 @@ $config->set('app.router', $router);
 $items = array(new RoutingIntegration);
 // -------------------------------------
 
-// ...
+$app = new Application;
+
+echo $app->integrate($items)->run();
 ```
 
 ## Third-party implementations
