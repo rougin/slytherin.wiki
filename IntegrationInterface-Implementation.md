@@ -1,8 +1,8 @@
 The `IntegrationInterface` implementation is another way of organizing the application code and make it reusable. Its concept is similar to the `Components` class but their difference is that the `IntegrationInterface` is not being used exclusively for Slytherin's core components. With this, it is possible for defining the instances needed to an application first prior receiving the HTTP request. The usage of the `IntegrationInterface` is also used to support specified third-party packages for Slytherin.
 
-## Basic Example
+## Using the `*Integration` classes
 
-The example below is an integration of the `Routing` component. This integration will create a class that is based on the `DispatcherInterface` of the said component and will accept a `RouterInterface` from the configuration if provided:
+Below is an example integration of the `Routing` component which is the `RoutingIntegration`. This integration will create a class that is based on the `DispatcherInterface` of the said component and will accept a `RouterInterface` from the configuration if provided:
 
 ``` php
 namespace Rougin\Slytherin\Routing;
@@ -49,9 +49,9 @@ class RoutingIntegration implements IntegrationInterface
 }
 ```
 
-## Sample Implementation
+## Example Code
 
-To add an integration, use the `integrate` method from the `Application` class prior to the `run` method:
+To add the `RoutingIntegration` to an application, use the `integrate` method from the `Application` class prior to the `run` method:
 
 ``` diff
  use Rougin\Slytherin\Application;
@@ -93,8 +93,8 @@ To add an integration, use the `integrate` method from the `Application` class p
  // ----------------------------------
 ```
 
-Based on the sample code above, the `IntegrationInterface` implementation can coexist with the previously mentioned implementations. It only depends on the proposed folder structure or implementation of an application.
+Based on the sample code above, the `IntegrationInterface` implementation can coexist with the previously discussed implementations (e.g., `ContainerInterface`, `Components`). It only depends on the proposed folder structure or implementation of an application.
 
 ## Integrating custom components
 
-As using `IntegrationInterface` is an alternative for setting Slytherin's components, the important part is defining the custom implementations using Slytherin's defined interfaces. A guide for the list of Slytherin's interfaces can be found in the [[Using Interfaces|Using-Interfaces]] page.
+As using `IntegrationInterface` is an alternative for setting Slytherin's components, its important part is defining third-party custom implementations using Slytherin's defined interfaces. A guide for the list of Slytherin's interfaces can be found in the [[Using Interfaces|Using-Interfaces]] page.
