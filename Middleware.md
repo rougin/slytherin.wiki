@@ -30,3 +30,37 @@ class Hello implements MiddlewareInterface
 
 > [!NOTE]
 > The example middleware above is currently implemented in Slytherin's own `MiddlewareInterface`. However, other middlewares that implements on the variants of the [PSR-15](https://www.php-fig.org/psr/psr-15/) standard (`http-interop/http-middleware` or `psr/http-server-middleware`) are also supported by converting them back to the built-in `MiddlewareInterface` of Slytherin.
+
+To use the recently defined middleware, a middleware dispatcher must be used that is implemented to the `DispatcherInterface`:
+
+``` php
+// app/web/index.php
+
+use Rougin\Sample\Hello;
+use Rougin\Slytherin\Middleware\Dispatcher;
+use Rougin\Slytherin\System\Endofline;
+
+// A ServerRequestInterface must be used as its parameter ---
+/** @var \Psr\Http\Message\ServerRequestInterface $request */
+// ----------------------------------------------------------
+
+$dispatch = new Dispatcher;
+
+// Push the middleware on the end of the "stack"
+$dispatch->push(new Hello);
+
+// A final handler must return an empty ResponseInterface ---
+$final = new Endofline;
+// ----------------------------------------------------------
+
+// Dispatches the defined "stack" using the provided request ---
+echo $dispatch->process($request, $final);
+// -------------------------------------------------------------
+```
+
+The example code above should return `Hello world!` after executing the said code in a terminal:
+
+``` php
+$ php app/web/index.php
+"Hello world!"
+```
