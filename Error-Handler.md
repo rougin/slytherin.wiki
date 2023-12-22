@@ -21,6 +21,28 @@ $whoops = new WhoopsErrorHandler(new Whoops\Run);
 $container->set($class, $whoops);
 ```
 
+## Using the `ErrorHandlerIntegration`
+
+The `ErrorHandlerIntegration` is a built-in integration by Slytherin for its `ErrorHandler` component to remove the need of manually creating an instance for the said component:
+
+``` php
+use Rougin\Slytherin\Application;
+use Rougin\Slytherin\Configuration;
+use Rougin\Slytherin\Debug\ErrorHandlerIntegration;
+
+$config = new Configuration;
+
+$config->set('app.environment', 'development');
+
+$app = new Application(null, $config);
+
+$app->integrate(new ErrorHandlerIntegration);
+
+echo $app->run();
+```
+
+The instance that will be created for the said integration is only limited for the third-party packages that are currently supported by Slytherin.
+
 ## Third-party implementations
 
 Slytherin has built-in support for error handlers. Besides the default PHP implementation of handling errors (the `ErrorHandler` class), the following third-party packages below can be integrated seamlessly to the Slytherin core once their respective packages were installed:
