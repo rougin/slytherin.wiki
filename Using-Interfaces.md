@@ -64,10 +64,10 @@ interface DispatcherInterface
 
 - More information can be found in its [Routing](https://github.com/rougin/slytherin/wiki/Routing) page.
 
-## HTTP
+## Http
 
 - A required component for Slytherin that should provide a nice object-oriented interface for handling HTTP variables.
-- To integrate a custom HTTP component to Slytherin, must be implemented in a [PSR-07](https://www.php-fig.org/psr/psr-7/) standard (`psr/http-message`):
+- To integrate a custom `Http` component to Slytherin, must be implemented in a [PSR-07](https://www.php-fig.org/psr/psr-7/) standard (`psr/http-message`):
 
 ``` php
 namespace Psr\Http\Message;
@@ -85,7 +85,7 @@ interface ResponseInterface extends MessageInterface
 }
 ```
 
-- More information for this component can be found in its [[HTTP|HTTP]] page.
+- More information for this component can be found in its own [[Http|Http]] page.
 
 ## Error Handler
 
