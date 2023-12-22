@@ -37,7 +37,7 @@ $route = $dispatch->dispatch($method, $uri);
 
 The `dispatch` method should return a `RouteInterface` that contains the route details. If there is no route found against the specified `$method` and `$uri`, a `BadMethodCallException` should be thrown.
 
-## Using `RoutingIntegration`
+## Using the `RoutingIntegration`
 
 A `RoutingIntegration` can be used to reduce the time of instantiating HTTP routes to an application:
 
