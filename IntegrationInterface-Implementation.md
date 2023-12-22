@@ -2,7 +2,7 @@ The `IntegrationInterface` implementation is another way of organizing the appli
 
 ### Basic Example
 
-The example below is an implementation of the [`RoutingIntegration`](https://github.com/rougin/slytherin/blob/master/src/Routing/RoutingIntegration.php). This integration will create a class that is based on the [`DispatcherInterface`](https://github.com/rougin/slytherin/blob/master/src/Routing/DispatcherInterface.php) of the `Routing` component and will accept a [`RouterInterface`](https://github.com/rougin/slytherin/blob/master/src/Routing/RoutingInterface.php) from the configuration:
+The example below is an integration of the `Routing` component. This integration will create a class that is based on the `DispatcherInterface` of the said component and will accept a `RouterInterface` from the configuration:
 
 ``` php
 namespace Rougin\Slytherin\Routing;
@@ -27,6 +27,7 @@ class RoutingIntegration implements IntegrationInterface
     {
         $dispatcher = new Dispatcher;
 
+        /** @var \Rougin\Slytherin\Routing\RouterInterface */
         $router = $config->get('app.router', new Router);
 
         if ($this->wants('fastroute'))
