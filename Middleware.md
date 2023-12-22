@@ -103,6 +103,9 @@ The `MiddlewareIntegration` is a built-in integration for the `Middleware` compo
  // -------------------------------------------------------------
 ```
 
+> [!NOTE]
+> The respective instance that will be created for the said integration is only limited for the third-party packages that are currently supported by Slytherin. If no third-party packages are installed for the said component, its built-in implementation will be used by default.
+
 ## Third-party implementations
 
 If using the `MiddlewareIntegration`, Slytherin can integrate the following third-party packages below if their respective packages are installed:
