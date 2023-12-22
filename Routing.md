@@ -1,29 +1,75 @@
-The [Routing](https://github.com/rougin/slytherin/tree/master/src/Routing) component consists of a [Dispatcher](https://github.com/rougin/slytherin/tree/master/src/Routing/Dispatcher.php) and a [Router](https://github.com/rougin/slytherin/tree/master/src/Routing/Router.php).
+Routing is one of the required components of Slytherin that stores HTTP routes (through `RouterInterface`) and matches the result from the given HTTP method and URI through a dispatcher (`DispatcherInterface`). The difference between a router and a dispatcher is explained carefully in this [post](http://stackoverflow.com/questions/11700603/what-is-the-difference-between-url-router-and-dispatcher).
 
-[What is the difference between a Router and Dispatcher?](http://stackoverflow.com/questions/11700603/what-is-the-difference-between-url-router-and-dispatcher)
+## Example Code
 
-> A ```Dispatcher``` uses the information from the ```Router``` to actually generate the resource. If the ```Router``` is asking for directions then the dispatcher is the actual process of following those directions. the dispatcher knows exactly what to create and the steps needed to generate the resource, but only after getting the directions from the ```Router```. Basically, without the ```Router```, the ```Dispatcher``` would not know what are the available routes that can be generated from.
+Below code shows an example how the storing HTTP routes and dispatching them works:
 
-## Example
+``` php
+namespace Rougin\Sample;
 
-To integrate a route dispatcher to Slytherin, a package must be implemented both in [DispatcherInterface](https://github.com/rougin/slytherin/blob/master/src/Dispatching/DispatcherInterface.php) and [RouterInterface](https://github.com/rougin/slytherin/blob/master/src/Dispatching/RouterInterface.php) of the Routing component. An example implementation of both [Dispatcher](https://github.com/rougin/slytherin/tree/master/src/Routing/Dispatcher.php) and [Router](https://github.com/rougin/slytherin/tree/master/src/Routing/Router.php) are also provided by the framework.
+class Hello
+{
+    public function greet()
+    {
+        return 'Hello world!';
+    }
+}
+```
 
-```php
-use App\Http\Controllers\WelcomeController;
-use Rougin\Slytherin\Container\Container;
+``` php
+// app/web/index.php
+
 use Rougin\Slytherin\Routing\Dispatcher;
-use Rougin\Slytherin\Routing\DispatcherInterface;
 use Rougin\Slytherin\Routing\Router;
 
 $router = new Router;
 
-// Create a new route from WelcomeController class...
-$router->get('/', WelcomeController::class . '@index');
+$router->get('/', 'Rougin\Sample\Hello@greet');
 
-// ...then define it to a dispatcher
-$dispatcher = new Dispatcher($router);
+$dispatch = new Dispatcher($router);
 
-$container = new Container;
+$method = $_SERVER['REQUEST_METHOD'];
+$uri = $_SERVER['REQUEST_URI'];
 
-$container->set(DispatcherInterface::class, $dispatcher);
+/** @var \Rougin\Slytherin\Routing\RouteInterface */
+$route = $dispatch->dispatch($method, $uri);
+```
+
+The `dispatch` method should return a `RouteInterface` that contains the route details. If there is no route found against the specified `$method` and `$uri`, a `BadMethodCallException` should be thrown.
+
+## Using `RoutingIntegration`
+
+A `RoutingIntegration` can be used to reduce the time of instantiating HTTP routes to an application. The example implementation of the said component integration can be found in the [["IntegrationInterface" Implementation|IntegrationInterface-Implementation]] page:
+
+``` php
+// app/web/index.php
+
+// ...
+
+use Rougin\Slytherin\Configuration;
+use Rougin\Slytherin\Routing\Router;
+use Rougin\Slytherin\Routing\RoutingIntegration;
+
+// ...
+
+$config = new Configuration;
+
+// ...
+
+// Create a new router to add an HTTP route... ---
+$router = new Router;
+
+$router->get('/', function ()
+{
+    return 'Hello world!';
+});
+
+$config->set('app.router', $router);
+// -----------------------------------------------
+
+// ...then define it to a dispatcher ---
+$items = array(new RoutingIntegration);
+// -------------------------------------
+
+// ...
 ```
