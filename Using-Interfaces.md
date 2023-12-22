@@ -85,7 +85,7 @@ interface ResponseInterface extends MessageInterface
 }
 ```
 
-- For creating third-party implementations for this component, kindly check the [[Http|Http#third-party-implementations]] page.
+- For creating third-party implementations for this component, kindly check the [[Http|Http#third-party-implementations]] page in this documentation.
 
 ## Error Handler
 
