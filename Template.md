@@ -60,7 +60,7 @@ echo $app->integrate($items)->run();
 
 ## Third party implementations
 
-The built-in implementation of the `Template` component only provides basic functionalities like passing data to the template view. For other functionalities related to templating, Slytherin supports the following third-party packages below that can be integrated seamlessly to Slytherin core once their respective packages were installed:
+Using the built-in implementation of the `Template` component through `RendererIntegration` only provides basic functionalities like passing data to the template view. For other functionalities related to templating, Slytherin supports the following third-party packages below that can be integrated seamlessly to Slytherin core once their respective packages were installed:
 
 * `TwigRenderer` - uses the [Twig package](https://twig.symfony.com/) by Symfony (`twig/twig`)
 
