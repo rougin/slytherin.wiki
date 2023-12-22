@@ -39,7 +39,7 @@ The `dispatch` method should return a `RouteInterface` that contains the route d
 
 ## Using `RoutingIntegration`
 
-A `RoutingIntegration` can be used to reduce the time of instantiating HTTP routes to an application. The example implementation of the said component integration can be found in the [["IntegrationInterface" Implementation|IntegrationInterface-Implementation]] page:
+A `RoutingIntegration` can be used to reduce the time of instantiating HTTP routes to an application:
 
 ``` php
 // app/web/index.php
@@ -72,4 +72,159 @@ $items = array(new RoutingIntegration);
 // -------------------------------------
 
 // ...
+```
+
+## Third-party implementations
+
+If using the `RoutingIntegration`, Slytherin can integrate the following third-party packages below if their respective packages are installed:
+
+* `FastRouteDispatcher`, `FastRouteRouter` - uses the [FastRoute package](https://github.com/nikic/FastRoute) by Nikita Popov (`nikic/fast-route`)
+* `PhrouteDispatcher`, `PhrouteRouter` - uses the [Phroute package](https://github.com/mrjgreen/phroute) by Joe Green (`phroute/phroute`)
+
+If not using the supported packages above, a list of packages that handles HTTP routing are also listed at the [awesome-php](https://github.com/ziadoz/awesome-php#routers) repository. Once selected a specified package, it must be implemented in `DispatcherInterface` and `RouterInterface`:
+
+``` php
+namespace Rougin\Slytherin\Routing;
+
+interface DispatcherInterface
+{
+    /**
+     * Dispatches against the provided HTTP method verb and URI.
+     *
+     * @param  string $method
+     * @param  string $uri
+     * @return \Rougin\Slytherin\Routing\RouteInterface
+     *
+     * @throws \BadMethodCallException
+     */
+    public function dispatch($method, $uri);
+
+    /**
+     * Sets the router and parse its available routes if needed.
+     *
+     * @param  \Rougin\Slytherin\Routing\RouterInterface $router
+     * @return self
+     *
+     * @throws \UnexpectedValueException
+     */
+    public function setRouter(RouterInterface $router);
+}
+```
+
+``` php
+namespace Rougin\Slytherin\Routing;
+
+interface RouterInterface
+{
+    /**
+     * Adds a new raw route.
+     *
+     * @param  string                                                      $method
+     * @param  string                                                      $uri
+     * @param  callable|string[]|string                                    $handler
+     * @param  \Rougin\Slytherin\Middleware\MiddlewareInterface[]|string[] $middlewares
+     * @return self
+     */
+    public function add($method, $uri, $handler, $middlewares = array());
+
+    /**
+     * Adds a DELETE route.
+     *
+     * @param  string                                                      $uri
+     * @param  callable|string[]|string                                    $handler
+     * @param  \Rougin\Slytherin\Middleware\MiddlewareInterface[]|string[] $middlewares
+     * @return self
+     */
+    public function delete($uri, $handler, $middlewares = array());
+
+    /**
+     * Finds a specific route based on the specified HTTP method and URI.
+     *
+     * @param  string $method
+     * @param  string $uri
+     * @return \Rougin\Slytherin\Routing\RouteInterface|null
+     */
+    public function find($method, $uri);
+
+    /**
+     * Adds a GET route.
+     *
+     * @param  string                                                      $uri
+     * @param  callable|string[]|string                                    $handler
+     * @param  \Rougin\Slytherin\Middleware\MiddlewareInterface[]|string[] $middlewares
+     * @return self
+     */
+    public function get($uri, $handler, $middlewares = array());
+
+    /**
+     * Checks if the specified route is available in the router.
+     *
+     * @param  string $method
+     * @param  string $uri
+     * @return boolean
+     */
+    public function has($method, $uri);
+
+    /**
+     * Merges a listing of parsed routes to current one.
+     *
+     * @param  \Rougin\Slytherin\Routing\RouteInterface[] $routes
+     * @return self
+     */
+    public function merge(array $routes);
+
+    /**
+     * Returns a listing of parsed routes.
+     *
+     * @param  \Rougin\Slytherin\Routing\RouteInterface[] $routes
+     * @return mixed|null
+     */
+    public function parsed(array $routes = array());
+
+    /**
+     * Adds a PATCH route.
+     *
+     * @param  string                                                      $uri
+     * @param  callable|string[]|string                                    $handler
+     * @param  \Rougin\Slytherin\Middleware\MiddlewareInterface[]|string[] $middlewares
+     * @return self
+     */
+    public function patch($uri, $handler, $middlewares = array());
+
+    /**
+     * Adds a POST route.
+     *
+     * @param  string                                                      $uri
+     * @param  callable|string[]|string                                    $handler
+     * @param  \Rougin\Slytherin\Middleware\MiddlewareInterface[]|string[] $middlewares
+     * @return self
+     */
+    public function post($uri, $handler, $middlewares = array());
+
+    /**
+     * Sets a prefix for the succeeding route endpoints.
+     *
+     * @param  string      $prefix
+     * @param  string|null $namespace
+     * @return self
+     */
+    public function prefix($prefix = '', $namespace = null);
+
+    /**
+     * Adds a PUT route.
+     *
+     * @param  string                                                      $uri
+     * @param  callable|string[]|string                                    $handler
+     * @param  \Rougin\Slytherin\Middleware\MiddlewareInterface[]|string[] $middlewares
+     * @return self
+     */
+    public function put($uri, $handler, $middlewares = array());
+
+    /**
+     * Returns a listing of available routes.
+     *
+     * @return \Rougin\Slytherin\Routing\RouteInterface[]
+     */
+    public function routes();
+}
 ```
