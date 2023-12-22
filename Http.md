@@ -1,27 +1,63 @@
-In PHP, there are built-in functions that can work in HTTP. The list of functions that are related to it can be found [here](http://php.net/manual/en/ref.http.php). However, a HTTP package with a nice object-oriented interface is greatly recommended.
+The `Http` component is one of the core components of Slytherin to handle HTTP variables in a nice abstraction. Although the PHP has provided [built-in functions](http://php.net/manual/en/ref.http.php) specifically for handling HTTP, it is recommended to use its object-oriented abstractions through the [PSR-07](https://www.php-fig.org/psr/psr-7/) standard to provide common interfaces for representing HTTP messages.
 
-## Example
+## Example Code
 
-To integrate a HTTP component to Slytherin, a package must implement both `ServerRequestInterface` and `ResponseInterface` interfaces as defined in [PSR-7](https://github.com/php-fig/http-message) standard. A meta document about the implementation can be found [here](http://www.php-fig.org/psr/psr-7).
+Slytherin has already a built-in implementation of the `Http` component. The Slytherin core requires instances that implements in `ServerRequestInterface` and `ResponseInterface` respectively from the said PSR-07 standard:
 
-Why need to implement two classes for a HTTP component if it can be in a one cool class? They are needed to be separated because of the [Single Responsibility Principle](https://en.wikipedia.org/wiki/Single_responsibility_principle). 
+``` php
+use Rougin\Slytherin\Http\ServerRequest;
+use Rougin\Slytherin\Http\Response;
 
-> In object-oriented programming, the said principle states that every class should have responsibility over a single part of the functionality provided by the software, and that responsibility should be entirely encapsulated by the class. All its services should be narrowly aligned with that responsibility. With that principle, it's easier for you to debug a certain problem in a class because you can easily determine the responsibility that is included to it.
+/** @var \Psr\Http\Message\ServerRequestInterface */
+$request = new ServerRequest($_SERVER, $_COOKIE, $_GET, $_FILES, $_POST);
+
+/** @var \Psr\Http\Message\ResponseInterface */
+$response = new Response(http_response_code());
+```
+
+But if there is a preferred third-party to be used, the said package should be implemented in [PSR-07](https://www.php-fig.org/psr/psr-7/) standard with the required interfaces:
+
+``` php
+use Zend\Diactoros\Response;
+use Zend\Diactoros\ServerRequestFactory;
+
+// Zend Diactoros is a PSR-07 compliant package ---
+/** @var \Psr\Http\Message\ServerRequestInterface */
+$request = ServerRequestFactory::fromGlobals();
+
+/** @var \Psr\Http\Message\ResponseInterface */
+$response = new Response;
+// ------------------------------------------------
+```
+
+Once the required instances were instantiated, these must be included into a [[Container|Container]] to be added in the `Application` instance:
 
 ```php
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
+use Rougin\Slytherin\Application;
 use Rougin\Slytherin\Container\Container;
-use Rougin\Slytherin\Http\Response;
-use Rougin\Slytherin\Http\ServerRequest;
 
 $container = new Container;
 
-$request = new ServerRequest($_SERVER);
+// ...
 
+// Include the required instances to the container ------
 $container->set(ServerRequestInterface::class, $request);
 
-$response = new Response(http_response_code());
-
 $container->set(ResponseInterface::class, $response);
+// ------------------------------------------------------
+
+new Application($container)->run();
 ```
+
+## Third-party implementations
+
+Although the `Http` component has its own implementation of the PSR-07 standard, Slytherin supports the following third-party packages below that can be integrated seamlessly to Slytherin core once their respective packages were installed:
+
+* [Zend Diactoros package](https://github.com/zendframework/zend-diactoros) by the Zend Framework (`zendframework/zend-diactoros`)
+
+> [!NOTE]
+> If one of the supported third-party packages was installed, their current implementations will be included by default to the container to be used by the `Application` instance.
+
+If not using the supported packages above, a list of packages that implements the dependency injection design pattern are also listed at the [awesome-php](https://github.com/ziadoz/awesome-php#http) repository. Once selected a specified package, it must be implemented in `ContainerInterface`.
