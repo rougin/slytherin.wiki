@@ -1,6 +1,6 @@
 A [container](https://en.wikipedia.org/wiki/Container_(abstract_data_type)) is a data structure whose instances are collections of other objects. Containers store objects in an organized way that follows specific access rules.
 
-## Example Concept
+## Concept
 
 For this concept on containers, kindly check the code below on how to implement a class with a constructor:
 
