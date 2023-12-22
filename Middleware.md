@@ -64,3 +64,41 @@ The example code above should return `Hello world!` after executing the said cod
 $ php app/web/index.php
 "Hello world!"
 ```
+
+## Using the `MiddlewareIntegration`
+
+The `MiddlewareIntegration` is a built-in integration for the `Middleware` component that can be used for defining only the available middlewares to be added to the `Application` instance:
+
+``` diff
+ use Rougin\Sample\Hello;
+-use Rougin\Slytherin\Middleware\Dispatcher;
+-use Rougin\Slytherin\System\Endofline;
++use Rougin\Slytherin\Application;
++use Rougin\Slytherin\Configuration;
++use Rougin\Slytherin\Middleware\MiddlewareIntegration;
+
+ // A ServerRequestInterface must be used as its parameter ---
+ /** @var \Psr\Http\Message\ServerRequestInterface $request */
+ // ----------------------------------------------------------
+
+-$dispatch = new Dispatcher;
++$config = new Configuration;
+
+ // Push the middleware on the end of the "stack" ---
+-$dispatch->push(new Hello);
++$config->set('app.middlewares', array(new Hello));
+ // -------------------------------------------------
+
+-// A final handler must return an empty ResponseInterface ---
+-$final = new Endofline;
+-// ----------------------------------------------------------
+-
+ // Dispatches the defined "stack" using the provided request ---
+-echo $dispatch->process($request, $final);
++$app = new Application(null, $config);
++
++$app->integrate(new MiddlewareIntegration);
++
++echo $app->run();
+ // -------------------------------------------------------------
+```
