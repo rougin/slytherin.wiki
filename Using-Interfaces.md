@@ -62,7 +62,7 @@ interface DispatcherInterface
 }
 ```
 
-- Its own [[Routing|Routing#third-party-implementations] page shows more information for the said component and its supported third-party implementations.
+- Its own [[Routing|Routing#third-party-implementations]] page shows more information for the said component and its supported third-party implementations.
 
 ## Http
 
