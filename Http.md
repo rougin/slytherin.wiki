@@ -53,7 +53,7 @@ new Application($container)->run();
 
 ## Third-party implementations
 
-Although the `Http` component has its own implementation of the PSR-07 standard, Slytherin supports the following third-party packages below that can be integrated seamlessly to Slytherin core once their respective packages were installed:
+Although the `Http` component has its own implementation of the [PSR-07](https://www.php-fig.org/psr/psr-7/) standard, Slytherin supports the following third-party packages below that can be integrated seamlessly to Slytherin core once their respective packages were installed:
 
 * [Zend Diactoros package](https://github.com/zendframework/zend-diactoros) by the Zend Framework (`zendframework/zend-diactoros`)
 
