@@ -23,7 +23,7 @@ interface RendererInterface
 ``` php
 // /views/hello.php
 
-Hello world!
+"Hello world!"
 ```
 
 ``` php
@@ -44,5 +44,5 @@ The example code above should return `Hello world!` after executing the said cod
 
 ``` php
 $ php app/web/index.php
-Hello world!
+"Hello world!"
 ```
