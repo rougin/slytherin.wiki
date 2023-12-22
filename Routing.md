@@ -77,6 +77,9 @@ $app = new Application;
 echo $app->integrate($items)->run();
 ```
 
+> [!NOTE]
+> The respective instance that will be created for the said integration is only limited for the third-party packages that are currently supported by Slytherin. The built-in implementation will be used if no third-party packages are installed for the said component.
+
 ## Third-party implementations
 
 If using the `RoutingIntegration`, Slytherin can integrate the following third-party packages below if their respective packages are installed:
