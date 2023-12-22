@@ -1,6 +1,6 @@
 The `IntegrationInterface` implementation is another way of organizing the application code and make it reusable. Its concept is similar to the `Components` class but their difference is that the `IntegrationInterface` is not being used exclusively for Slytherin's core components. With this, it is possible for defining the instances needed to an application first prior receiving the HTTP request. The usage of the `IntegrationInterface` is also used to support specified third-party packages for Slytherin.
 
-### Basic Example
+## Basic Example
 
 The example below is an integration of the `Routing` component. This integration will create a class that is based on the `DispatcherInterface` of the said component and will accept a `RouterInterface` from the configuration if provided:
 
@@ -95,6 +95,6 @@ To add an integration, use the `integrate` method from the `Application` class p
 
 Based on the sample code above, the `IntegrationInterface` implementation can coexist with the previously mentioned implementations. It only depends on the proposed folder structure or implementation of an application.
 
-## Integrating custom Slytherin Components
+## Integrating custom components
 
 As using `IntegrationInterface` is an alternative for setting Slytherin's components, the important part is defining the custom implementations using Slytherin's defined interfaces. A guide for the list of Slytherin's interfaces can be found in the [[Using Interfaces|Using-Interfaces]] page.
