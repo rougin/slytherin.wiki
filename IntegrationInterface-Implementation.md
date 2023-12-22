@@ -2,7 +2,7 @@ The `IntegrationInterface` implementation is another way of organizing the appli
 
 ### Basic Example
 
-The example below is an integration of the `Routing` component. This integration will create a class that is based on the `DispatcherInterface` of the said component and will accept a `RouterInterface` from the configuration:
+The example below is an integration of the `Routing` component. This integration will create a class that is based on the `DispatcherInterface` of the said component and will accept a `RouterInterface` from the configuration if provided:
 
 ``` php
 namespace Rougin\Slytherin\Routing;
@@ -69,13 +69,11 @@ To add an integration, use the `integrate` method from the `Application` class p
 
 +$config = new Configuration;
 +
- // Define HTTP objects that is compliant to PSR-07 standards ---
- $request = new ServerRequest((array) $_SERVER);
- $components->setHttpRequest($request);
-@@ -28,14 +31,16 @@ $router->get('/', function ()
- {
-     return 'Hello world!';
- });
+ // ...
+
+ // Create a new router to add an HTTP route... ---
+ 
+ // ...
 +
 +$config->set('app.router', $router);
  // -----------------------------------------------
