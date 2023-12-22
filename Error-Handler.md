@@ -41,11 +41,12 @@ $app->integrate(new ErrorHandlerIntegration);
 echo $app->run();
 ```
 
-The instance that will be created for the said integration is only limited for the third-party packages that are currently supported by Slytherin.
+> [!NOTE]
+> The respective instance that will be created for the said integration is only limited for the third-party packages that are currently supported by Slytherin. If no third-party packages are installed for the said component, its built-in implementation will be used by default.
 
 ## Third-party implementations
 
-Slytherin has built-in support for error handlers. Besides the default PHP implementation of handling errors (the `ErrorHandler` class), the following third-party packages below can be integrated seamlessly to the Slytherin core once their respective packages were installed:
+Slytherin has built-in support for error handlers if using the `ErrorHandlerIntegration`. Besides the default PHP implementation of handling errors (the `ErrorHandler` class), the following third-party packages below can be integrated seamlessly to the Slytherin core once their respective packages were installed:
 
 * `WhoopsErrorHandler` - uses the [Whoops package](https://filp.github.io/whoops/) by Filipe Dobreira (`filp/whoops`)
 
