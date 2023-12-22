@@ -39,7 +39,7 @@ The `dispatch` method should return a `RouteInterface` that contains the route d
 
 ## Using the `RoutingIntegration`
 
-A `RoutingIntegration` can be used to reduce the time of instantiating HTTP routes to an application:
+The `RoutingIntegration` can be used to define only the HTTP routes without manually specifying its dispatcher:
 
 ``` php
 // app/web/index.php
