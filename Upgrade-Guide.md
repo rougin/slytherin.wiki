@@ -7,7 +7,7 @@ Below are the significant changes when upgrading from specified versions due to 
 
 ### Transition to the official PSR-11 implementation
 
-The `Container` has been reworked to support the official PSR-11 implementation (`psr/container`). The `ContainerInterface` was moved from `IoC` to `Container` directory. The `add` method was also changed to `set` to complement the `get` method from the official `ContainerInterface`:
+The `Container` component has been reworked to support the official PSR-11 implementation (`psr/container`). The `ContainerInterface` was moved from `IoC` to `Container` directory. The `add` method was also changed to `set` to complement the `get` method from the official `ContainerInterface`:
 
 ``` diff
 -namespace Rougin\Slytherin\IoC;
@@ -33,7 +33,7 @@ The `Container` has been reworked to support the official PSR-11 implementation 
 
 ### Change of `DebuggerInterface` to `ErrorHandlerInterface`
 
-The `DebuggerInterface` is renamed to `ErrorHandlerInterface`. Although there is no backward compatibility break in this change, the specified interface removes required methods and may not be used in Slytherin:
+The `DebuggerInterface` is renamed to `ErrorHandlerInterface` for the `Debug` component. Although there is no backward compatibility break in this change, the specified interface removes required methods and may not be used in Slytherin:
 
 ``` diff
 namespace Rougin\Slytherin\Debug;
@@ -67,7 +67,7 @@ namespace Rougin\Slytherin\Debug;
 
 ### Transition to the official PSR-15 implementation
 
-The `Middleware` has been reworked due to the transition to the official PSR-15 implementation (`psr/http-server-middleware`). The `MiddlewareInterface` has also been changed and it should be compatible with the various implementations of PSR-15:
+The `Middleware` component has been reworked due to the transition to the official PSR-15 implementation (`psr/http-server-middleware`). The `MiddlewareInterface` has also been changed and it should be compatible with the various implementations of PSR-15:
 
 ``` diff
  namespace Rougin\Slytherin\Middleware;
@@ -97,7 +97,7 @@ The `Middleware` has been reworked due to the transition to the official PSR-15 
 
 ### Additional method for `DispatcherInterface` in `Routing`
 
-The `DispatcherInterface` for `Routing` has a new method named `setRouter`. If using the specified interface, kindly implement the recent method:
+The `DispatcherInterface` from the `Routing` component has a new method named `setRouter`. If using the specified interface, kindly implement the recent method:
 
 ``` diff
  namespace Rougin\Slytherin\Routing;
@@ -169,7 +169,7 @@ No known backward compatibility issues found.
 
 ### Transition to PSR-07 (HTTP messages)
 
-The `v0.4.0` version requires a PSR-07 compliant package. See the `v0.4.0` in `ERRATUM` for updating the `composer.json`.
+The `v0.4.0` version requires a PSR-07 compliant package for the `Http` component. See the `v0.4.0` in `ERRATUM` for updating the `composer.json`.
 
 With the transition to PSR-07, kindly update the following classes from `index.php`:
 
@@ -203,7 +203,7 @@ With the transition to PSR-07, kindly update the following classes from `index.p
 
 ### Transition to PSR-11 (Containers)
 
-This version also introduced support for a PSR-11 compliant package. With this, the `DependencyInjectorInterface` has been removed and was replaced by `ContainerInterface` which extends to the `container-interop` package but added a new method:
+This version also introduced support for a PSR-11 compliant package for the `Container` component. With this, the `DependencyInjectorInterface` has been removed and was replaced by `ContainerInterface` which extends to the `container-interop` package but added a new method:
 
 ``` diff
  namespace Rougin\Slytherin\IoC;
@@ -231,7 +231,7 @@ This version also introduced support for a PSR-11 compliant package. With this, 
 
 ### Change from `ErrorHandler` to `Debug`
 
-The `ErrorHandlerInterface` has been moved from `ErrorHandler` to `Debug` and renamed as `DebuggerInterface`. No backward compatibility break should occur as the latter interface extends to the former:
+The `ErrorHandlerInterface` has been moved from the `ErrorHandler` directory to the `Debug` directory and renamed as `DebuggerInterface`. No backward compatibility break should occur as the latter interface extends to the former:
 
 ``` diff
 -namespace Rougin\Slytherin\ErrorHandler;
