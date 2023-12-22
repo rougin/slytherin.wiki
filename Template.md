@@ -31,6 +31,30 @@ $ php app/web/index.php
 "Hello world!"
 ```
 
+## Using the `RendererIntegration`
+
+When using the `Application` class, the `RendererIntegration` can be used to create the `RendererInterface` without defining it manually:
+
+``` php
+use Rougin\Slytherin\Application;
+use Rougin\Slytherin\Configuration;
+use Rougin\Slytherin\Template\RendererIntegration;
+
+$config = new Configuration;
+
+// Set the location of the template views ----
+$config->set('app.views', __DIR__ . '/views');
+// -------------------------------------------
+
+// Add the integration the run the app ---
+$items = array(new RendererIntegration);
+
+$app = new Application;
+
+echo $app->integrate($items)->run();
+// ---------------------------------------
+```
+
 ## Third party implementations
 
 The built-in implementation of the `Template` component only provides basic functionalities like passing data to the template view. For other functionalities related to templating, Slytherin supports the following third-party packages below that can be integrated seamlessly to Slytherin core once their respective packages were installed:
