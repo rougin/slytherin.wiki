@@ -51,6 +51,38 @@ $container->set(ResponseInterface::class, $response);
 new Application($container)->run();
 ```
 
+## Using the `HttpIntegration`
+
+If using the `Application` class, the `HttpIntegration` can be used for creating the required HTTP request and response instances without interacting to its respective classes:
+
+``` php
+use Rougin\Slytherin\Application;
+use Rougin\Slytherin\Configuration;
+use Rougin\Slytherin\Http\HttpIntegration;
+
+$config = new Configuration;
+
+// Set the HTTP variables to the config ---
+$config->set('app.http.cookies', $_COOKIE);
+
+$config->set('app.http.files', $_FILES);
+
+$config->set('app.http.get', $_GET);
+
+$config->set('app.http.post', $_POST);
+
+$config->set('app.http.server', $_SERVER);
+// ----------------------------------------
+
+// Add the integration the run the app ---
+$items = array(new HttpIntegration);
+
+$app = new Application;
+
+echo $app->integrate($items)->run();
+// ---------------------------------------
+```
+
 ## Third-party implementations
 
 Although the `Http` component has its own implementation of the [PSR-07](https://www.php-fig.org/psr/psr-7/) standard, Slytherin supports the following third-party packages below that can be integrated seamlessly to Slytherin core once their respective packages were installed:
