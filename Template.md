@@ -55,6 +55,9 @@ echo $app->integrate($items)->run();
 // ---------------------------------------
 ```
 
+> [!NOTE]
+> The respective instance that will be created for the said integration is only limited for the third-party packages that are currently supported by Slytherin. The built-in implementation will be used if no third-party packages are installed for the said component.
+
 ## Third party implementations
 
 The built-in implementation of the `Template` component only provides basic functionalities like passing data to the template view. For other functionalities related to templating, Slytherin supports the following third-party packages below that can be integrated seamlessly to Slytherin core once their respective packages were installed:
