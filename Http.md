@@ -83,6 +83,9 @@ echo $app->integrate($items)->run();
 // ---------------------------------------
 ```
 
+> [!NOTE]
+> The respective instance that will be created for the said integration is only limited for the third-party packages that are currently supported by Slytherin. The built-in implementation will be used if no third-party packages are installed for the said component.
+
 ## Third-party implementations
 
 Although the `Http` component has its own implementation of the [PSR-07](https://www.php-fig.org/psr/psr-7/) standard through `HttpIntegration`, Slytherin supports the following third-party packages below that can be integrated seamlessly to Slytherin core once their respective packages were installed:
