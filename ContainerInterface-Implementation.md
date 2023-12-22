@@ -77,7 +77,7 @@ The `ContainerInterface` is regarded as the foundation of the Slytherin package 
 
 ## Third-party implementations
 
-Slytherin also provides third-party implementations to the `ContainerInterface` for those who needs to use it right way and implement an improve version for the interface later. The said implementations can be found in the [[Container|Container]] page.
+Slytherin also provides third-party implementations to the `ContainerInterface` for those who needs to use it right way and implement an improve version for the interface later. The said implementations can be found in the [[Container|Container#third-party-implementations]] page.
 
 ## Implementations under `ContainerInterface`
 
