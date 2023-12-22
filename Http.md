@@ -60,4 +60,4 @@ Although the `Http` component has its own implementation of the [PSR-07](https:/
 > [!NOTE]
 > If one of the supported third-party packages was installed, their current implementations will be included by default to the container to be used by the `Application` instance.
 
-If not using the supported packages above, a list of packages that implements the dependency injection design pattern are also listed at the [awesome-php](https://github.com/ziadoz/awesome-php#http) repository. Once selected a specified package, it must be implemented in `ContainerInterface`.
+If not using the supported packages above, a list of packages that implements the dependency injection design pattern are also listed at the [awesome-php](https://github.com/ziadoz/awesome-php#http) repository. Once selected a specified package, it must be defined in `ContainerInterface` to use it by the Slytherin core.
