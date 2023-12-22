@@ -3,7 +3,7 @@ Error handlers are used for showing a beautiful page on captured errors during t
 > [!CAUTION]
 > Errors are a good way to display what is wrong in an application. However, it can be very dangerous to show a very detailed error message into production as it might get used as an entry point by hackers on how to gain access to the application. With this, showing errors must be disabled in a production environment.
 
-## Example Implementation
+## Example Code
 
 [Whoops](http://filp.github.io/whoops) is one of the third-party error handlers that is supported by Slytherin. To integrate it to the Slytherin core, kindly use the `WhoopsErrorHandler` provided by Slytherin then set the newly created instance into a [[Container|Container]]:
 
