@@ -107,7 +107,7 @@ The `MiddlewareIntegration` is a built-in integration for the `Middleware` compo
 
 If using the `MiddlewareIntegration`, Slytherin can integrate the following third-party packages below if their respective packages are installed:
 
-* `StratigilityDispatcher` - uses the [Zend Stratigility package](https://github.com/zendframework/zend-stratigility) by the Zend Framework (zendframework/zend-stratigility)
+* `StratigilityDispatcher` - uses the [Zend Stratigility package](https://github.com/zendframework/zend-stratigility) by the Zend Framework (`zendframework/zend-stratigility`)
 
 If not using the supported packages above, a list of packages that handles HTTP routing are also listed at the [awesome-php](https://github.com/ziadoz/awesome-php#middlewares) repository. Once selected a specified package, it must be implemented in `DispatcherInterface`:
 
