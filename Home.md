@@ -14,7 +14,7 @@ As Slytherin is evolving as a micro-framework, there might be some breaking chan
 
 ## Credits
 
-Slytherin is inspired by the following packages below and their respective implementations. Their contributions improved my understanding of writing frameworks and application logic from scratch:
+Slytherin is inspired by the following packages below and their respective implementations. Their contributions improved [my understanding](https://roug.in/) of writing frameworks and application logic from scratch:
 
 * [Awesome PHP!](https://github.com/ziadoz/awesome-php) by [Jamie York](https://github.com/ziadoz)
 * [Codeigniter](https://codeigniter.com) by [EllisLab](https://ellislab.com)/[British Columbia Institute of Technology](http://www.bcit.ca)
