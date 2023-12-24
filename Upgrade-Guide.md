@@ -95,12 +95,22 @@ The `Middleware` component has been reworked due to the transition to the offici
 > [!NOTE]
 > Although the `MiddlewareInterface` does not extend to the official `MiddlewareInterface`, Slytherin automatically converts the currently installed PSR-15 middleware (`http-interop/http-middleware` or `psr/http-server-middleware`) to its Slytherin counterpart. With this, existing middlewares based from the mentioned implementations should not be affected.
 
+### `Dispatching` directory renamed to `Routing`
+
+The `Dispatching` directory is now moved to its new name as `Routing`. There should be no backward compatibility breaks in this change as the former directory is extended to the latter:
+
+``` diff
+-namespace Rougin\Slytherin\Dispatching;
++namespace Rougin\Slytherin\Routing;
+```
+
 ### Additional method for `DispatcherInterface` in `Routing`
 
 The `DispatcherInterface` from the `Routing` component has a new method named `setRouter`. If using the specified interface, kindly implement the recent method:
 
 ``` diff
- namespace Rougin\Slytherin\Routing;
+-namespace Rougin\Slytherin\Dispatching;
++namespace Rougin\Slytherin\Routing;
 
  /**
   * Dispatcher Interface
@@ -132,6 +142,58 @@ The `DispatcherInterface` from the `Routing` component has a new method named `s
 +     * @throws \UnexpectedValueException
 +     */
 +    public function setRouter(RouterInterface $router);
+ }
+```
+
+### Changed and added methods in `RouterInterface`
+
+The methods for `RouterInterface` has been changed and added additional methods for its usage in the `Application` instance:
+
+``` diff
+-namespace Rougin\Slytherin\Dispatching;
++namespace Rougin\Slytherin\Routing;
+
+ interface RouterInterface
+ {
+     /**
+      * Adds a new raw route.
+      *
+-     * @param  string|string[] $httpMethod
+-     * @param  string          $route
+-     * @param  mixed           $handler
++     * @param  string                                                      $method
++     * @param  string                                                      $uri
++     * @param  callable|string[]|string                                    $handler
++     * @param  \Rougin\Slytherin\Middleware\MiddlewareInterface[]|string[] $middlewares
++     * @return self
+      */
+-    public function addRoute($httpMethod, $route, $handler);
++    public function add($method, $uri, $handler, $middlewares = array());
+
++    /**
++     * Merges a listing of parsed routes to current one.
++     *
++     * @param  \Rougin\Slytherin\Routing\RouteInterface[] $routes
++     * @return self
++     */
++    public function merge(array $routes);
++
++    /**
++     * Returns a listing of parsed routes.
++     *
++     * @param  \Rougin\Slytherin\Routing\RouteInterface[] $routes
++     * @return mixed|null
++     */
++    public function parsed(array $routes = array());
+
+     /**
+      * Returns a listing of available routes.
+      *
+-     * @return mixed
++     * @return \Rougin\Slytherin\Routing\RouteInterface[]
+      */
+-    public function getRoutes();
++    public function routes();
  }
 ```
 
