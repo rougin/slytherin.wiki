@@ -514,7 +514,6 @@ If using the `Model` class for handling database results, replace it with the im
 -class User extends Model
 +class User
  {
--    public function get($page = 1, $limit = 10)
 +    protected $pdo;
 +
 +    public function __construct()
@@ -533,8 +532,8 @@ If using the `Model` class for handling database results, replace it with the im
 +        $this->pdo = $pdo;
 +    }
 +
-+    public function get($page = 1, $limit = 10)
-+    {
+     public function get($page = 1, $limit = 10)
+     {
          $query = 'SELECT * FROM users';
 
          $offset = ($page - 1) * $limit;
