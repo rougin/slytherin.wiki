@@ -547,5 +547,5 @@ If using the `Model` class for handling database results, replace it with the im
          $st->execute();
 ```
 
-> [!NOTE]
+> [!TIP]
 > Use a third-party `PDO` implementation for improving code maintainability and readability.
