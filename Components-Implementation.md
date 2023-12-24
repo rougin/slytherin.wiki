@@ -26,8 +26,7 @@ Prior to the concept of PSR-11, the `Components` class is used for handling Slyt
 +$components->setHttpResponse($response);
  // -------------------------------------------------------------
 
- // Create a new router to add an HTTP route... ---
-@@ -31,18 +32,13 @@ $router->get('/', function ()
+ // ...
 
  // ...then define it to a dispatcher ---
  $dispatcher = new Dispatcher($router);
