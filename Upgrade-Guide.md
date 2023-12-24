@@ -518,7 +518,6 @@ If using the `Model` class for handling database results, replace it with the im
 +
 +    public function __construct()
      {
--        $pdo = $this->databaseHandle;
 +        $items = require __DIR__ . '/../../app/config/databases.php';
 +
 +        $data = $items['default'];
@@ -534,6 +533,8 @@ If using the `Model` class for handling database results, replace it with the im
 +
      public function get($page = 1, $limit = 10)
      {
+-        $pdo = $this->databaseHandle;
+-
          $query = 'SELECT * FROM users';
 
          $offset = ($page - 1) * $limit;
