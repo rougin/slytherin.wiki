@@ -127,7 +127,8 @@ The `DispatcherInterface` from the `Routing` component has a new method named `s
       *
       * @param  string $method
       * @param  string $uri
-      * @return \Rougin\Slytherin\Routing\RouteInterface
+-     * @return array|string
++     * @return \Rougin\Slytherin\Routing\RouteInterface
       *
       * @throws \BadMethodCallException
       */
