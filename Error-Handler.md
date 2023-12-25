@@ -65,3 +65,7 @@ interface ErrorHandlerInterface
     public function display();
 }
 ```
+
+## Other components
+
+[[← Container|Container]] | [[Middleware →|Middleware]]
