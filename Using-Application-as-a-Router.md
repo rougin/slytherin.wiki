@@ -1,4 +1,4 @@
-This kind of implementation is a use-case for creating quick Slytherin application without specifying anything. Since it is based on the `Application` class, the previously discussed implementations like the [[ContainerInterface|ContainerInterface-Implementation]] and [[IntegrationInterface|IntegrationInterface-Implementation]] can still be applied.
+This kind of implementation is a use-case for creating quick Slytherin application without specifying anything. Since it is based on the `Application` class, the previously discussed implementations like the [[ContainerInterface|ContainerInterface-Implementation]] and [[IntegrationInterface|IntegrationInterface-Implementation]] can still be applied in this implementation.
 
 ## Example Code
 
