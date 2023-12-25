@@ -168,3 +168,7 @@ class Collection implements ContainerInterface
     public function setTemplate(RendererInterface $template);
 }
 ```
+
+## Other components
+
+[[Container →|Container]]
