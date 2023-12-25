@@ -43,4 +43,4 @@ After running the server, open a web browser and access to [http://localhost:800
 
 ## Various Implementations
 
-The above-mentioned example is one of the ways Slytherin can be implemented in a system application as one of its goals is not to be confined in a current structure be improve its code maintainability and reusability. The mentioned implementation concepts will be explained in detail in the [[Implementations|ContainerInterface-Implementation]] page.
+The example code above is one of the ways Slytherin can be implemented as one of its goals is not to be confined in a current structure to improve its code maintainability and reusability. The mentioned implementation concepts will be explained in detail in the [[Implementations|ContainerInterface-Implementation]] page.
