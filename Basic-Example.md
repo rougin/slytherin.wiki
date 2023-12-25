@@ -15,7 +15,11 @@ Below is an example code for creating a simple Slytherin-based application. Note
 
 use Rougin\Slytherin\Application;
 
-require 'vendor/autoload.php';
+// Load the Composer autoloader ----
+$root = dirname(dirname(__DIR__));
+
+require "$root/vendor/autoload.php";
+// ---------------------------------
 
 // Create a new application instance ---
 $app = new Application;
@@ -28,9 +32,9 @@ $app->get('/', function ()
 });
 // ---------------------------
 
-// Then run the application after ---
+// Run the application ---
 echo $app->run();
-// ----------------------------------
+// -----------------------
 ```
 
 To run the above-written code, use the PHP's built-in web server:
