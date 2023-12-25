@@ -1,0 +1,1 @@
+This kind of implementation is perfect for creating quick HTTP routes within the `Application` instance. Since it is based on the `Application` class, the previously discussed implementations like the [[ContainerInterface|ContainerInterface-Implementation]] and [[IntegrationInterface|IntegrationInterface-Implementation]] can still be applied.
