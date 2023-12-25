@@ -99,4 +99,4 @@ If not using the supported packages above, a list of packages that implements th
 
 ## Other components
 
-[[← Routing|Routing]] | [[Template →|Template]]
+[[← Routing Component|Routing]] | [[Template Component →|Template]]
