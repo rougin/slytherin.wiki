@@ -68,4 +68,4 @@ interface ErrorHandlerInterface
 
 ## Other components
 
-[[← Container|Container]] | [[Middleware →|Middleware]]
+[[← Container Component|Container]] | [[Middleware Component →|Middleware]]
