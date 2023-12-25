@@ -157,3 +157,7 @@ interface RouterInterface
     public function routes();
 }
 ```
+
+## Other components
+
+[[← Middleware|Middleware]] | [[Http →|Http]]
