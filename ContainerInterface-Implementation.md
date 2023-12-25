@@ -1,7 +1,42 @@
-As Slytherin tries to be extensible as much as possible, there are many ways on how to setup the `Application` instance. One of them is the `ContainerInterface` implementation which is the most important of the Slytherin package:
+As Slytherin tries to be extensible as much as possible, there are many ways on how to setup the `Application` instance. One of them is the `ContainerInterface` implementation which is the most important of the Slytherin package.
+
+## Example Code
+
+Below is an example code for creating a simple Slytherin-based application:
 
 ``` php
-// ...
+// app/web/index.php
+
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
+use Rougin\Slytherin\Application;
+use Rougin\Slytherin\Container\Container;
+use Rougin\Slytherin\Http\Response;
+use Rougin\Slytherin\Http\ServerRequest;
+use Rougin\Slytherin\Routing\Dispatcher;
+use Rougin\Slytherin\Routing\DispatcherInterface;
+use Rougin\Slytherin\Routing\Router;
+
+require 'vendor/autoload.php';
+
+// Define HTTP objects that is compliant to PSR-07 standards ---
+$request = new ServerRequest((array) $_SERVER);
+
+$response = new Response(http_response_code());
+// -------------------------------------------------------------
+
+// Create a new router to add an HTTP route... ---
+$router = new Router;
+
+$router->get('/', function ()
+{
+    return 'Hello world!';
+});
+// -----------------------------------------------
+
+// ...then define it to a dispatcher ---
+$dispatcher = new Dispatcher($router);
+// -------------------------------------
 
 // Add the above objects through a container ------------
 $container = new Container;
@@ -13,10 +48,12 @@ $container->set(ResponseInterface::class, $response);
 $container->set(DispatcherInterface::class, $dispatcher);
 // ------------------------------------------------------
 
-// ...
+// Lastly, run the application ------
+(new Application($container))->run();
+// ----------------------------------
 ```
 
-The sample code highlighted above that can be found in the [[Basic Example|Basic-Example]] page is an example of a `ContainerInterface` implementation. In this implementation, the `$container` variable must be implemented in `Rougin\Slytherin\Container\ContainerInterface`:
+In this implementation, the `$container` variable must be implemented in `Rougin\Slytherin\Container\ContainerInterface`:
 
 ``` php
 namespace Rougin\Slytherin\Container;
@@ -81,4 +118,4 @@ Slytherin also provides third-party implementations to the `ContainerInterface` 
 
 ## Implementations under `ContainerInterface`
 
-With the usage of `ContainerInterface`, it is possible to create alternative implementations to improve the maintainability and reusability of application code. One of its alternative implementation is the `Components` implementations which has its own [[implementation page|Components-Implementation]].
+With the usage of `ContainerInterface`, it is possible to create alternative implementations to improve the maintainability and reusability of application code. One of its alternative implementations is the `Components` implementations which has its own [[implementation page|Components-Implementation]].
