@@ -171,4 +171,4 @@ class Collection implements ContainerInterface
 
 ## Other components
 
-[[Container →|Container]]
+[[Container Component →|Container]]
