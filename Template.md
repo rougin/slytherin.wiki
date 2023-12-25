@@ -84,4 +84,4 @@ interface RendererInterface
 
 ## Other components
 
-[[← Http|Http]]
+[[← Http Component|Http]]
