@@ -99,7 +99,3 @@ To add the `RoutingIntegration` to an application, use the `integrate` method fr
 ```
 
 Based on the sample code above, the `IntegrationInterface` implementation can coexist with the previously discussed implementations (e.g., `ContainerInterface`, `Components`). It only depends on the proposed folder structure or implementation of an application.
-
-## Integrating custom components
-
-As using `IntegrationInterface` is an alternative for setting Slytherin's components, its important part is defining third-party custom implementations using Slytherin's defined interfaces. A guide for the list of Slytherin's interfaces can be found in the [[Using Interfaces|Using-Interfaces]] page.
