@@ -81,3 +81,7 @@ interface RendererInterface
     public function render($template, array $data = array());
 }
 ```
+
+## Other components
+
+[[← Http|Http]]
