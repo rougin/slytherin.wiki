@@ -124,3 +124,7 @@ If a specified third-party package is supported by Slytherin, a component integr
 +$app->integrate($twig)->run();
  // --------------------------------------------------
 ```
+
+## Other defined components
+
+Each implementation strategies discussed above can also be seen in each of the component documentation in the [[Components|Collection]] section.
