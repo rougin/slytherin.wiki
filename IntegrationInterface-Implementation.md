@@ -99,3 +99,7 @@ To add the `RoutingIntegration` to an application, use the `integrate` method fr
 ```
 
 Based on the sample code above, the `IntegrationInterface` implementation can coexist with the previously discussed implementations (e.g., `ContainerInterface`, `Components`). It only depends on the proposed folder structure or implementation of an application.
+
+## Using the `Application` as a `Router`
+
+Using the `IntegrationInterface`, the `Application` class can also act as a `Router` (that is implemented in `Rougin\Slytherin\Routing\RouterInterface`) and uses the `HttpIntegration` and `RoutingIntegration` which can create a Slytherin application directly without specifying the said integrations manually. A separate guide for this special implementation can be found in the [[Application as a Router|Application-as-a-Router]] page.
