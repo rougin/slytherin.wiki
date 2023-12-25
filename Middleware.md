@@ -143,3 +143,7 @@ interface DispatcherInterface extends MiddlewareInterface
     public function setStack($stack);
 }
 ```
+
+## Other components
+
+[[← Error Handler|Error-Handler]] | [[Routing →|Routing]]
