@@ -82,4 +82,4 @@ interface ContainerInterface extends PsrContainerInterface
 
 ## Other components
 
-[[← Collection|Collection]] | [[Error Handler →|Error-Handler]]
+[[← Collection Component|Collection]] | [[Error Handler Component →|Error-Handler]]
