@@ -1,4 +1,4 @@
-As Slytherin tries to be extensible as much as possible, there are many ways on how to setup the `Application` instance. One of them is the `ContainerInterface` implementation which is the most important of the Slytherin package.
+As Slytherin tries to be extensible as much as possible, there are many ways on how to setup the `Application` instance. One of them is the `ContainerInterface` implementation which is the most important implementation for Slytherin.
 
 ## Example Code
 
