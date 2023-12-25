@@ -8,7 +8,7 @@
 * [["ContainerInterface" Implementation|ContainerInterface-Implementation]]
 * [["Components" Implementation|Components-Implementation]]
 * [["IntegrationInterface" Implementation|IntegrationInterface-Implementation]]
-* [[Application as a Router|Application-as-a-Router]]
+* [[Using Application as a Router|Using-Application-as-a-Router]]
 
 ## Integrations
 
