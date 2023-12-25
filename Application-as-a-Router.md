@@ -1,4 +1,37 @@
-This kind of implementation is perfect for creating quick HTTP routes within the `Application` instance. Since it is based on the `Application` class, the previously discussed implementations like the [[ContainerInterface|ContainerInterface-Implementation]] and [[IntegrationInterface|IntegrationInterface-Implementation]] can still be applied.
+This kind of implementation is a use-case for creating quick Slytherin application without specifying anything. Since it is based on the `Application` class, the previously discussed implementations like the [[ContainerInterface|ContainerInterface-Implementation]] and [[IntegrationInterface|IntegrationInterface-Implementation]] can still be applied.
+
+## Example Code
+
+The example code below can also be found from the [[Basic-Example|Basic-Example]] page:
+
+``` php
+// app/web/index.php
+
+use Rougin\Slytherin\Application;
+
+// Load the Composer autoloader ----
+$root = dirname(dirname(__DIR__));
+
+require "$root/vendor/autoload.php";
+// ---------------------------------
+
+// Create a new application instance ---
+$app = new Application;
+// -------------------------------------
+
+// Create a new HTTP route ---
+$app->get('/', function ()
+{
+    return 'Hello world!';
+});
+// ---------------------------
+
+// Run the application ---
+echo $app->run();
+// -----------------------
+```
+
+Then check the [Running the application](https://github.com/rougin/slytherin/wiki/Basic-Example#running-the-application) section on how to run the example code.
 
 ## Integrating custom components
 
