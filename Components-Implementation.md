@@ -14,7 +14,7 @@ Prior to the concept of PSR-11, the `Components` class is used for handling Slyt
 -use Rougin\Slytherin\Routing\DispatcherInterface;
  use Rougin\Slytherin\Routing\Router;
 
- require 'vendor/autoload.php';
+ // ...
 
 +$components = new Components;
 +
