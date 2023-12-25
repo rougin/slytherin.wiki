@@ -2,7 +2,7 @@ As Slytherin tries to be extensible as much as possible, there are many ways on 
 
 ## Example Code
 
-Below is an example code for creating a simple Slytherin-based application:
+Below is an example code for creating a Slytherin-based application:
 
 ``` php
 // app/web/index.php
@@ -57,7 +57,11 @@ $container->set(DispatcherInterface::class, $dispatcher);
 // ----------------------------------
 ```
 
-In this implementation, the `$container` variable must be implemented in `Rougin\Slytherin\Container\ContainerInterface`:
+Then kindly check the [Running the application](https://github.com/rougin/slytherin/wiki/Basic-Example#running-the-application) section on how to run the example code above.
+
+## Using the `ContainerInterface`
+
+Based on the example code above, the `$container` must be implemented in `Rougin\Slytherin\Container\ContainerInterface`:
 
 ``` php
 namespace Rougin\Slytherin\Container;
