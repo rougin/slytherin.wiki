@@ -146,4 +146,4 @@ interface DispatcherInterface extends MiddlewareInterface
 
 ## Other components
 
-[[← Error Handler|Error-Handler]] | [[Routing →|Routing]]
+[[← Error Handler Component|Error-Handler]] | [[Routing Component →|Routing]]
