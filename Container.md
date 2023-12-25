@@ -79,3 +79,7 @@ interface ContainerInterface extends PsrContainerInterface
     public function set($id, $concrete);
 }
 ```
+
+## Other components
+
+[[← Collection|Collection]] | [[Container →|Container]]
