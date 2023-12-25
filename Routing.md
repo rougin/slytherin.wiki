@@ -160,4 +160,4 @@ interface RouterInterface
 
 ## Other components
 
-[[← Middleware|Middleware]] | [[Http →|Http]]
+[[← Middleware Component|Middleware]] | [[Http Component →|Http]]
