@@ -17,7 +17,11 @@ use Rougin\Slytherin\Routing\Dispatcher;
 use Rougin\Slytherin\Routing\DispatcherInterface;
 use Rougin\Slytherin\Routing\Router;
 
-require 'vendor/autoload.php';
+// Load the Composer autoloader ----
+$root = dirname(dirname(__DIR__));
+
+require "$root/vendor/autoload.php";
+// ---------------------------------
 
 // Define HTTP objects that is compliant to PSR-07 standards ---
 $request = new ServerRequest((array) $_SERVER);
