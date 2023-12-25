@@ -2,7 +2,7 @@ This kind of implementation is a use-case for creating quick Slytherin applicati
 
 ## Example Code
 
-The example code below can also be found from the [[Basic-Example|Basic-Example]] page:
+The example code below can also be found from the [[Basic Example|Basic-Example]] page:
 
 ``` php
 // app/web/index.php
