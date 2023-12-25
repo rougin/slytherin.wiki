@@ -51,6 +51,9 @@ class RoutingIntegration implements IntegrationInterface
 }
 ```
 
+> [!NOTE]
+> All components in Slytherin have their own integration implementation (except for the `Container` component).
+
 ## Example Code
 
 To add the `RoutingIntegration` to an application, use the `integrate` method from the `Application` class prior to the `run` method:
