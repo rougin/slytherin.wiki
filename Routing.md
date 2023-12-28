@@ -37,6 +37,40 @@ $route = $dispatch->dispatch($method, $uri);
 
 The `dispatch` method should return a `RouteInterface` that contains the route details. If there is no route found against the specified `$method` and `$uri`, a `BadMethodCallException` should be thrown.
 
+## Adding middlewares in a route
+
+There may be scenarios that a specified middleware can only be applied to a specified HTTP route. In such cases, the middleware must be added next to specifying its handler:
+
+``` diff
++use Psr\Http\Message\ResponseInterface;
+ use Rougin\Slytherin\Application;
++use Rougin\Slytherin\Sample\Handlers\Interop;
+
+ // ...
+
+ // Create a new HTTP route ---
+-$app->get('/', function ()
++$fn = function (ResponseInterface $response)
+ {
+-    return 'Hello world!';
+-});
++    return $response;
++};
++
++$app->get('/', $fn, new Interop);
+ // ---------------------------
+
+ // ...
+```
+
+When using middlewares, the output of a route handler should return in `Psr\Http\Message\ResponseInterface` to apply the middleware's logic.
+
+> [!TIP]
+> When using callbacks as route handlers, callbacks that return other than the `ResponseInterface` will be automatically converted to the same interface.
+
+> [!NOTE]
+> The code example above was based on the [[Using Application as a Router|Using-Application-as-a-Router]] page.
+
 ## Using the `RoutingIntegration`
 
 The `RoutingIntegration` can be used to define only the HTTP routes without manually specifying its dispatcher:
