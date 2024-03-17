@@ -38,7 +38,7 @@ To use the recently defined middleware, a middleware dispatcher must be used tha
 
 use Rougin\Sample\Hello;
 use Rougin\Slytherin\Middleware\Dispatcher;
-use Rougin\Slytherin\System\Endofline;
+use Rougin\Slytherin\System\Lastone;
 
 // A ServerRequestInterface must be used as its parameter ---
 /** @var \Psr\Http\Message\ServerRequestInterface $request */
@@ -50,7 +50,7 @@ $dispatch = new Dispatcher;
 $dispatch->push(new Hello);
 
 // A final handler must return an empty ResponseInterface ---
-$final = new Endofline;
+$final = new Lastone;
 // ----------------------------------------------------------
 
 // Dispatches the defined "stack" using the provided request ---
@@ -72,7 +72,7 @@ The `MiddlewareIntegration` is a built-in integration for the `Middleware` compo
 ``` diff
  use Rougin\Sample\Hello;
 -use Rougin\Slytherin\Middleware\Dispatcher;
--use Rougin\Slytherin\System\Endofline;
+-use Rougin\Slytherin\System\Lastone;
 +use Rougin\Slytherin\Application;
 +use Rougin\Slytherin\Configuration;
 +use Rougin\Slytherin\Middleware\MiddlewareIntegration;
@@ -90,7 +90,7 @@ The `MiddlewareIntegration` is a built-in integration for the `Middleware` compo
  // -------------------------------------------------
 
 -// A final handler must return an empty ResponseInterface ---
--$final = new Endofline;
+-$final = new Lastone;
 -// ----------------------------------------------------------
 -
  // Dispatches the defined "stack" using the provided request ---
