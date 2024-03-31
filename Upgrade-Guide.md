@@ -206,7 +206,7 @@ No known backward compatibility issues found.
 
 ### Upgrade version of `filp/whoops`
 
-Although no backward compatibility issues found in Slytherin's code, one of the Slytherin's supported packages, `filp/whoops`, has an issue regarding PHP errors. With this, kindly change its version to `~2.0` in the `composer.json` then perform `composer update` after:
+Although no backward compatibility issues found in Slytherin's code, one of the Slytherin's supported third-party packages, `filp/whoops`, has an issue regarding PHP errors. With this, kindly change its version to `~2.0` in the `composer.json` then perform `composer update` after:
 
 ``` diff
  {
@@ -266,7 +266,7 @@ With the transition to PSR-07, kindly update the following classes from `index.p
 
 ### Transition to PSR-11 (Containers)
 
-This version also introduced support for a PSR-11 compliant package for the `Container` component. With this, the `DependencyInjectorInterface` has been removed and was replaced by `ContainerInterface` which extends to the `container-interop` package but added a new method:
+This version also introduced support for a PSR-11 compliant package for the `Container` component. With this, the `DependencyInjectorInterface` has been deprecated and was replaced by `ContainerInterface` which extends to the `container-interop` package but added a new method:
 
 ``` diff
  namespace Rougin\Slytherin\IoC;
