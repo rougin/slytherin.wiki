@@ -35,7 +35,7 @@ http://localhost:8000/hi/royce
 
 ## Manually resolving Dependencies
 
-Resolving resolutions only works automagically on PHP classes with simple dependencies like the sample code below:
+Resolving resolutions only works [automagically](https://en.wiktionary.org/wiki/automagic) on PHP classes with simple dependencies like the sample code below:
 
 ``` php
 class Greet
