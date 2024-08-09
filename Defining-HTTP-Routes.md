@@ -59,4 +59,27 @@ From the web browser, open the link below and it should return the text `Hello!`
 http://localhost:8000/hello
 ```
 
+### Using route parameters
+
+Slytherin also supports dynamic route parameters by adding a parameter with curly braces (`{}`) in the URL. To access the said parameter, it must also be available in the route action:
+
+``` php
+// app/index.php
+
+// ...
+
+$app->get('/hi/{name}', function ($name)
+{
+    return 'Hello ' . $name . '!';
+});
+
+// ...
+```
+
+Then open the link below from a web browser and it should return the text `Hello royce!`:
+
+```
+http://localhost:8000/hi/royce
+```
+
 ## Available HTTP Methods
