@@ -28,4 +28,32 @@ User requests “/” in the URL ──► Request received by Slytherin ──�
 
 ## Creating an HTTP route
 
+To create a simple HTTP route, kindly specify the URL that needs to be provided from the request first then the action that will be run if the request URL matched:
+
+``` php
+$app->{METHOD}($url, $action);
+```
+
+> [!NOTE]
+> The `{METHOD}` can be replaced with the available HTTP methods below currently being supported by Slytherin. The said HTTP methods can be found below in the next section.
+
+``` php
+// app/index.php
+
+// ...
+
+$app->get('/hello', function ()
+{
+    return 'Hello!';
+});
+
+// ...
+```
+
+From the web browser, open the link below and it should return the text `Hello!`:
+
+```
+http://localhost:8000/hello
+```
+
 ## Available HTTP Methods
