@@ -1,3 +1,5 @@
+[[← Defining HTTP Routes|Defining-HTTP-Routes]]
+
 ## Resolving Route Actions
 
 Slytherin supports resolution of parameters in an [[HTTP route|Defining-HTTP-Routes]] action without the need of instantiation one of its specified parameters (e.g., `new Hello`). To automagically create class instances, kindly specify the name of the class to its respective argument:
@@ -130,3 +132,5 @@ To check if greeting a name with `hello` works, open the link below from a web b
 ```
 http://localhost:8000/hi/rougin
 ```
+
+[[← Defining HTTP Routes|Defining-HTTP-Routes]]
