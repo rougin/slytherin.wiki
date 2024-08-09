@@ -22,3 +22,6 @@ From the context in web development, an HTTP route defines which action to run f
 ```
 User requests “/” in the URL ──► Request received by Slytherin ──► Slytherin checks if the “/” request URL is a valid route ──► Returns the response “Hello world!” to the user
 ```
+
+> [!NOTE]
+> In the application life cycle of Slytherin, the incoming request shall always return its corresponding response.
