@@ -8,6 +8,7 @@
 ## Getting Started
 * [[First "Hello World"|First-"Hello-World"]]
 * [[Defining HTTP Routes|Defining-HTTP-Routes]]
+* [[Automagic Resolutions|Automagic-Resolutions]]
 
 ## Implementations
 * [["ContainerInterface" Implementation|ContainerInterface-Implementation]]
