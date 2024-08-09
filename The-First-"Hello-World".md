@@ -25,7 +25,7 @@ $ composer require rougin/slytherin
 > php -r "unlink('composer-setup.php');"
 > ```
 
-## Writing the Slytherin application
+## Getting the "Hello world!"
 
 After installing the `Slytherin` package in the current directory, create a directory named `app` then a PHP file named `index.php`:
 
