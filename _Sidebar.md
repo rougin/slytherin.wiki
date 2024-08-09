@@ -10,8 +10,8 @@
 * [[Defining HTTP Routes|Defining-HTTP-Routes]]
 * [[Automagic Resolutions|Automagic-Resolutions]]
 * Using PSR interfaces
-* Creating Middlewares
 * Showing PHP templates
+* Creating Middlewares
 
 ## Implementations
 * [["ContainerInterface" Implementation|ContainerInterface-Implementation]]
