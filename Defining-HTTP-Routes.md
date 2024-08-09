@@ -101,9 +101,29 @@ To specify a different HTTP method (e.g., `POST`), it is simple as defining its 
 
 // ...
 
-$app->post('/greet', function ()
+$app->delete('/users/{id}', function ($id)
 {
-    return 'Greetings!';
+    return 'Deletes the specified user.';
+});
+
+$app->get('/users', function ()
+{
+    return 'Shows list of users.';
+});
+
+$app->get('/users/{id}', function ($id)
+{
+    return 'Shows the specified user.';
+});
+
+$app->post('/users', function ($id)
+{
+    return 'Creates a new user.';
+});
+
+$app->put('/users/{id}', function ($id)
+{
+    return 'Updates the specified user.';
 });
 
 // ...
