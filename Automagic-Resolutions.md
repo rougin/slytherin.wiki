@@ -26,3 +26,9 @@ $app->get('/hi/{name}', function ($name, Hello $hello)
 
 // ...
 ```
+
+Then try to open the link below from a web browser and it should return the text `Hello royce!`:
+
+```
+http://localhost:8000/hi/royce
+```
