@@ -86,7 +86,7 @@ http://localhost:8000/hi/royce
 
 In one of the provided examples above, the application defines an HTTP route of GET with an URL of `"/hello"`. The keyword `GET` is one of the available HTTP methods that can be used for retrieving from and sending data to a server:
 
-| HTTP Method | Description                                                       |
+| HTTP Method | Intended Action or Description                                    |
 |-------------|-------------------------------------------------------------------|
 | GET         | Used for retrieving   data from the server.                       |
 | POST        | Used for sending data   to the server and creates a new resource. |
