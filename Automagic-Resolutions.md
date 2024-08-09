@@ -67,3 +67,66 @@ class Hello
     }
 }
 ```
+
+However, if one of the PHP classes contains arguments that need to be specified (e.g., arguments without class type-hints, etc.), the specified PHP class must be defined in a `Container` then pass it to the `Application` class:
+
+``` php
+// app/index.php
+
+use Rougin\Slytherin\Application;
+use Rougin\Slytherin\Container\Container;
+
+// ...
+
+/**
+ * This will be instantiated by Slytherin but
+ * the $text variable will return empty.
+ */
+class Greet
+{
+    protected $text;
+
+    public function __construct($text)
+    {
+        $this->text = $text;
+    }
+
+    public function hi($name)
+    {
+        return $this->text . ' ' . $name . '!';
+    }
+}
+
+class Hello
+{
+    protected $greet;
+
+    public function __construct(Greet $greet)
+    {
+        $this->greet = $greet;        
+    }
+
+    public function hi($name)
+    {
+        return $this->greet->hi($name);
+    }
+}
+
+// Initialize the container ----------------------
+$container = new Container;
+
+$container->set(Greet::class, new Greet('hello'));
+// -----------------------------------------------
+
+// Initialize the Slytherin application ---
+$app = new Application($container);
+// ----------------------------------------
+
+// ...
+```
+
+To check if greeting a name with `hello` works, open the link below from a web browser and it should return the text `hello rougin!`:
+
+```
+http://localhost:8000/hi/rougin
+```
