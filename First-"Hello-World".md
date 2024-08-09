@@ -1,3 +1,5 @@
+## Installation
+
 To implement a simple `Hello World` application with `Slytherin`, kindly create a new directory first for the tutorial project (e.g., `Hogwarts`):
 
 ``` bash
@@ -20,6 +22,8 @@ $ composer require rougin/slytherin
 > php composer-setup.php
 > php -r "unlink('composer-setup.php');"
 > ```
+
+## Writing the Slytherin application
 
 After installing the `Slytherin` package in the current directory, create a directory named `app` then a PHP file named `index.php`:
 
@@ -53,6 +57,8 @@ $app->get('/', function ()
 echo $app->run();
 // ---------------------------------
 ```
+
+## Running the web server
 
 Once the code is pasted in the `index.php` file, execute the code below to the Terminal to start the PHP built-in web server:
 
