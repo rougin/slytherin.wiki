@@ -110,3 +110,37 @@ $app->post('/greet', function ()
 ```
 
 As other HTTP methods besides `GET` cannot be accessed directly from a web browser, a tool such as [Postman](https://www.postman.com/) can be used in these situations.
+
+## Using Classes as HTTP routes
+
+Previous code examples only provide route actions as anonymous functions. But Slytherin can also use simple PHP classes as its route action to improve code readability:
+
+``` php
+// app/index.php
+
+// ...
+
+class Hallo
+{
+    public function greet()
+    {
+        return 'Hallo!';
+    }
+}
+
+$app->get('/hallo', 'Hallo@greet');
+
+// ...
+```
+
+Defining HTTP routes with PHP classes can also be defined as an array:
+
+``` php
+// app/index.php
+
+// ...
+
+$app->get('/hallo', [Hallo::class, 'greet']);
+
+// ...
+```
