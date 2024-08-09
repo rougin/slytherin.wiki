@@ -32,3 +32,38 @@ Then try to open the link below from a web browser and it should return the text
 ```
 http://localhost:8000/hi/royce
 ```
+
+## Manually resolving Dependencies
+
+Resolving resolutions only works automagically on PHP classes with simple dependencies like the sample code below:
+
+``` php
+class Greet
+{
+    public function hi($name)
+    {
+        return 'Hi ' . $name . '!';
+    }
+}
+
+/**
+ * This is a simple class as it can be
+ * defined manually simply below:
+ *
+ * $hello = new Hello(new Greet);
+ */
+class Hello
+{
+    protected $greet;
+
+    public function __construct(Greet $greet)
+    {
+        $this->greet = $greet;        
+    }
+
+    public function hi($name)
+    {
+        return $this->greet->hi($name);
+    }
+}
+```
