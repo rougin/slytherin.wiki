@@ -93,3 +93,20 @@ In one of the provided examples above, the application defines an HTTP route of 
 | PUT         | Can be used to update   an existing resource.                     |
 | PATCH       | Same as PUT, as it   also modifies an existing resource.          |
 | DELETE      | Used for deleting a   specified resource.                         |
+
+To specify a different HTTP method (e.g., `POST`), it is simple as defining its HTTP route in the code:
+
+``` php
+// app/index.php
+
+// ...
+
+$app->post('/greet', function ()
+{
+    return 'Greetings!';
+});
+
+// ...
+```
+
+As other HTTP methods besides `GET` cannot be accessed directly from a web browser, a tool such as [Postman](https://www.postman.com/) can be used in these situations.
