@@ -2,7 +2,7 @@
 
 ## Resolving Route Actions
 
-Slytherin supports resolution of parameters in an [[HTTP route|Defining-HTTP-Routes]] action without the need of instantiation one of its specified parameters (e.g., `new Hello`). To automagically create class instances, kindly specify the name of the class to its respective argument:
+Slytherin supports resolution of parameters in an [[HTTP route|Defining-HTTP-Routes]] action without the need of instantiation of one of its specified parameters (e.g., `new Hello`). To automagically create class instances, kindly specify the name of the class to its respective argument:
 
 ``` php
 // app/index.php
