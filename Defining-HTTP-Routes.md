@@ -133,7 +133,7 @@ As other HTTP methods besides `GET` cannot be accessed directly from a web brows
 
 ## Using Classes as HTTP routes
 
-Previous code examples only provide route actions as anonymous functions. But Slytherin can also use simple PHP classes as its route action to improve code readability:
+Previous code examples only provide route actions as [anonymous functions](https://www.php.net/manual/en/functions.anonymous.php). But Slytherin can also use simple PHP classes as its route action to improve code readability and maintainability:
 
 ``` php
 // app/index.php
