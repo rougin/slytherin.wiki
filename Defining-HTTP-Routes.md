@@ -84,4 +84,14 @@ http://localhost:8000/hi/royce
 
 ## Available HTTP Methods
 
-In one of the provided examples above, the application defines an HTTP route of GET with an URL of `"/hello"`. The keyword GET is one of the available HTTP methods that can be used for retrieving from and sending data to a server
+In one of the provided examples above, the application defines an HTTP route of GET with an URL of `"/hello"`. The keyword `GET` is one of the available HTTP methods that can be used for retrieving from and sending data to a server:
+
++-------------+---------------------------------------------------------------------------------------------------------+
+| HTTP Method |                                               Description                                               |
++-------------+---------------------------------------------------------------------------------------------------------+
+| GET         | Used for retrieving data from the server. This HTTP method can directly be accessed from a web browser. |
+| POST        | Used for sending data to the server and creates a new resource.                                         |
+| PUT         | Can be used to update an existing resource.                                                             |
+| PATCH       | Same as PUT, as it also modifies an existing resource.                                                  |
+| DELETE      | Used for deleting a specified resource.                                                                 |
++-------------+---------------------------------------------------------------------------------------------------------+
