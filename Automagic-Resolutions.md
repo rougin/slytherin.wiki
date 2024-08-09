@@ -99,20 +99,7 @@ class Greet
     }
 }
 
-class Hello
-{
-    protected $greet;
-
-    public function __construct(Greet $greet)
-    {
-        $this->greet = $greet;        
-    }
-
-    public function hi($name)
-    {
-        return $this->greet->hi($name);
-    }
-}
+// ...
 
 // Initialize the container ----------------------
 $container = new Container;
