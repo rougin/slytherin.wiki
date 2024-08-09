@@ -1,3 +1,5 @@
+[[← Basic Example|Basic-Example]] | [[Defining HTTP Routes →|Defining-HTTP-Routes]]
+
 ## Installation
 
 To implement a simple `Hello World` application with `Slytherin`, kindly create a new directory first for the tutorial project (e.g., `Hogwarts`):
@@ -71,3 +73,5 @@ Lastly, open a new tab in the current web browser then access the link below. Th
 ```
 http://localhost:8000
 ```
+
+[[← Basic Example|Basic-Example]] | [[Defining HTTP Routes →|Defining-HTTP-Routes]]
