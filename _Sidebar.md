@@ -9,6 +9,9 @@
 * [[The First "Hello World"|The-First-"Hello-World"]]
 * [[Defining HTTP Routes|Defining-HTTP-Routes]]
 * [[Automagic Resolutions|Automagic-Resolutions]]
+* Using PSR interfaces
+* Creating Middlewares
+* Showing PHP templates
 
 ## Implementations
 * [["ContainerInterface" Implementation|ContainerInterface-Implementation]]
