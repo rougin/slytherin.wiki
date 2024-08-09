@@ -133,4 +133,7 @@ To check if greeting a name with `hello` works, open the link below from a web b
 http://localhost:8000/hi/rougin
 ```
 
+> [!NOTE]
+> It is best practice to specify complex classes to the `Container` class prior running the `Application` class.
+
 [[← Defining HTTP Routes|Defining-HTTP-Routes]]
