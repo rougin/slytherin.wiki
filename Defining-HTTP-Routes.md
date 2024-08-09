@@ -25,3 +25,7 @@ User requests “/” in the URL ──► Request received by Slytherin ──�
 
 > [!NOTE]
 > In the application life cycle of Slytherin, the incoming request shall always return its corresponding response.
+
+## Creating an HTTP route
+
+## Available HTTP Methods
