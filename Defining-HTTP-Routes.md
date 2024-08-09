@@ -20,10 +20,10 @@ $app->get('/', function ()
 From the context in web development, an HTTP route defines which action to run from the incoming URL:
 
 ```
-START ──► User requests “/” in the URL
+START ──► User requests "/" in the URL
 ──► Request received by Slytherin
-──► Slytherin checks if the “/” request URL is a valid route
-──► Returns the response “Hello world!” to the user ──► END
+──► Slytherin checks if the "/" request URL is a valid route
+──► Returns the response "Hello world!" to the user ──► END
 ```
 
 > [!NOTE]
@@ -83,3 +83,5 @@ http://localhost:8000/hi/royce
 ```
 
 ## Available HTTP Methods
+
+In one of the provided examples above, the application defines an HTTP route of GET with an URL of `"/hello"`. The keyword GET is one of the available HTTP methods that can be used for retrieving from and sending data to a server
