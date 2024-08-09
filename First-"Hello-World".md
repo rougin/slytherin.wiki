@@ -14,7 +14,7 @@ $ composer require rougin/slytherin
 ```
 
 > [!NOTE]
-> This step requires [Composer](https://getcomposer.org/) to be installed on the local machine. Kindly see the instructions in its [Download](https://getcomposer.org/download/) page for its installation instructions:
+> This step requires [Composer](https://getcomposer.org/) to be installed on the local machine. Kindly see the instructions in its [Download](https://getcomposer.org/download/) page for its installation:
 >
 > ```
 > php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
