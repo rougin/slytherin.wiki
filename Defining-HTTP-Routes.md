@@ -20,7 +20,10 @@ $app->get('/', function ()
 From the context in web development, an HTTP route defines which action to run from the incoming URL:
 
 ```
-User requests “/” in the URL ──► Request received by Slytherin ──► Slytherin checks if the “/” request URL is a valid route ──► Returns the response “Hello world!” to the user
+START ──► User requests “/” in the URL
+──► Request received by Slytherin
+──► Slytherin checks if the “/” request URL is a valid route
+──► Returns the response “Hello world!” to the user ──► END
 ```
 
 > [!NOTE]
