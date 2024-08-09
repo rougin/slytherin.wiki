@@ -1,6 +1,8 @@
+[[← The First "Hello World"|The-First-"Hello-World"]] | [[Automagic Resolutions →|Automagic-Resolutions]]
+
 ## How an HTTP Route Works
 
-Based on the previous [[guide|First-"Hello-World"]], the sample code provided a definition of an HTTP route:
+Based on the previous [[guide|The-First-"Hello-World"]], the sample code provided a definition of an HTTP route:
 
 ``` php
 // app/index.php
@@ -164,3 +166,5 @@ $app->get('/hallo', [Hallo::class, 'greet']);
 
 // ...
 ```
+
+[[← The First "Hello World"|The-First-"Hello-World"]] | [[Automagic Resolutions →|Automagic-Resolutions]]
