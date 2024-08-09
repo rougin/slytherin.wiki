@@ -6,7 +6,7 @@
 * [[Basic Example|Basic-Example]]
 
 ## Getting Started
-* [[First "Hello World"|First-"Hello-World"]]
+* [[The First "Hello World"|The-First-"Hello-World"]]
 * [[Defining HTTP Routes|Defining-HTTP-Routes]]
 * [[Automagic Resolutions|Automagic-Resolutions]]
 
