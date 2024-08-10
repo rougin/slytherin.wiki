@@ -1,3 +1,5 @@
+[[← Preparing New Project|Preparing-New-Project]] | [["Components" Implementation →|Components-Implementation]]
+
 As Slytherin tries to be extensible as much as possible, there are many ways on how to setup the `Application` instance. One of them is the `ContainerInterface` implementation which is the most important implementation for Slytherin.
 
 ## Example Code
@@ -127,3 +129,5 @@ Slytherin also provides third-party implementations to the `ContainerInterface` 
 ## Implementations under `ContainerInterface`
 
 With the usage of `ContainerInterface`, it is possible to create alternative implementations to improve the maintainability and reusability of application code. One of its alternative implementations is the `Components` implementations which has its own [[implementation page|Components-Implementation]].
+
+[[← Preparing New Project|Preparing-New-Project]] | [["Components" Implementation →|Components-Implementation]]
