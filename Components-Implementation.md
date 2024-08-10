@@ -1,3 +1,5 @@
+[[← "ContainerInterface" Implementation|ContainerInterface-Implementation]] | [["IntegrationInterface" Implementation →|IntegrationInterface-Implementation]]
+
 Prior to the concept of PSR-11, the `Components` class is used for handling Slytherin's core components. In the current version of Slytherin, the said class is also implemented to the `ContainerInterface`:
 
 ``` diff
@@ -57,3 +59,5 @@ The `Components` class is only another name for the `Collection` class. More inf
 ## Using the `IntegrationInterface`
 
 As the previously discussed implementation is created prior to the `ContainerInterface`, there is another way for abstracting application code which is the `IntegrationInterface` implementation. A guide for the said implementation can be found in its own [["IntegrationInterface" Implementation|IntegrationInterface-Implementation]] page.
+
+[[← "ContainerInterface" Implementation|ContainerInterface-Implementation]] | [["IntegrationInterface" Implementation →|IntegrationInterface-Implementation]]
