@@ -12,7 +12,7 @@
 * [[Using PSR Interfaces|Using-PSR-Interfaces]]
 * [[Rendering Templates|Rendering-Templates]]
 * [[Creating Middlewares|Creating-Middlewares]]
-* [[Setting Up Your Project|Setting-Up-Your-Project]]
+* [[Setting Up The Project|Setting-Up-The-Project]]
 
 ## Implementations
 * [["ContainerInterface" Implementation|ContainerInterface-Implementation]]
