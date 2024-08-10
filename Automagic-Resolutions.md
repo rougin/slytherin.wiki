@@ -5,7 +5,7 @@
 Slytherin supports resolution of parameters in an [[HTTP route|Defining-HTTP-Routes]] action without the need of instantiation of one of its specified parameters (e.g., `new Hello`). To [automagically](https://en.wiktionary.org/wiki/automagic) create class instances, kindly specify the name of the class to its respective argument:
 
 ``` php
-// app/index.php
+// app/web/index.php
 
 // ...
 
@@ -73,7 +73,7 @@ class Hello
 However, if one of the PHP classes contains arguments that need to be specified (e.g., arguments without class type-hints, etc.), the specified PHP class must be defined in a `Container` then pass it to the `Application` class:
 
 ``` php
-// app/index.php
+// app/web/index.php
 
 use Rougin\Slytherin\Application;
 use Rougin\Slytherin\Container\Container;
