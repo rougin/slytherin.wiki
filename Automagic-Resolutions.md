@@ -35,7 +35,7 @@ Then try to open the link below from a web browser and it should return the text
 http://localhost:8000/hi/royce
 ```
 
-## Manually resolving Dependencies
+## Resolving Complex Dependencies
 
 Resolving dependencies only works automagically on PHP classes with simple dependencies like the sample code below:
 
@@ -101,13 +101,15 @@ class Greet
 
 // ...
 
-// Initialize the container ----------------------
+// Initialize the container ---
 $container = new Container;
+// ----------------------------
 
+// Add the "Greet" class to the container --------
 $container->set(Greet::class, new Greet('hello'));
 // -----------------------------------------------
 
-// Initialize the Slytherin application ---
+// Add the container to the application ---
 $app = new Application($container);
 // ----------------------------------------
 
