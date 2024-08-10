@@ -1,3 +1,5 @@
+[[← Automagic Resolutions|Automagic-Resolutions]] | [[Rendering Templates →|Rendering-Templates]]
+
 ## What are PSRs?
 
 `PHP Standard Recommendations (PSRs)` is a specification published by the [PHP Framework Interoperability Group](https://www.php-fig.org/) (PHP-FIG). It serves the standardization of programming concepts in PHP. Its aim is to enable interoperability of components and to provide a common technical basis for implementation of proven concepts for optimal programming and testing practices.
@@ -100,3 +102,5 @@ Opening the link below from the web browser should return the `ServerRequest` cl
 ```
 http://localhost:8000/request
 ```
+
+[[← Automagic Resolutions|Automagic-Resolutions]] | [[Rendering Templates →|Rendering-Templates]]
