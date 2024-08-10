@@ -1,4 +1,4 @@
-[[← Basic Example|Basic-Example]] | [[Defining HTTP Routes →|Defining-HTTP-Routes]]
+[[Defining HTTP Routes →|Defining-HTTP-Routes]]
 
 ## Installation
 
@@ -78,4 +78,4 @@ Lastly, open a new tab in the current web browser then access the link below. Th
 http://localhost:8000
 ```
 
-[[← Basic Example|Basic-Example]] | [[Defining HTTP Routes →|Defining-HTTP-Routes]]
+[[Defining HTTP Routes →|Defining-HTTP-Routes]]
