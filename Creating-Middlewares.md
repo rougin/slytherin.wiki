@@ -1,3 +1,5 @@
+[[← Rendering Templates|Rendering-Templates]] | [[Setting Up Your Project →|Setting-Up-Your-Project]]
+
 ## What is a Middleware?
 
 A `Middleware` is a layer of actions that are wrapped around a piece of core logic in an application. It provides functionality to change an HTTP request or an HTTP response. From the perspective of Slytherin, a middleware may do the following:
@@ -42,3 +44,5 @@ $fn = function ($request, $next)
 };
 // ----------------------------------------------
 ```
+
+[[← Rendering Templates|Rendering-Templates]] | [[Setting Up Your Project →|Setting-Up-Your-Project]]
