@@ -9,7 +9,7 @@
 * [[The First "Hello World"|The-First-"Hello-World"]]
 * [[Defining HTTP Routes|Defining-HTTP-Routes]]
 * [[Automagic Resolutions|Automagic-Resolutions]]
-* Using PSR interfaces
+* [[Using PSR interfaces|Using-PSR-interfaces]]
 * Showing PHP templates
 * Creating Middlewares
 
