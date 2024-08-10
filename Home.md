@@ -27,4 +27,4 @@ Slytherin is inspired by the following packages below and their respective imple
 
 ## Basic Example
 
-Kindly check the [[Basic Example|Basic-Example]] page in this wiki for the sample code.
+Kindly check the [[The First "Hello World"|The-First-"Hello-World"]] page in this wiki for the sample code.
