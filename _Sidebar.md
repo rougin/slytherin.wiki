@@ -3,7 +3,6 @@
 * [[What is Slytherin?|Home]]
 * [[Upgrade Guide|Upgrade-Guide]]
 * [[Additional Notes (Erratum)|Additional-Notes-(Erratum)]]
-* [[Basic Example|Basic-Example]]
 
 ## Getting Started
 * [[The First "Hello World"|The-First-"Hello-World"]]
