@@ -1,3 +1,5 @@
+[[← Middleware Component|Middleware]] | [[Http Component →|Http]]
+
 Routing is one of the required components of Slytherin that stores HTTP routes (through `RouterInterface`) and matches the result from the given HTTP method and URI through a dispatcher (`DispatcherInterface`). The difference between a router and a dispatcher is explained carefully in this [post](http://stackoverflow.com/questions/11700603/what-is-the-difference-between-url-router-and-dispatcher).
 
 ## Example Code
@@ -191,7 +193,5 @@ interface RouterInterface
     public function routes();
 }
 ```
-
-## Other components
 
 [[← Middleware Component|Middleware]] | [[Http Component →|Http]]
