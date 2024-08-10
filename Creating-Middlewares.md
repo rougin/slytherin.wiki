@@ -67,6 +67,15 @@ After defining the middleware dispatcher, a middleware can be added into a HTTP 
 
 // ...
 
+$middleware = function ($request, $next)
+{
+    $newQuery = array('name' => 'middleware');
+
+    $request = $request->withQueryParams($newQuery);
+
+    return $next->handle($request);
+};
+
 $app->get('/hello', function (ServerRequestInterface $request)
 {
     $query = $request->getQueryParams();
