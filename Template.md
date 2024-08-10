@@ -1,3 +1,5 @@
+[[← Http Component|Http]]
+
 The `Template` is an optional component for Slytherin in handling HTML-like views. Although PHP as the programming language is a template engine, having an abstract for the said template engine can add additional features such as separating concerns between the data and its corresponding view template.
 
 ## Example Code
@@ -81,7 +83,5 @@ interface RendererInterface
     public function render($template, array $data = array());
 }
 ```
-
-## Other components
 
 [[← Http Component|Http]]
