@@ -4,7 +4,7 @@
 
 A `Middleware` is a layer of actions that are wrapped around a piece of core logic in an application. It provides functionality to change an HTTP request or an HTTP response. From the perspective of Slytherin, a middleware may do the following:
 
-Intercept the incoming HTTP request and add additional payload prior going to the HTTP route:
+* Intercept the incoming HTTP request and add additional payload prior going to the HTTP route:
 
 ``` php
 // Intercepting an HTTP request -------------------
@@ -23,7 +23,7 @@ $fn = function ($request, $next)
 // ------------------------------------------------
 ```
 
-Or intercept the outgoing HTTP response then check if it is okay to be returned to the user:
+* Or intercept the outgoing HTTP response then check if it is okay to be returned to the user:
 
 ``` php
 // Intercepting an HTTP response ----------------
