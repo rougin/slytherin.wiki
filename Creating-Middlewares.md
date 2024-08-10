@@ -86,7 +86,7 @@ $app->get('/hello', function (ServerRequestInterface $request)
 // ...
 ```
 
-Opening the link below in a web browser should return a text of Hello middleware! even though there is a defined name query parameter since the HTTP request is was intercepted inside a middleware:
+Opening the link below in a web browser should return a text of `Hello middleware!` even though there is a defined value in the `name` query parameter since the HTTP request was intercepted inside a middleware:
 
 ```
 http://localhost:8000/hello
