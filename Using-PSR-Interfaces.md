@@ -42,3 +42,6 @@ http://localhost:8000/?name=rougin
 ```
 
 If the `name` query parameter is not specified, it should show a `Hello world!` text instead.
+
+> [!NOTE]
+> The code responsible for autoloading the class instances inside the HTTP route are also implemented using the `PSR-11` standard.
