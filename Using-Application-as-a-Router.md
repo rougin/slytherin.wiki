@@ -38,7 +38,7 @@ Then check the [Running the application](https://github.com/rougin/slytherin/wik
 > [!NOTE]
 > As the `Application` class is utilizing the `Router` class from `Routing` component, the defined methods of the latter can be used in the former.
 
-## Integrating custom components
+## Integrating Custom Components
 
 As using `IntegrationInterface` is an alternative for setting Slytherin's components, its important part is defining third-party custom implementations using Slytherin's defined interfaces. A guide for the list of Slytherin's interfaces can be found in the [[Using Interfaces|Using-Interfaces]] page.
 
