@@ -1,3 +1,5 @@
+[[← Error Handler Component|Error-Handler]] | [[Routing Component →|Routing]]
+
 Although this is an optional component to Slytherin, the `Middleware` component is being used through the usage of its interfaces. The main goal of a middleware is to manipulate both the incoming HTTP request and the outgoing HTTP response.
 
 ## Concept
@@ -143,7 +145,5 @@ interface DispatcherInterface extends MiddlewareInterface
     public function setStack($stack);
 }
 ```
-
-## Other components
 
 [[← Error Handler Component|Error-Handler]] | [[Routing Component →|Routing]]
