@@ -5,7 +5,7 @@
 Based on the previous [[guide|The-First-"Hello-World"]], the sample code provided a definition of an HTTP route:
 
 ``` php
-// app/index.php
+// app/web/index.php
 
 // ...
 
@@ -45,7 +45,7 @@ $app->{METHOD}($url, $action);
 > The `{METHOD}` can be replaced with the available HTTP methods below currently being supported by Slytherin. The said HTTP methods can be found below in the next section.
 
 ``` php
-// app/index.php
+// app/web/index.php
 
 // ...
 
@@ -68,7 +68,7 @@ http://localhost:8000/hello
 Slytherin also supports dynamic route parameters by adding a parameter with curly braces (`{}`) in the URL. To access the said parameter, it must also be available in the route action:
 
 ``` php
-// app/index.php
+// app/web/index.php
 
 // ...
 
@@ -101,7 +101,7 @@ In one of the provided examples above, the application defines an HTTP route of 
 To specify a different HTTP method (e.g., `POST`), it is simple as defining its HTTP route in the code:
 
 ``` php
-// app/index.php
+// app/web/index.php
 
 // ...
 
@@ -140,7 +140,7 @@ As other HTTP methods besides `GET` cannot be accessed directly from a web brows
 Previous code examples only provide route actions as [anonymous functions](https://www.php.net/manual/en/functions.anonymous.php). But Slytherin can also use simple PHP classes as its route action to improve code readability and maintainability:
 
 ``` php
-// app/index.php
+// app/web/index.php
 
 // ...
 
@@ -160,7 +160,7 @@ $app->get('/hallo', 'Hallo@greet');
 Defining HTTP routes with PHP classes can also be defined as an array:
 
 ``` php
-// app/index.php
+// app/web/index.php
 
 // ...
 
