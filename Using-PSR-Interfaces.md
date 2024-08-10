@@ -45,3 +45,58 @@ If the `name` query parameter is not specified, it should show a `Hello world!` 
 
 > [!NOTE]
 > The code responsible for autoloading the class instances inside the HTTP route are also implemented using the `PSR-11` standard.
+
+## Custom Implementations
+
+Since Slytherin is implemented under PSR interfaces, it is now easy to swap PSR implementations. Slytherin also provides its own PSR implementations mentioned above so that it can work directly without outside dependencies. However, it is possible and easy to replace those PSR implementations with a third-party implementation.
+
+For this example, the goal is to replace the `ServerRequestInterface` of Slytherin. To start, kindly download a third-party package (e.g., `httpsoft/http-message`) using `Composer`:
+
+``` bash
+$ composer require httpsoft/http-message
+```
+
+After downloading the specified third-party package, proceed to instantiate the `ServerRequest` class using the code below:
+
+``` php
+// app/web/index.php
+
+use HttpSoft\Message\ServerRequestFactory;
+
+// ...
+
+// Create the ServerRequest from the third-party package ---------
+$factory = new ServerRequestFactory;
+
+$uri = $_SERVER['REQUEST_URI'];
+
+$method = $_SERVER['REQUEST_METHOD'];
+
+$request = $factory->createServerRequest($method, $uri, $_SERVER);
+// ---------------------------------------------------------------
+
+// Initialize the container -----------------------------
+$container = new Container;
+
+$container->set(ServerRequestInterface::class, $request);
+// ------------------------------------------------------
+
+// Initialize the Slytherin application ---
+$app = new Application($container);
+// ----------------------------------------
+
+// ...
+
+$app->get('/request', function (ServerRequestInterface $request)
+{
+    return get_class($request);
+});
+
+// ...
+```
+
+Opening the link below from the web browser should return the `ServerRequest` class name from the third-party package (e.g., `HttpSoft\Message\ServerRequest`):
+
+```
+http://localhost:8000/request
+```
