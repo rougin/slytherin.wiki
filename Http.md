@@ -1,3 +1,5 @@
+[[← Routing Component|Routing]] | [[Template Component →|Template]]
+
 The `Http` component is one of the core components of Slytherin to handle HTTP variables in a nice abstraction. Although the PHP has provided [built-in functions](http://php.net/manual/en/ref.http.php) specifically for handling HTTP, it is recommended to use its object-oriented abstractions through the [PSR-07](https://www.php-fig.org/psr/psr-7/) standard to provide common interfaces for representing HTTP messages.
 
 ## Example Code
@@ -96,7 +98,5 @@ Although the `Http` component has its own implementation of the [PSR-07](https:/
 > If one of the supported third-party packages was installed, their current implementations will be included by default to the container to be used by the `Application` instance.
 
 If not using the supported packages above, a list of packages that implements the [PSR-07](https://www.php-fig.org/psr/psr-7/) standard are also listed at the [awesome-php](https://github.com/ziadoz/awesome-php#http) repository. Once selected a specified package, it must be defined in `ContainerInterface` with the interfaces `Psr\Http\Message\ServerRequestInterface` and `Psr\Http\Message\ResponseInterface` to use it to the Slytherin core.
-
-## Other components
 
 [[← Routing Component|Routing]] | [[Template Component →|Template]]
