@@ -1,4 +1,4 @@
-[[← Defining HTTP Routes|Defining-HTTP-Routes]] | [[Automagic Resolutions →|Automagic-Resolutions]]
+[[← Defining HTTP Routes|Defining-HTTP-Routes]] | [[Using PSR Interfaces →|Using-PSR-Interfaces]]
 
 ## Resolving Route Actions
 
@@ -123,4 +123,4 @@ http://localhost:8000/hi/rougin
 > [!NOTE]
 > It is best practice to specify complex classes to the `Container` class prior running the `Application` class.
 
-[[← Defining HTTP Routes|Defining-HTTP-Routes]] | [[Automagic Resolutions →|Automagic-Resolutions]]
+[[← Defining HTTP Routes|Defining-HTTP-Routes]] | [[Using PSR Interfaces →|Using-PSR-Interfaces]]
