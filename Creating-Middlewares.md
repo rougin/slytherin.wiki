@@ -1,4 +1,4 @@
-[[← Rendering Templates|Rendering-Templates]] | [[Setting Up The Project →|Setting-Up-The-Project]]
+[[← Rendering Templates|Rendering-Templates]] | [[Preparing New Project →|Preparing-New-Project]]
 
 ## What is a Middleware?
 
@@ -45,4 +45,4 @@ $fn = function ($request, $next)
 // ----------------------------------------------
 ```
 
-[[← Rendering Templates|Rendering-Templates]] | [[Setting Up The Project →|Setting-Up-The-Project]]
+[[← Rendering Templates|Rendering-Templates]] | [[Preparing New Project →|Preparing-New-Project]]
