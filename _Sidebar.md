@@ -11,7 +11,7 @@
 * [[Automagic Resolutions|Automagic-Resolutions]]
 * [[Using PSR Interfaces|Using-PSR-Interfaces]]
 * [[Rendering Templates|Rendering-Templates]]
-* Creating Middlewares
+* [[Creating Middlewares|Creating-Middlewares]]
 
 ## Implementations
 * [["ContainerInterface" Implementation|ContainerInterface-Implementation]]
