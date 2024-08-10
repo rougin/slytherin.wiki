@@ -27,11 +27,13 @@ $ composer require rougin/slytherin
 
 ## Getting the "Hello world!"
 
-After installing the `Slytherin` package in the current directory, create a directory named `app` then a PHP file named `index.php`:
+After installing the `Slytherin` package in the current directory, create a directory named `app/web` then a PHP file named `index.php`:
 
 ``` bash
 $ mkdir app
 $ cd app
+$ mkdir web
+$ cd web
 $ touch index.php
 ```
 
@@ -40,9 +42,11 @@ From the `index.php` file, copy the following code below for showing the `Hello 
 ``` php
 use Rougin\Slytherin\Application;
 
-// Loads the Composer autoloader -----------
-require __DIR__ . '/../vendor/autoload.php';
-// -----------------------------------------
+// Load the Composer autoloader ----
+$root = dirname(dirname(__DIR__));
+
+require "$root/vendor/autoload.php";
+// ---------------------------------
 
 // Initialize the Slytherin application ---
 $app = new Application;
@@ -65,7 +69,7 @@ echo $app->run();
 Once the code is pasted in the `index.php` file, execute the code below to the Terminal to start the PHP built-in web server:
 
 ``` bash
-$ php -S localhost:8000 -t app
+$ php -S localhost:8000 -t app/web
 ```
 
 Lastly, open a new tab in the current web browser then access the link below. This should show the text `Hello world!` from the web browser:
