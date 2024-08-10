@@ -1,3 +1,5 @@
+[[← What is Slytherin?|Home]]
+
 Below are the significant changes when upgrading from specified versions due to backward compatibility breaks:
 
 > [!NOTE]
@@ -549,3 +551,5 @@ If using the `Model` class for handling database results, replace it with the im
 
 > [!TIP]
 > Use a third-party `PDO` implementation for improving code maintainability and readability.
+
+[[← What is Slytherin?|Home]]
