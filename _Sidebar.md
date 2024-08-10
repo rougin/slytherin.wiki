@@ -10,7 +10,7 @@
 * [[Defining HTTP Routes|Defining-HTTP-Routes]]
 * [[Automagic Resolutions|Automagic-Resolutions]]
 * [[Using PSR Interfaces|Using-PSR-Interfaces]]
-* Showing PHP templates
+* [[Rendering Templates|Rendering-Templates]]
 * Creating Middlewares
 
 ## Implementations
