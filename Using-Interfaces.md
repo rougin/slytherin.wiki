@@ -1,3 +1,5 @@
+[[← Using Application as a Router|Using-Application-as-a-Router]] | [[Integrating Components →|Integrating-Components]]
+
 In Slytherin, [object interfaces](https://www.php.net/manual/en/language.oop5.interfaces.php) are used to integrate its defined components. Below are the available components of Slytherin with their respective interface names:
 
 ## Container
@@ -192,3 +194,5 @@ interface RendererInterface
 ## Implementing a Custom Component
 
 Once the custom components were implemented in one of the defined interfaces from Slytherin, the said components must be defined using `ContainerInterface`. A guide for integrating the said components to Slytherin can be found in the [[Integrating Components|Integrating-Components]] page.
+
+[[← Using Application as a Router|Using-Application-as-a-Router]] | [[Integrating Components →|Integrating-Components]]
