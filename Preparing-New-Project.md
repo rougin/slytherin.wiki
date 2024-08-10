@@ -1,3 +1,5 @@
+[[← Creating Middlewares|Creating-Middlewares]]
+
 ## Formulating an Implementation
 
 The previous pages in the `Getting Started` guide should cover all the features of Slytherin. Once the concepts were familiarized and understood, it is now okay to proceed with preparing the directory structure of a new Slytherin application.
@@ -13,3 +15,5 @@ Since Slytherin is designed to be extensible and easy to integrate with other PH
 
 > [!NOTE]
 > These are the only available implementations that are being currently used in Slytherin. It can be expanded into other implementations and the specified implementations can co-exist with each other.
+
+[[← Creating Middlewares|Creating-Middlewares]]
