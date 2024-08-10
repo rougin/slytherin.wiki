@@ -133,7 +133,8 @@ $app->put('/users/{id}', function ($id)
 // ...
 ```
 
-As other HTTP methods besides `GET` cannot be accessed directly from a web browser, a tool such as [Postman](https://www.postman.com/) can be used in these situations.
+> [!NOTE]
+> As other HTTP methods besides `GET` cannot be accessed directly from a web browser, a tool such as [Postman](https://www.postman.com/) can be used in these situations.
 
 ## Using Classes as HTTP routes
 
