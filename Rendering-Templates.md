@@ -1,3 +1,5 @@
+[[← Using PSR Interfaces|Using-PSR-Interfaces]] | [[Creating Middlewares →|Creating-Middlewares]]
+
 ## Implementing the Template Layer
 
 Slytherin does not provide an implementation regarding the template layer as the [PHP language itself is a template engine](https://old.reddit.com/r/PHP/comments/10ccsv4/recommended_using_template_engine_in_non/j4lwp7u/). Instead, whatever is being returned in an HTTP route, Slytherin converts it into a HTTP response (`ResponseInterface`) object. Returning HTTP responses from HTTP requests makes Slytherin more flexible in integrating on third-party template engines:
@@ -81,3 +83,5 @@ $app->get('/', function (RendererInterface $view)
 ```
 
 Refreshing the same page from the web browser based on the previous section should return a text `Hello Slytherin!` with the `Slytherin` text displayed in bold.
+
+[[← Using PSR Interfaces|Using-PSR-Interfaces]] | [[Creating Middlewares →|Creating-Middlewares]]
