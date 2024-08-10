@@ -1,3 +1,5 @@
+[[← Container Component|Container]] | [[Middleware Component →|Middleware]]
+
 Error handlers are used for showing a beautiful page on captured errors during the runtime of an application. An error handler may show a stack trace how the process arrived in the said error and may show possible fixes and suggestions on how to handle it.
 
 > [!CAUTION]
@@ -65,7 +67,5 @@ interface ErrorHandlerInterface
     public function display();
 }
 ```
-
-## Other components
 
 [[← Container Component|Container]] | [[Middleware Component →|Middleware]]
