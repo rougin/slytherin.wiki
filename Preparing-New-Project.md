@@ -1,6 +1,6 @@
 [[← Creating Middlewares|Creating-Middlewares]]
 
-The previous pages in the `Getting Started` guide should cover all the features of Slytherin. Once the concepts were familiarized and understood, it is now okay to proceed with preparing the directory structure of a new Slytherin application.
+The previous pages in the `Getting Started` guide should cover all the features of Slytherin. Once the concepts were familiarized and understood, it is now okay to proceed with preparing the directory structure and its implementation to a new Slytherin application.
 
 ## Formulating an Implementation
 
