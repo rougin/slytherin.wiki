@@ -6,8 +6,8 @@ Since Slytherin is designed to be extensible and easy to integrate with other PH
 
 | Implementation          | Description                                                                                                                         |
 |-------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
-| `ContainerInterface`    | Responsible for the automagic resolutions of the Slytherin's core components. It is based on the `PSR-11` standard.                 |
-| `Components`            | The classic implementation of Slytherin prior to the `PSR-11` standard. It contains simple setters for Slytherin's core components. |
+| `ContainerInterface`    | Based on the `PSR-11` standard and the main core component of the Slytherin.                 |
+| `Components`            | The classic implementation of Slytherin prior to the `PSR-11` standard. |
 | `IntegrationInterface`  | Similar to `ContainerInterface` implementation but it can be used for integrating third-party packages seamlessly to Slytherin.     |
 | `Application`/`Routing` | It is a quick implementation for creating Slytherin applications without specifying anything.    |
 
