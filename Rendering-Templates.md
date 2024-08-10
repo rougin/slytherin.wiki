@@ -25,12 +25,13 @@ http://localhost:8000
 
 ## Using a Template Engine
 
-If there is a need to use a template engine, like to escape values or to separate the presentation layer from its business logic, Slytherin provides a simple templating interface using the `RendererInterface` that can be used inside the HTTP route.
+If there is a need to use a template engine, with the purpose to escape values or to separate the presentation layer from its business logic, Slytherin provides a simple templating interface using the `RendererInterface` that can be used inside the HTTP route.
 
 To initialize the template renderer, kindly create a new file named `hello.php` in the `app/plates` directory then paste the following HTML code:
 
 ``` html
 <!-- app/plates/hello.php -->
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -54,23 +55,17 @@ use Rougin\Slytherin\Template\RendererInterface;
 
 // ...
 
-// Specify the location of the templates ---
-$paths = array($root . '/app/plates');
-// -----------------------------------------
-
 // Initialize the Renderer instance ---
+$paths = array($root . '/app/plates');
+
 $renderer = new Renderer($paths);
 // ------------------------------------
 
 // Add the Renderer to the container ----------------
-$container = new Container;
-
 $container->set(RendererInterface::class, $renderer);
 // --------------------------------------------------
 
-// Initialize the Slytherin application ---
-$app = new Application($container);
-// ----------------------------------------
+// ...
 
 $app->get('/', function (RendererInterface $view)
 {
@@ -83,5 +78,8 @@ $app->get('/', function (RendererInterface $view)
 ```
 
 Refreshing the same page from the web browser based on the previous section should return a text `Hello Slytherin!` with the `Slytherin` text displayed in bold.
+
+> [!TIP]
+> Check the [[Template|Template]] documentation under `Components` to check alternative implementations for the `RendererInterface`.
 
 [[← Using PSR Interfaces|Using-PSR-Interfaces]] | [[Creating Middlewares →|Creating-Middlewares]]
