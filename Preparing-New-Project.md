@@ -1,8 +1,8 @@
 [[← Creating Middlewares|Creating-Middlewares]]
 
-## Formulating an Implementation
-
 The previous pages in the `Getting Started` guide should cover all the features of Slytherin. Once the concepts were familiarized and understood, it is now okay to proceed with preparing the directory structure of a new Slytherin application.
+
+## Formulating an Implementation
 
 Since Slytherin is designed to be extensible and easy to integrate with other PHP packages, there are no defined directory structure nor best practices as each project has its own needs and requirements to be fulfilled. With this, A Slytherin-based project can be implemented but not limited to the following implementations:
 
