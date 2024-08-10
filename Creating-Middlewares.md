@@ -7,7 +7,6 @@ A `Middleware` is a layer of actions that are wrapped around a piece of core log
 * Intercept the incoming HTTP request and add additional payload prior going to the HTTP route:
 
 ``` php
-// Intercepting an HTTP request -------------------
 $fn = function ($request, $next)
 {
     // Modify the query parameters from request ---
@@ -20,13 +19,11 @@ $fn = function ($request, $next)
     return $next($request);
     // ----------------------------------
 };
-// ------------------------------------------------
 ```
 
 * Or intercept the outgoing HTTP response then check if it is okay to be returned to the user:
 
 ``` php
-// Intercepting an HTTP response ----------------
 $fn = function ($request, $next)
 {
     // Returns the last middleware prior this ---
@@ -42,7 +39,6 @@ $fn = function ($request, $next)
 
     return $response;
 };
-// ----------------------------------------------
 ```
 
 [[← Rendering Templates|Rendering-Templates]] | [[Preparing New Project →|Preparing-New-Project]]
