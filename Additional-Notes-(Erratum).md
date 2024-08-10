@@ -1,3 +1,5 @@
+[[← What is Slytherin?|Home]]
+
 The following are the erratum for each `README.md` found from the previous versions:
 
 ## 0.9.0
@@ -462,3 +464,5 @@ As per documentation, implementing interfaces are required to use Slytherin comp
      }
  }
 ```
+
+[[← What is Slytherin?|Home]]
