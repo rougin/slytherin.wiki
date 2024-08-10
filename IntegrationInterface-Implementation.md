@@ -1,3 +1,5 @@
+[[← "Components" Implementation|Components-Implementation]] | [[Using Application as a Router →|Using-Application-as-a-Router]]
+
 The `IntegrationInterface` implementation is another way of organizing the application code and make it reusable. Its concept is similar to the `Components` class but their difference is that the `IntegrationInterface` is not being used exclusively for Slytherin's core components.
 
 With this, it is possible for defining the instances needed to an application first prior receiving the HTTP request. The usage of the `IntegrationInterface` is also used to support specified third-party packages for Slytherin.
@@ -103,3 +105,5 @@ Based on the sample code above, the `IntegrationInterface` implementation can co
 ## Using the `Application` as a `Router`
 
 With the `IntegrationInterface`, the `Application` class can also act as a `Router` (that is implemented in `Rougin\Slytherin\Routing\RouterInterface`) and uses the `HttpIntegration` and `RoutingIntegration` which can create a Slytherin application directly without specifying the said integrations manually. A separate guide for this special implementation can be found in the [[Using Application as a Router|Using-Application-as-a-Router]] page.
+
+[[← "Components" Implementation|Components-Implementation]] | [[Using Application as a Router →|Using-Application-as-a-Router]]
