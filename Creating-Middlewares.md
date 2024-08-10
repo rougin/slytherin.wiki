@@ -41,4 +41,46 @@ $fn = function ($request, $next)
 };
 ```
 
+## Implementing a Middleware
+
+Prior to creating and adding middlewares to HTTP routes, a middleware dispatcher must be added first to the `Container` class:
+
+``` php
+// app/web/index.php
+
+// ...
+
+use Rougin\Slytherin\Middleware\Dispatcher;
+use Rougin\Slytherin\Middleware\DispatcherInterface;
+
+// ...
+
+// Add the Middleware Dispatcher to the container ----------
+$container->set(DispatcherInterface::class, new Dispatcher);
+// ---------------------------------------------------------
+```
+
+After defining the middleware dispatcher, a middleware can be added into a HTTP route by adding it after the route action parameter:
+
+``` php
+// app/web/index.php
+
+// ...
+
+$app->get('/hello', function (ServerRequestInterface $request)
+{
+    $query = $request->getQueryParams();
+
+    return 'Hello ' . ($query['name'] ?? 'world') . '!';
+}, $middleware);
+
+// ...
+```
+
+Opening the link below in a web browser should return a text of Hello middleware! even though there is a defined name query parameter since the HTTP request is was intercepted inside a middleware:
+
+```
+http://localhost:8000/hello
+```
+
 [[← Rendering Templates|Rendering-Templates]] | [[Preparing New Project →|Preparing-New-Project]]
