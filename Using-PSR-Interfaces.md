@@ -77,15 +77,9 @@ $method = $_SERVER['REQUEST_METHOD'];
 $request = $factory->createServerRequest($method, $uri, $_SERVER);
 // ---------------------------------------------------------------
 
-// Initialize the container -----------------------------
-$container = new Container;
-
+// Add the third-party ServerRequest class to the container ---
 $container->set(ServerRequestInterface::class, $request);
-// ------------------------------------------------------
-
-// Initialize the Slytherin application ---
-$app = new Application($container);
-// ----------------------------------------
+// ------------------------------------------------------------
 
 // ...
 
