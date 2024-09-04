@@ -40,6 +40,8 @@ $ touch index.php
 From the `index.php` file, copy the following code below for showing the `Hello world!` text in the web browser:
 
 ``` php
+// app/web/index.php
+
 use Rougin\Slytherin\Application;
 
 // Load the Composer autoloader ----
