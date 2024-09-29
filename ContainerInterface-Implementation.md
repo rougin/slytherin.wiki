@@ -59,7 +59,7 @@ $container->set(DispatcherInterface::class, $dispatcher);
 // ----------------------------------
 ```
 
-Then kindly check the [Running the application](https://github.com/rougin/slytherin/wiki/Basic-Example#running-the-application) section on how to run the example code above.
+Then kindly check the [Running the web server](https://github.com/rougin/slytherin/wiki/The-First-%22Hello-World%22#running-the-web-server) section on how to run the example code above.
 
 ## Using the `ContainerInterface`
 
