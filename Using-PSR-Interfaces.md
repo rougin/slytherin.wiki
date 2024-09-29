@@ -2,7 +2,7 @@
 
 ## What are PSRs?
 
-`PHP Standard Recommendations (PSRs)` is a specification published by the [PHP Framework Interoperability Group](https://www.php-fig.org/) (PHP-FIG). It serves the standardization of programming concepts in PHP. Its aim is to enable interoperability of components and to provide a common technical basis for implementation of proven concepts for optimal programming and testing practices.
+`PHP Standard Recommendations (PSRs)` is a specification published by the [PHP Framework Interoperability Group](https://www.php-fig.org/) (PHP-FIG) and serves the standardization of programming concepts in PHP. Its aim is to enable interoperability of components and to provide a common technical basis for implementation of proven concepts for optimal programming and testing practices.
 
 As Slytherin tries to be compatible and extensible with other PHP packages, its internal code is being written based on the following PSRs:
 
