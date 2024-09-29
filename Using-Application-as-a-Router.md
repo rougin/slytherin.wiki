@@ -33,7 +33,7 @@ echo $app->run();
 // -----------------------
 ```
 
-Then check the [Running the application](https://github.com/rougin/slytherin/wiki/Basic-Example#running-the-application) section on how to run the example code.
+Then check the [Running the web server](https://github.com/rougin/slytherin/wiki/The-First-%22Hello-World%22#running-the-web-server) section on how to run the example code.
 
 > [!NOTE]
 > As the `Application` class is utilizing the `Router` class from `Routing` component, the defined methods of the latter can be used in the former.
