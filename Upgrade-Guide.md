@@ -234,7 +234,7 @@ No known backward compatibility issues found.
 
 ### Transition to PSR-07 (HTTP messages)
 
-The `v0.4.0` version requires a PSR-07 compliant package for the `Http` component. See the `v0.4.0` in `ERRATUM` for updating the `composer.json`.
+The `v0.4.0` version requires a PSR-07 compliant package for the `Http` component. See the `v0.4.0` in [[Additional Notes (Erratum)|Additional-Notes-(Erratum)]] for updating the `composer.json`.
 
 With the transition to PSR-07, kindly update the following classes from `index.php`:
 
