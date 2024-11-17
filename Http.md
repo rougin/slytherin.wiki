@@ -50,7 +50,7 @@ $container->set(ServerRequestInterface::class, $request);
 $container->set(ResponseInterface::class, $response);
 // ------------------------------------------------------
 
-new Application($container)->run();
+(new Application($container))->run();
 ```
 
 ## Using the `HttpIntegration`
