@@ -9,31 +9,165 @@ Below are the significant changes when upgrading from specified versions due to 
 
 ### Removal of implicitly nullable type hints
 
-To ensure compatibility with PHP 5.3 and avoid [deprecation warnings](https://php.watch/versions/8.4/implicitly-marking-parameter-type-nullable-deprecated) in PHP 8.4, all implicitly nullable type hints (`?string $user = null` or `string $user = null`) have had their type declarations removed. This approach avoids breaking changes while maintaining the strictness of the code through [PHPDoc annotations](https://phpdoc.org/) for static analysis (e.g., [PHPStan](https://phpstan.org/)).
+To ensure compatibility with PHP 5.3 and avoid [deprecation warnings](https://php.watch/versions/8.4/implicitly-marking-parameter-type-nullable-deprecated) in PHP 8.4, all implicitly nullable type hints (`?string $user = null` or `string $user = null`) have either their type declarations or the entire paramater is removed.
 
-This affects the constructors and methods of the following classes:
+This will introduce some breaking changes in the constructors and methods of the following classes:
 
-* `Rougin\Slytherin\Container\ReflectionContainer`
-* `Rougin\Slytherin\Http\Message`
-* `Rougin\Slytherin\Http\Request`
-* `Rougin\Slytherin\Http\Response`
-* `Rougin\Slytherin\Http\ServerRequest`
-* `Rougin\Slytherin\Middleware\Callback`
-* `Rougin\Slytherin\Routing\Dispatcher`
-* `Rougin\Slytherin\Routing\PhrouteDispatcher`
-* `Rougin\Slytherin\System`
+* `Rougin\Slytherin\Component\Collector`
 
 ``` diff
  /**
   * Initializes the specified components.
   *
   * @param \Rougin\Slytherin\Component\ComponentInterface[]|string[] $components
-  * @param \Rougin\Slytherin\IoC\ContainerInterface                  $container
+- * @param \Rougin\Slytherin\IoC\ContainerInterface                  $container
   *
   * @return \Rougin\Slytherin\Component\Collection
   */
 -public static function get(array $components, ContainerInterface $container = null)
-+public static function get(array $components, $container = null)
++public static function get(array $components)
+```
+
+* `Rougin\Slytherin\Container\ReflectionContainer`
+
+``` diff
+ /**
+- * @param \Psr\Container\ContainerInterface|null $container
++ * @param \Psr\Container\ContainerInterface $container
+  */
+-public function __construct(PsrContainer $container = null)
++public function __construct(PsrContainer $container)
+```
+
+* `Rougin\Slytherin\Http\Message`
+
+``` diff
+ /**
+  * Initializes the message instance.
+  *
+  * @param \Psr\Http\Message\StreamInterface|null $body
+  * @param array<string, string[]>                $headers
+  * @param string                                 $version
+  */
+-public function __construct(StreamInterface $body = null, array $headers = array(), $version = '1.1')
++public function __construct($body = null, array $headers = array(), $version = '1.1')
+```
+
+* `Rougin\Slytherin\Http\Request`
+
+``` diff
+ /**
+  * Initializes the request instance.
+  *
+  * @param string                                 $method
+  * @param string                                 $target
+  * @param \Psr\Http\Message\UriInterface|null    $uri
+  * @param \Psr\Http\Message\StreamInterface|null $body
+  * @param array<string, string[]>                $headers
+  * @param string                                 $version
+  */
+-public function __construct($method = 'GET', $target = '/', UriInterface $uri = null, StreamInterface $body = null, array $headers = array(), $version = '1.1')
++public function __construct($method = 'GET', $target = '/', $uri = null, $body = null, array $headers = array(), $version = '1.1')
+```
+
+* `Rougin\Slytherin\Http\Response`
+
+``` diff
+ /**
+  * Initializes the response instance.
+  *
+  * @param integer                                $code
+  * @param \Psr\Http\Message\StreamInterface|null $body
+  * @param array<string, string[]>                $headers
+  * @param string                                 $version
+  */
+-public function __construct($code = 200, StreamInterface $body = null, array $headers = array(), $version = '1.1')
++public function __construct($code = 200, $body = null, array $headers = array(), $version = '1.1')
+```
+
+* `Rougin\Slytherin\Http\ServerRequest`
+
+``` diff
+ /**
+  * Initializes the server request instance.
+  *
+  * @param array<string, string>                         $server
+  * @param array<string, string>                         $cookies
+  * @param array<string, string>                         $query
+  * @param array<string, array<string, string|string[]>> $uploaded
+  * @param array<string, mixed>|object|null              $data
+  * @param array<string, string>                         $attributes
+  * @param \Psr\Http\Message\UriInterface|null           $uri
+  * @param \Psr\Http\Message\StreamInterface|null        $body
+  * @param array<string, string[]>                       $headers
+  * @param string                                        $version
+  */
+-public function __construct(array $server, array $cookies = array(), array $query = array(), array $uploaded = array(), $data = null, array $attributes = array(), UriInterface $uri = null, StreamInterface $body = null, array $headers = array(), $version = '1.1')
++public function __construct(array $server, array $cookies = array(), array $query = array(), array $uploaded = array(), $data = null, array $attributes = array(), $uri = null, $body = null, array $headers = array(), $version = '1.1')
+```
+
+* `Rougin\Slytherin\Middleware\Callback`
+
+``` diff
+ /**
+  * Initializes the middleware instance.
+  *
+- * @param callable                                $middleware
+- * @param \Psr\Http\Message\ResponseInterface|null $response
++ * @param callable                            $middleware
++ * @param \Psr\Http\Message\ResponseInterface $response
+  */
+-public function __construct($middleware, ResponseInterface $response)
++public function __construct($middleware, ResponseInterface $response = null)
+```
+
+* `Rougin\Slytherin\Routing\Dispatcher`
+
+``` diff
+ /**
+  * Initializes the route dispatcher instance.
+  *
+- * @param \Rougin\Slytherin\Routing\RouterInterface|null $router
++ * @param \Rougin\Slytherin\Routing\RouterInterface $router
+  */
+-public function __construct(RouterInterface $router = null)
++public function __construct(RouterInterface $router)
+```
+
+* `Rougin\Slytherin\Routing\PhrouteDispatcher`
+
+``` diff
+-/**
+- * @param \Rougin\Slytherin\Routing\RouterInterface|null $router
+- * @param \Phroute\Phroute\HandlerResolverInterface|null $resolver
+- */
+-public function __construct(RouterInterface $router = null, HandlerResolverInterface $resolver = null)
+```
+
+* `Rougin\Slytherin\System`
+
+``` diff
+ /**
+  * Initializes the application instance.
+  *
+  * @param \Rougin\Slytherin\Container\ContainerInterface|null $container
+  * @param \Rougin\Slytherin\Integration\Configuration|null    $config
+  */
+-public function __construct(ContainerInterface $container = null, Configuration $config = null)
++public function __construct($container = null, $config = null)
+```
+
+``` diff
+ /**
+  * Adds the specified integrations to the container.
+  *
+  * @param mixed|mixed[]                                    $items
+  * @param \Rougin\Slytherin\Integration\Configuration|null $config
+  *
+  * @return self
+  */
+-public function integrate($items, Configuration $config = null)
++public function integrate($items, $config = null)
 ```
 
 ## From `v0.8.0` to `v0.9.0`
