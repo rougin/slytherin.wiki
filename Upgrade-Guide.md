@@ -5,6 +5,37 @@ Below are the significant changes when upgrading from specified versions due to 
 > [!NOTE]
 > There should be no backward compatibility issues if using the public methods of Slytherin components that are documented starting from `v0.3.0`. The following below should be considered if there are custom implementations that uses Slytherin's interfaces (e.g., `ContainerInterface`, `MiddlewareInterface`, etc.).
 
+## From `v0.9.0` to `v1.0.0`
+
+### Removal of implicitly nullable type hints
+
+To ensure compatibility with PHP 5.3 and avoid [deprecation warnings](https://php.watch/versions/8.4/implicitly-marking-parameter-type-nullable-deprecated) in PHP 8.4, all implicitly nullable type hints (`?string $user = null` or `string $user = null`) have had their type declarations removed. This approach avoids breaking changes while maintaining the strictness of the code through [PHPDoc annotations](https://phpdoc.org/) for static analysis (e.g., [PHPStan](https://phpstan.org/)).
+
+This affects the constructors and methods of the following classes:
+
+* `Rougin\Slytherin\Container\ReflectionContainer`
+* `Rougin\Slytherin\Http\Message`
+* `Rougin\Slytherin\Http\Request`
+* `Rougin\Slytherin\Http\Response`
+* `Rougin\Slytherin\Http\ServerRequest`
+* `Rougin\Slytherin\Middleware\Callback`
+* `Rougin\Slytherin\Routing\Dispatcher`
+* `Rougin\Slytherin\Routing\PhrouteDispatcher`
+* `Rougin\Slytherin\System`
+
+``` diff
+ /**
+  * Initializes the specified components.
+  *
+  * @param \Rougin\Slytherin\Component\ComponentInterface[]|string[] $components
+  * @param \Rougin\Slytherin\IoC\ContainerInterface                  $container
+  *
+  * @return \Rougin\Slytherin\Component\Collection
+  */
+-public static function get(array $components, ContainerInterface $container = null)
++public static function get(array $components, $container = null)
+```
+
 ## From `v0.8.0` to `v0.9.0`
 
 ### Transition to the official PSR-11 implementation
