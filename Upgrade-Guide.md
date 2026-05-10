@@ -172,7 +172,7 @@ This will introduce some breaking changes in the constructors and methods of the
 
 ### Removal of `$globals` in `TwigRenderer`
 
-The `$globals` variable has been removed in the `__constructor` method of `TwigRenderer` to simplify its dependencies. The `addGlobal` method still exists in the specified class:
+The `$globals` variable has been removed in the `__constructor` method of `TwigRenderer` to simplify its dependencies. The `addGlobal` method does still exists and can be used outside of `TwigRenderer`:
 
 ``` diff
  /**
