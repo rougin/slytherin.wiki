@@ -180,7 +180,7 @@ The `$globals` variable has been removed in the `__constructor` method of `TwigR
 - * @param array<string, string>               $globals
   */
 -public function __construct($twig, array $globals = array())
--public function __construct($twig)
++public function __construct($twig)
 ```
 
 ## From `v0.8.0` to `v0.9.0`
