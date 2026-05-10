@@ -170,6 +170,19 @@ This will introduce some breaking changes in the constructors and methods of the
 +public function integrate($items, $config = null)
 ```
 
+### Removal of `$globals` in `TwigRenderer`
+
+The `$globals` variable has been removed in the `__constructor` method of `TwigRenderer` to simplify its dependencies. The `addGlobal` method still exists in the specified class:
+
+``` diff
+ /**
+  * @param \Twig\Environment|\Twig_Environment $twig
+- * @param array<string, string>               $globals
+  */
+-public function __construct($twig, array $globals = array())
+-public function __construct($twig)
+```
+
 ## From `v0.8.0` to `v0.9.0`
 
 ### Transition to the official PSR-11 implementation
