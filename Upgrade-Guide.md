@@ -183,6 +183,20 @@ The `$globals` variable has been removed in the `__constructor` method of `TwigR
 +public function __construct($twig)
 ```
 
+### Removal of `$_SERVER` in request attributes
+
+When using attributes in `ServerRequest` (e.g., `withAttribute`, `getAttribute`), the `$_SERVER` is no longer included by default. This was removed to conform with the specifications of the PSR-07 implementation to only use attributes for user specific data:
+
+``` php
+use Rougin\Slytherin\Http\ServerRequest;
+
+$request = new ServerRequest($_SERVER);
+
+// This will return "null" by default --------
+$attr = $request->getAttribute('SERVER_NAME');
+// -------------------------------------------
+```
+
 ## From `v0.8.0` to `v0.9.0`
 
 ### Transition to the official PSR-11 implementation
