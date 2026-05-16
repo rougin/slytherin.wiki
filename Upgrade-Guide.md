@@ -32,7 +32,7 @@ This will introduce some breaking changes in the constructors and methods of the
 
 ``` diff
  /**
-- * @param \Psr\Container\ContainerInterface|null $container
+  * @param \Psr\Container\ContainerInterface|null $container
   */
 -public function __construct(PsrContainer $container = null)
 +public function __construct($container = null)
