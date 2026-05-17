@@ -6,9 +6,9 @@ The `Configuration` class serves as a storage for configuration data. It support
 
 The `Configuration` class accepts data in three ways:
 
-1. **As an array** — the constructor accepts an associative array directly
-2. **As a string** — the constructor treats a string argument as a directory path and calls `load()` internally
-3. **As null** — creates an empty configuration that can be populated later via `set()`
+1. **As an array** - the constructor accepts an associative array directly
+2. **As a string** - the constructor treats a string argument as a directory path and calls `load()` internally
+3. **As null** - creates an empty configuration that can be populated later via `set()`
 
 Values are retrieved using `get()` which supports dot notation for accessing nested keys. When a key does not exist, `get()` returns the provided default value, or `null` if no default is specified.
 
