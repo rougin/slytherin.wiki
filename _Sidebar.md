@@ -27,6 +27,7 @@
 ## Components
 
 * [[Collection|Collection]]
+* [[Configuration|Configuration]]
 * [[Container|Container]]
 * [[Error Handler|Error Handler]]
 * [[Middleware|Middleware]]
