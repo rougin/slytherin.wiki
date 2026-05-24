@@ -20,12 +20,12 @@ This will introduce some breaking changes in the constructors and methods of the
   * Initializes the specified components.
   *
   * @param \Rougin\Slytherin\Component\ComponentInterface[]|string[] $components
-- * @param \Rougin\Slytherin\IoC\ContainerInterface|null             $container
+  * @param \Rougin\Slytherin\IoC\ContainerInterface|null             $container
   *
   * @return \Rougin\Slytherin\Component\Collection
   */
 -public static function get(array $components, ContainerInterface $container = null)
-+public static function get(array $components)
++public static function get(array $components, $container = null)
 ```
 
 * `Rougin\Slytherin\Container\ReflectionContainer`
