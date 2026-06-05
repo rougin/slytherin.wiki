@@ -51,7 +51,7 @@ $config->set('app.views', __DIR__ . '/views');
 // Add the integration the run the app ---
 $items = array(new RendererIntegration);
 
-$app = new Application;
+$app = new Application(null, $config);
 
 echo $app->integrate($items)->run();
 // ---------------------------------------
