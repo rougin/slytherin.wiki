@@ -123,7 +123,7 @@ If a specified third-party package is supported by Slytherin, a component integr
 
  // Sets the instance to the RendererInterface -------
 -$components->setTemplate($renderer);
-+$app->integrate($twig)->run();
++$app->integrate($twig, $config)->run();
  // --------------------------------------------------
 ```
 
