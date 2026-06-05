@@ -108,7 +108,7 @@ $config->set('app.router', $router);
 $items = array(new RoutingIntegration);
 // -------------------------------------
 
-$app = new Application;
+$app = new Application(null, $config);
 
 echo $app->integrate($items)->run();
 ```
