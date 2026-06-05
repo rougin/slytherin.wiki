@@ -57,15 +57,15 @@ $dbPort = $config->get('database.port', 3306); // 3306
 use Rougin\Slytherin\Integration\Configuration;
 
 // Assuming a directory "config/" with:
-//   config/app.php     → array('name' => 'My App')
+//   config/app.php → array('name' => 'My App')
 //   config/database.php → array('host' => 'localhost', 'name' => 'test')
 
 $config = new Configuration;
 
 $config->load(__DIR__ . '/config');
 
-$appName = $config->get('app.name');     // 'My App'
-$dbHost  = $config->get('database.host'); // 'localhost'
+$appName = $config->get('app.name'); // 'My App'
+$dbHost = $config->get('database.host'); // 'localhost'
 ```
 
 ### With integrations
