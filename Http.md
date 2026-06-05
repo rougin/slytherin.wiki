@@ -79,7 +79,7 @@ $config->set('app.http.server', $_SERVER);
 // Add the integration the run the app ---
 $items = array(new HttpIntegration);
 
-$app = new Application;
+$app = new Application(null, $config);
 
 echo $app->integrate($items)->run();
 // ---------------------------------------
