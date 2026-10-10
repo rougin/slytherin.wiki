@@ -5,7 +5,7 @@
 * [[Additional Notes (Erratum)|Additional-Notes-(Erratum)]]
 
 ## Getting Started
-* [[The First "Hello World"|The-First-"Hello-World"]]
+* [[The First Hello World|The-First-Hello-World]]
 * [[Defining HTTP Routes|Defining-HTTP-Routes]]
 * [[Automagic Resolutions|Automagic-Resolutions]]
 * [[Using PSR Interfaces|Using-PSR-Interfaces]]
