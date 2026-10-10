@@ -1,4 +1,4 @@
-[[← The First "Hello World"|The-First-"Hello-World"]] | [[Automagic Resolutions →|Automagic-Resolutions]]
+[[← The First Hello World|The-First-Hello-World]] | [[Automagic Resolutions →|Automagic-Resolutions]]
 
 ## How an HTTP Route Works
 
@@ -170,4 +170,4 @@ $app->get('/hallo', [Hallo::class, 'greet']);
 // ...
 ```
 
-[[← The First "Hello World"|The-First-"Hello-World"]] | [[Automagic Resolutions →|Automagic-Resolutions]]
+[[← The First Hello World|The-First-Hello-World]] | [[Automagic Resolutions →|Automagic-Resolutions]]
