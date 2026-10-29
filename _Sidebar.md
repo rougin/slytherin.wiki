@@ -2,7 +2,7 @@
 
 * [[What is Slytherin?|Home]]
 * [[Upgrade Guide|Upgrade-Guide]]
-* [[Additional Notes (Erratum)|Additional-Notes-(Erratum)]]
+* [[Additional Notes|Additional-Notes]]
 
 ## Getting Started
 * [[The First Hello World|The-First-Hello-World]]
